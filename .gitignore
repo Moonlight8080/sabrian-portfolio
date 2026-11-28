@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment variables (never commit real secrets or local env overrides)
+.env
+.env.local
+.env.*.local
+
+# Testing & QA artifacts (keep committed docs/qa/screenshots/)
+playwright-report/
+test-results/
+blob-report/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+next-env.d.ts

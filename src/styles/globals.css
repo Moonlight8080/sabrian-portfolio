@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Art Direction Palette */
+  --midnight: #0b1220;
+  --charcoal: #111827;
+  --charcoal-elevated: #172033;
+  --warm-white: #f5f6f8;
+  --warm-surface: #eceef2;
+  --cobalt: #4263eb;
+  --cobalt-hover: #3451d1;
+  --cyan: #38bdf8;
+  --muted-grey: #707989;
+
+  /* Contrast-Verified Reading Inks (WCAG AA/AAA) */
+  --ink-on-dark: #f5f6f8;
+  --ink-on-dark-muted: #a6b0c2;
+  --ink-on-light: #0b1220;
+  --ink-on-light-secondary: #2b3444;
+  --ink-on-light-muted: #4d5666;
+
+  /* Hairline Rules & Borders */
+  --rule-dark: rgba(245, 246, 248, 0.12);
+  --rule-dark-strong: rgba(245, 246, 248, 0.24);
+  --rule-light: rgba(11, 18, 32, 0.12);
+  --rule-light-strong: rgba(11, 18, 32, 0.24);
+
+  /* Motion Curves & Durations */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-midnight: var(--midnight);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-elevated: var(--charcoal-elevated);
+  --color-warm-white: var(--warm-white);
+  --color-warm-surface: var(--warm-surface);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-hover: var(--cobalt-hover);
+  --color-cyan: var(--cyan);
+  --color-muted-grey: var(--muted-grey);
+
+  --color-ink-dark: var(--ink-on-dark);
+  --color-ink-dark-muted: var(--ink-on-dark-muted);
+  --color-ink-light: var(--ink-on-light);
+  --color-ink-light-secondary: var(--ink-on-light-secondary);
+  --color-ink-light-muted: var(--ink-on-light-muted);
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+  background-color: var(--midnight);
+  color: var(--ink-on-dark);
+}
+
+body {
+  background-color: var(--midnight);
+  color: var(--ink-on-dark);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(66, 99, 235, 0.28);
+  color: var(--warm-white);
+}
+
+/* Crisp keyboard focus states across both light and dark sections */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.section-light :where(a, button, summary, [tabindex]):focus-visible {
+  outline-color: var(--cobalt);
+}
+
+/* Architectural editorial grid textures (zero noise bloat) */
+.dark-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 246, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 246, 248, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.light-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 18, 32, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 32, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Hero Choreographed Opening Sequence (Progressive Enhancement) */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-clip-up {
+  from {
+    opacity: 0.001;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-portrait-unveil {
+  from {
+    opacity: 0.001;
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scroll-cue-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.hero-beat-bg {
+  animation: hero-fade-up 420ms var(--ease-editorial) both;
+}
+
+.hero-beat-eyebrow {
+  animation: hero-fade-up 420ms var(--ease-editorial) 40ms both;
+}
+
+.hero-beat-name-1 {
+  animation: hero-clip-up 480ms var(--ease-editorial) 90ms both;
+}
+
+.hero-beat-name-2 {
+  animation: hero-clip-up 500ms var(--ease-editorial) 150ms both;
+}
+
+.hero-beat-line {
+  transform-origin: left center;
+  animation: hero-line-grow 460ms var(--ease-editorial) 200ms both;
+}
+
+.hero-beat-tagline {
+  animation: hero-fade-up 420ms var(--ease-editorial) 230ms both;
+}
+
+.hero-beat-copy {
+  animation: hero-fade-up 440ms var(--ease-editorial) 270ms both;
+}
+
+.hero-beat-portrait {
+  animation: hero-portrait-unveil 560ms var(--ease-editorial) 290ms both;
+}
+
+.hero-beat-cta {
+  animation: hero-fade-up 420ms var(--ease-editorial) 320ms both;
+}
+
+.hero-beat-scroll {
+  animation: hero-fade-up 420ms var(--ease-editorial) 380ms both;
+}
+
+.scroll-cue-dot {
+  animation: scroll-cue-pulse 2.2s ease-in-out infinite;
+}
+
+/* Reduced Motion Override: immediate readability, zero blocking motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-beat-bg,
+  .hero-beat-eyebrow,
+  .hero-beat-name-1,
+  .hero-beat-name-2,
+  .hero-beat-line,
+  .hero-beat-tagline,
+  .hero-beat-copy,
+  .hero-beat-portrait,
+  .hero-beat-cta,
+  .hero-beat-scroll,
+  .scroll-cue-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}
