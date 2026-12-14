@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    overflow-x: clip;
+    transition:
+      background-color 220ms var(--ease-editorial),
+      color 220ms var(--ease-editorial);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  ::selection {
+    background-color: var(--accent-solid);
+    color: var(--accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Editorial hairline rule */
+.editorial-rule {
+  border-color: var(--border-subtle);
+}
+
+/* Subtle reveal motion — keeps opacity: 1 so content is never invisible to users or a11y tools */
+.reveal-block {
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform 360ms var(--ease-editorial);
+}
+
+.reveal-block[data-reveal="hidden"] {
+  transform: translateY(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-block[data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+}

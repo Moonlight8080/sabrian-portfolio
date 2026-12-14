@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabrian Eka Putra (Rian) — HR Administration, IT Support &amp; Information Systems</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Sabrian Eka Putra (Rian) — Human Resources Administrator &amp; IT Support, Information Systems graduate from UIN Raden Intan Lampung focusing on HRIS/HRMS, data management, and operational workflow improvement."
+    />
+    <meta name="author" content="Sabrian Eka Putra" />
+    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Sabrian Eka Putra (Rian) — HR Administration, IT Support &amp; Information Systems"
+    />
+    <meta
+      property="og:description"
+      content="Connecting people, processes, data, and technology to make everyday operations work better. Bandar Lampung, Indonesia."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Sabrian Eka Putra (Rian) — HR Administration &amp; IT Support"
+    />
+    <meta
+      name="twitter:description"
+      content="Information Systems graduate focusing on HR Administration, HRIS/HRMS workflows, IT Support, and data-driven operations."
+    />
+
+    <!-- Zero-FOUC Theme & Language Initialization -->
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("sabrian-theme");
+          var prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme =
+            savedTheme === "dark" || savedTheme === "light"
+              ? savedTheme
+              : prefersDark
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+
+          var savedLang = localStorage.getItem("sabrian-lang");
+          if (savedLang === "id" || savedLang === "en") {
+            document.documentElement.lang = savedLang;
+          }
+        } catch (_e) {
+          /* localStorage unavailable */
+        }
+      })();
+    </script>
+
+    <!-- Schema.org Person Structured Data (Verified Facts Only) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sabrian Eka Putra",
+        "alternateName": "Rian",
+        "jobTitle": "Human Resources Administrator & IT Support",
+        "description": "Information Systems graduate connecting people, processes, data, and technology across HR administration, HRIS/HRMS workflows, IT support, and operational documentation.",
+        "sameAs": ["https://www.linkedin.com/in/sabrianeka"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bandar Lampung",
+          "addressRegion": "Lampung",
+          "addressCountry": "ID"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "UIN Raden Intan Lampung"
+        },
+        "knowsLanguage": ["Indonesian", "English"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

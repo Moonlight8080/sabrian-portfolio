@@ -1,29 +1,108 @@
 # Sabrian Eka Putra (Rian) — Personal Portfolio
 
-An editorial, 3D motion-driven personal portfolio for **Sabrian Eka Putra (Rian)** — *Human Resources Administrator & IT Support | Information Systems Graduate | Data & Operations Enthusiast*.
+A fast, accessible, bilingual (**English** & **Bahasa Indonesia**), dual-theme (**Light Mode** & **Dark Mode**) personal portfolio built with **React 19**, **TypeScript**, **Vite 8**, and **Tailwind CSS v4**.
+
+Designed around an **Editorial + Modern Personal Technology Portfolio** direction showcasing Sabrian's verified multidisciplinary background across **HR Administration**, **HRIS/HRMS workflows**, **IT Support**, **Information Systems**, and **Data & Operational Process Improvement**.
 
 ---
 
-## Architecture & Key Features
+## Technology Stack
 
-- **Interactive 3D Hero Stage ([hero-3d-stage.tsx](src/components/motion/hero-3d-stage.tsx), [hero-3d-canvas.tsx](src/components/motion/hero-3d-canvas.tsx)):** Dynamically imported (`ssr: false`) Three.js WebGL spatial core (`People · Processes · Data · Technology`) with automatic viewport/tab `requestAnimationFrame` pausing, pointer parallax, CSS 3D isometric lattice fallback for compact mobile/reduced-motion/non-WebGL devices, and automatic personal portrait override (`public/assets/profile/profile-main.webp`).
-- **Streamlined 7-Chapter UX:** `Hero` -> `About & Verified Highlights (600+, 30%, 82%, 30%)` -> `Skills & Expertise (6 interactive domains)` -> `Professional Experience (7 chapters)` -> `Selected Projects (5 verified initiatives + Case Details modal)` -> `Education, Leadership, Languages & 9 Certifications (Lightbox)` -> `Contact & Grounded Footer`.
-- **Self-Hosted Fonts & Local WebP Assets:** `Space Grotesk`, `Instrument Serif`, and `Plus Jakarta Sans` bundled via `next/font/local` (`src/app/fonts/`), paired with local curated Unsplash WebP photography in `public/assets/editorial/` (zero external network font/image dependencies).
-- **Security Hardening:** Per-request cryptographic nonce CSP (`src/proxy.ts`), `productionBrowserSourceMaps: false`, hardened headers (`next.config.ts`), `safeExternalUrl()` validation (`src/lib/security.ts`), and path-traversal-safe server `assetManifest` (`src/lib/assets.ts`).
+- **UI Framework:** React 19 + TypeScript (strict mode)
+- **Build Tool:** Vite 8 (pure static `dist/` output — zero Node.js server required)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + semantic Light/Dark CSS tokens (`src/styles/tokens.css`)
+- **Typography:** Self-hosted `.woff2` (`Space Grotesk`, `Instrument Serif`, `Plus Jakarta Sans`)
+- **Icons:** `lucide-react`
+- **Testing & QA:** Vitest + React Testing Library, Playwright + `@axe-core/playwright` (WCAG 2.2 AA), ESLint 9
 
 ---
 
-## Commands
+## Folder Structure
 
-```bash
-cd "C:\Users\Sabrian Eka Putra\sabrian-portfolio"
-pnpm install --frozen-lockfile
-pnpm dev          # Local development (http://localhost:3000)
-pnpm typecheck    # TypeScript strict check
-pnpm lint         # ESLint verification
-pnpm build        # Production Next.js build
-pnpm start        # Serve production build
-pnpm test:e2e     # 15 Playwright tests (10 viewports, security headers, 3D, WCAG 2.2 AA)
+```text
+sabrian-portfolio/
+├── index.html                  # Zero-FOUC theme/lang init, SEO, Open Graph, Schema.org JSON-LD
+├── public/
+│   ├── fonts/                  # Self-hosted .woff2 fonts
+│   ├── assets/
+│   │   ├── profile/            # Replaceable portrait (profile-active.webp)
+│   │   └── editorial/          # Local verified editorial photography (.webp)
+│   ├── .htaccess               # Apache/cPanel SPA fallback + security headers
+│   ├── _redirects              # Netlify/Cloudflare Pages SPA fallback
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── components/             # Layout (Header, Footer) & UI primitives (Modal, ThemeToggle, LanguageSwitch)
+│   ├── context/                # ThemeContext & LanguageContext
+│   ├── data/                   # profileConfig.ts (central portrait & contact config)
+│   ├── hooks/                  # useActiveSection, useReducedMotion
+│   ├── i18n/                   # Complete typed EN & ID translation dictionaries
+│   ├── lib/                    # Security & utility helpers
+│   ├── sections/               # Hero, About, Experience, Projects, Skills, Education, Contact
+│   ├── styles/                 # fonts.css, tokens.css, index.css
+│   └── __tests__/              # Vitest unit & component tests
+├── tests/                      # Playwright E2E, responsive & WCAG 2.2 AA suite
+└── docs/                       # Audit, PRD, Design System, AI Memory, Security, Test & Deployment docs
 ```
 
-See [`ASSET_GUIDE.md`](./ASSET_GUIDE.md) to replace editorial images with your own portraits, logos, project screenshots, certificate scans, or PDF CV with zero code changes.
+---
+
+## Getting Started
+
+```powershell
+# Install dependencies
+pnpm install
+
+# Start local development server
+pnpm dev
+```
+
+## Build & Preview
+
+```powershell
+# Typecheck + build static production output into dist/
+npm run build
+
+# Preview exact dist/ output locally at http://127.0.0.1:4173
+pnpm preview
+```
+
+## Testing & Quality Checks
+
+```powershell
+pnpm typecheck     # TypeScript strict validation
+pnpm lint          # ESLint 9 check
+pnpm test:unit     # Vitest unit & component tests
+pnpm test:e2e      # Playwright E2E, responsive & WCAG 2.2 AA (runs against dist/)
+pnpm qa:all        # Run all checks in sequence
+```
+
+---
+
+## Maintenance Guides
+
+### 1. How to Replace the Temporary Portrait Photo
+1. Prepare your real photograph (recommended: `800×1000` portrait `4:5` aspect ratio, `.webp` or `.jpg`).
+2. Save it to `public/assets/profile/profile-active.webp` (overwriting the temporary Unsplash placeholder).
+3. Open `src/data/profileConfig.ts` and change `isPlaceholder: true` to `isPlaceholder: false`.
+4. Rebuild (`npm run build`). No React components need to be edited.
+
+### 2. How to Add or Edit Projects
+- Edit the `projects.items` array in **both** `src/i18n/en.ts` and `src/i18n/id.ts`.
+- TypeScript enforces identical schema and category types across both languages.
+
+### 3. How to Update Translations (ID / EN)
+- English copy lives in `src/i18n/en.ts`.
+- Bahasa Indonesia copy lives in `src/i18n/id.ts`.
+- Both files implement `PortfolioDictionary` (`src/i18n/types.ts`) so missing keys are caught at compile time.
+
+### 4. How to Customize Design Tokens (Light & Dark Themes)
+- Edit CSS custom properties in `src/styles/tokens.css`:
+  - `:root` controls **Light Mode**.
+  - `[data-theme="dark"]` controls **Dark Mode**.
+- Re-run `pnpm test:e2e` after color changes to confirm WCAG 2.2 AA contrast remains at 0 violations.
+
+---
+
+## Deployment
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for step-by-step instructions covering cPanel/shared hosting, Netlify, Cloudflare Pages, and custom domain configuration.

@@ -1,32 +1,28 @@
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import js from "@eslint/js";
+import globals from "globals";
+import reactHooks from "eslint-plugin-react-hooks";
+import reactRefresh from "eslint-plugin-react-refresh";
+import tseslint from "typescript-eslint";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const eslintConfig = [
-  ...nextVitals,
-  ...nextTs,
+export default tseslint.config(
+  { ignores: ["dist", "node_modules", "playwright-report", "test-results"] },
   {
-    ignores: [
-      ".next/**",
-      "out/**",
-      "build/**",
-      "next-env.d.ts",
-      "playwright-report/**",
-      "test-results/**",
-      "docs/qa/screenshots/**",
-    ],
-  },
-  {
-    settings: {
-      next: {
-        rootDir: __dirname,
-      },
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ["**/*.{ts,tsx}"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      globals: globals.browser,
     },
-  },
-];
-
-export default eslintConfig;
+    plugins: {
+      "react-hooks": reactHooks,
+      "react-refresh": reactRefresh,
+    },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      "react-refresh/only-export-components": [
+        "warn",
+        { allowConstantExport: true, allowExportNames: ["useTheme", "useLanguage"] },
+      ],
+    },
+  }
+);

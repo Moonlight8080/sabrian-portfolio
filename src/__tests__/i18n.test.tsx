@@ -1,0 +1,40 @@
+import { describe, expect, it, beforeEach } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
+import { dictionaries } from "@/i18n";
+import App from "@/App";
+
+describe("Bilingual i18n (EN & ID)", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    document.documentElement.lang = "en";
+  });
+
+  it("maintains exact structural parity between EN and ID dictionaries", () => {
+    expect(dictionaries.en.experience.items).toHaveLength(7);
+    expect(dictionaries.id.experience.items).toHaveLength(7);
+    expect(dictionaries.en.about.metrics).toHaveLength(4);
+    expect(dictionaries.id.about.metrics).toHaveLength(4);
+    expect(dictionaries.en.projects.items).toHaveLength(5);
+    expect(dictionaries.id.projects.items).toHaveLength(5);
+    expect(dictionaries.en.skills.groups).toHaveLength(6);
+    expect(dictionaries.id.skills.groups).toHaveLength(6);
+    expect(dictionaries.en.education.certifications).toHaveLength(9);
+    expect(dictionaries.id.education.certifications).toHaveLength(9);
+  });
+
+  it("switches between English and Bahasa Indonesia and persists to localStorage", () => {
+    render(<App />);
+    expect(document.documentElement.lang).toBe("en");
+    expect(screen.getByText("Career Journey")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("lang-btn-id"));
+    expect(document.documentElement.lang).toBe("id");
+    expect(window.localStorage.getItem("sabrian-lang")).toBe("id");
+    expect(screen.getByText("Perjalanan Karier")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("lang-btn-en"));
+    expect(document.documentElement.lang).toBe("en");
+    expect(window.localStorage.getItem("sabrian-lang")).toBe("en");
+    expect(screen.getByText("Career Journey")).toBeInTheDocument();
+  });
+});
