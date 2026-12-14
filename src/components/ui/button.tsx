@@ -7,7 +7,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         cobalt:
-          "bg-cobalt text-warm-white border border-cobalt hover:bg-cobalt-hover hover:border-cobalt-hover shadow-sm",
+          "bg-[#2D4BD6] text-white border border-[#2D4BD6] hover:bg-[#233DB8] hover:border-[#233DB8] shadow-sm",
         outlineDark:
           "bg-transparent text-warm-white border border-white/25 hover:border-cyan hover:text-cyan hover:bg-white/[0.04]",
         outlineLight:

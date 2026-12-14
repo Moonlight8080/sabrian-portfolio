@@ -6,15 +6,11 @@ import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroSection } from "@/components/sections/hero-section";
-import { KineticStatementSection } from "@/components/sections/kinetic-statement-section";
 import { AboutSection } from "@/components/sections/about-section";
-import { HighlightsSection } from "@/components/sections/highlights-section";
-import { CareerTimelineSection } from "@/components/sections/career-timeline-section";
 import { ExpertiseSection } from "@/components/sections/expertise-section";
-import { EducationLeadershipSection } from "@/components/sections/education-leadership-section";
-import { CertificationsSection } from "@/components/sections/certifications-section";
+import { CareerTimelineSection } from "@/components/sections/career-timeline-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
-import { LanguagesSection } from "@/components/sections/languages-section";
+import { EducationLeadershipSection } from "@/components/sections/education-leadership-section";
 import { ContactSection } from "@/components/sections/contact-section";
 
 export default async function HomePage() {
@@ -94,43 +90,31 @@ export default async function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <HeroSection hero={portfolioData.hero} assetManifest={assetManifest} />
 
-        <KineticStatementSection
-          statements={portfolioData.kineticStatements}
-          centralNarrative={portfolioData.centralNarrative}
-        />
-
         <AboutSection
           about={portfolioData.about}
+          highlights={portfolioData.highlights}
           assetManifest={assetManifest}
         />
 
-        <HighlightsSection highlights={portfolioData.highlights} />
+        <ExpertiseSection categories={portfolioData.expertise} />
 
         <CareerTimelineSection
           experiences={portfolioData.experiences}
           assetManifest={assetManifest}
         />
 
-        <ExpertiseSection categories={portfolioData.expertise} />
+        <ProjectsSection
+          projects={portfolioData.projects}
+          assetManifest={assetManifest}
+        />
 
         <EducationLeadershipSection
           education={portfolioData.education}
           leadership={portfolioData.leadership}
-          assetManifest={assetManifest}
-        />
-
-        <CertificationsSection
+          languages={portfolioData.languages}
           certificates={portfolioData.certificates}
           assetManifest={assetManifest}
         />
-
-        <ProjectsSection
-          projects={portfolioData.projects}
-          upcomingCategories={portfolioData.upcomingProjectCategories}
-          assetManifest={assetManifest}
-        />
-
-        <LanguagesSection languages={portfolioData.languages} />
 
         <ContactSection
           contact={portfolioData.contact}

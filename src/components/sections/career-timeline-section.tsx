@@ -29,16 +29,18 @@ export function CareerTimelineSection({
   const allVisualSlides: LightboxSlide[] = useMemo(
     () =>
       experiences.flatMap((exp) =>
-        exp.visuals.map((visual, vIdx) => ({
-          id: `${exp.id}-visual-${vIdx}`,
-          eyebrow: `${exp.index} · ${exp.organization}`,
-          title: exp.role,
-          subtitle: visual.caption,
-          meta: `${exp.period} · ${exp.location}`,
-          asset: visual,
-        })),
+        exp.visuals
+          .filter((visual) => Boolean(assetManifest[visual.src]))
+          .map((visual, vIdx) => ({
+            id: `${exp.id}-visual-${vIdx}`,
+            eyebrow: `${exp.index} · ${exp.organization}`,
+            title: exp.role,
+            subtitle: visual.caption,
+            meta: `${exp.period} · ${exp.location}`,
+            asset: visual,
+          })),
       ),
-    [experiences],
+    [experiences, assetManifest],
   );
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export function CareerTimelineSection({
 
       const triggerPoint = window.innerHeight * 0.55;
       const passed = triggerPoint - rect.top;
-      const ratio = Math.max(0.05, Math.min(1, passed / totalHeight));
+      const ratio = Math.max(0.06, Math.min(1, passed / totalHeight));
       progressEl.style.transform = `scaleY(${ratio.toFixed(4)})`;
     };
 
@@ -97,19 +99,19 @@ export function CareerTimelineSection({
 
   return (
     <section
-      id="career"
-      aria-labelledby="career-heading"
-      className="section-light bg-[#F5F6F8] py-20 text-ink-light sm:py-24 lg:py-28"
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="section-light bg-[#F5F6F8] py-16 text-ink-light sm:py-22 lg:py-26"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal variant="fade-up">
-              <p className="font-mono text-xs tracking-[0.16em] text-cobalt uppercase">
-                03 / Career Journey
+              <p className="font-mono text-xs tracking-[0.16em] text-[#2D4BD6] uppercase">
+                03 / Professional Experience
               </p>
               <h2
-                id="career-heading"
+                id="experience-heading"
                 className="mt-3 font-display text-3xl leading-[1.08] font-bold tracking-tight text-ink-light sm:text-4xl lg:text-5xl"
               >
                 Seven chapters across HR, systems, fieldwork &amp; operations
@@ -117,69 +119,68 @@ export function CareerTimelineSection({
             </Reveal>
           </div>
           <div className="lg:col-span-5">
-            <Reveal variant="fade-up" delayMs={100}>
-              <p className="text-sm leading-relaxed text-ink-light-muted sm:text-base">
-                From frontliner operations to government economic census work,
-                internal systems analysis, and healthcare HR administration.
-                Expand any chapter to inspect full responsibilities and visual
-                slots.
-              </p>
-            </Reveal>
+            <p className="text-sm leading-relaxed text-ink-light-muted sm:text-base">
+              Reverse-chronological record from current HR Administration at
+              pramitalab.id back to frontliner operations. Expand any chapter for
+              full responsibilities.
+            </p>
           </div>
         </div>
 
-        {/* Interactive Scroll-Linked Timeline */}
-        <div ref={timelineRef} className="relative mt-14">
-          {/* Static Track + Scroll-Linked Animated Spine */}
+        {/* Mobile/Tablet: Clean Single-Column Vertical Spine; XL Desktop (1280px+): Alternating Asymmetric Layout */}
+        <div ref={timelineRef} className="relative mt-12">
           <div
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-4 w-[2px] bg-[#0B1220]/10 lg:left-1/2 lg:-translate-x-1/2"
+            className="absolute top-0 bottom-0 left-3.5 w-[2px] bg-[#0B1220]/10 xl:left-1/2 xl:-translate-x-1/2"
           >
             <div
               ref={progressBarRef}
-              className="h-full w-full origin-top bg-gradient-to-b from-cobalt via-cyan to-cobalt"
-              style={{ transform: "scaleY(0.05)" }}
+              className="h-full w-full origin-top bg-gradient-to-b from-[#2D4BD6] via-cyan to-[#2D4BD6]"
+              style={{ transform: "scaleY(0.06)" }}
             />
           </div>
 
-          <ol className="space-y-10 sm:space-y-12">
+          <ol className="space-y-8 sm:space-y-10">
             {experiences.map((exp, idx) => {
               const isExpanded = expandedIds.includes(exp.id);
               const isEven = idx % 2 === 0;
               const panelId = `career-panel-${exp.id}`;
               const logoExists = Boolean(assetManifest[exp.logo.src]);
+              const uploadedVisuals = exp.visuals.filter((v) =>
+                Boolean(assetManifest[v.src]),
+              );
 
               return (
                 <li
                   key={exp.id}
-                  className="relative pl-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-10 lg:pl-0"
+                  className="relative pl-10 sm:pl-12 xl:grid xl:grid-cols-12 xl:items-start xl:gap-10 xl:pl-0"
                 >
-                  {/* Timeline Node Marker */}
+                  {/* Node Marker */}
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute top-6 left-[9px] z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-[#F5F6F8] lg:left-1/2 lg:-translate-x-1/2",
-                      idx === 0 ? "border-cobalt" : "border-[#0B1220]/35",
+                      "absolute top-6 left-[7px] z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-[#F5F6F8] xl:left-1/2 xl:-translate-x-1/2",
+                      idx === 0 ? "border-[#2D4BD6]" : "border-[#0B1220]/35",
                     )}
                   >
                     <span
                       className={cn(
                         "h-1.5 w-1.5 rounded-full",
-                        idx === 0 ? "bg-cobalt" : "bg-[#0B1220]/45",
+                        idx === 0 ? "bg-[#2D4BD6]" : "bg-[#0B1220]/45",
                       )}
                     />
                   </span>
 
-                  {/* Desktop Opposite Side Context Label */}
+                  {/* XL Desktop Opposite Date Rail */}
                   <div
                     className={cn(
-                      "hidden lg:col-span-5 lg:block lg:pt-5",
+                      "hidden xl:col-span-5 xl:block xl:pt-5",
                       isEven
-                        ? "lg:col-start-1 lg:pr-6 lg:text-right"
-                        : "lg:col-start-8 lg:row-start-1 lg:pl-6 lg:text-left",
+                        ? "xl:col-start-1 xl:pr-6 xl:text-right"
+                        : "xl:col-start-8 xl:row-start-1 xl:pl-6 xl:text-left",
                     )}
                   >
-                    <p className="font-mono text-xs font-medium tracking-[0.14em] text-cobalt uppercase">
+                    <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#2D4BD6] uppercase">
                       Chapter {exp.index} · {exp.employmentType}
                     </p>
                     <p className="mt-1.5 font-display text-xl font-semibold text-ink-light">
@@ -190,174 +191,174 @@ export function CareerTimelineSection({
                     </p>
                   </div>
 
-                  {/* Main Experience Dossier Card */}
+                  {/* Card */}
                   <div
                     className={cn(
-                      "lg:col-span-5",
+                      "xl:col-span-5",
                       isEven
-                        ? "lg:col-start-8"
-                        : "lg:col-start-1 lg:row-start-1",
+                        ? "xl:col-start-8"
+                        : "xl:col-start-1 xl:row-start-1",
                     )}
                   >
-                    <Reveal
-                      variant={isEven ? "slide-right" : "slide-left"}
-                      durationMs={580}
-                    >
-                      <article className="border border-[#0B1220]/12 bg-white p-5 transition-colors duration-200 hover:border-cobalt/50 sm:p-6">
-                        {/* Mobile/Tablet Meta Header */}
-                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 lg:hidden">
-                          <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-cobalt uppercase">
-                            {exp.index} · {exp.period}
-                          </span>
-                          <span className="border border-[#0B1220]/12 bg-warm-surface px-2 py-0.5 font-mono text-[10px] text-ink-light-muted uppercase">
-                            {exp.employmentType} · {exp.workMode}
-                          </span>
-                        </div>
+                    <article className="border border-[#0B1220]/12 bg-white p-5 transition-colors duration-200 hover:border-[#2D4BD6]/60 sm:p-6">
+                      {/* Mobile/Tablet/Laptop Meta Row */}
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 xl:hidden">
+                        <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-[#2D4BD6] uppercase">
+                          {exp.index} · {exp.period}
+                        </span>
+                        <span className="border border-[#0B1220]/12 bg-warm-surface px-2 py-0.5 font-mono text-[10px] text-ink-light-muted uppercase">
+                          {exp.employmentType} · {exp.workMode}
+                        </span>
+                      </div>
 
-                        {/* Role + Logo Header */}
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <h3 className="font-display text-xl font-bold leading-snug text-ink-light sm:text-[1.35rem]">
-                              {exp.role}
-                            </h3>
-                            <p className="mt-1 text-sm font-semibold text-cobalt">
-                              {exp.organization}
-                            </p>
-                            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-light-muted lg:hidden">
-                              <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                              <span>{exp.location}</span>
-                            </p>
-                          </div>
-
-                          <MediaSlot
-                            asset={exp.logo}
-                            exists={logoExists}
-                            variant="logo"
-                            theme="light"
-                          />
-                        </div>
-
-                        {exp.description ? (
-                          <p className="mt-4 text-sm leading-relaxed text-ink-light-secondary">
-                            {exp.description}
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="min-w-0">
+                          <h3 className="font-display text-xl font-bold leading-snug text-ink-light sm:text-[1.35rem]">
+                            {exp.role}
+                          </h3>
+                          <p className="mt-1 text-sm font-semibold text-[#2D4BD6]">
+                            {exp.organization}
                           </p>
-                        ) : null}
+                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-light-muted xl:hidden">
+                            <MapPin
+                              className="h-3 w-3 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{exp.location}</span>
+                          </p>
+                        </div>
 
-                        {/* Always-visible Key Highlights Preview (first 2 bullets when collapsed) */}
-                        {!isExpanded ? (
-                          <ul className="mt-4 space-y-1.5 border-t border-[#0B1220]/10 pt-4 text-sm text-ink-light-secondary">
-                            {exp.responsibilities.slice(0, 2).map((item, i) => (
+                        <MediaSlot
+                          asset={exp.logo}
+                          exists={logoExists}
+                          variant="logo"
+                          theme="light"
+                        />
+                      </div>
+
+                      {exp.description ? (
+                        <p className="mt-4 text-sm leading-relaxed text-ink-light-secondary">
+                          {exp.description}
+                        </p>
+                      ) : null}
+
+                      {!isExpanded ? (
+                        <ul className="mt-4 space-y-1.5 border-t border-[#0B1220]/10 pt-4 text-sm text-ink-light-secondary">
+                          {exp.responsibilities.slice(0, 2).map((item, i) => (
+                            <li key={i} className="flex gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#2D4BD6]"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {exp.focusTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-[#0B1220]/10 bg-warm-surface px-2.5 py-1 font-mono text-[11px] text-ink-light-secondary"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {isExpanded ? (
+                        <div
+                          id={panelId}
+                          className="mt-5 border-t border-[#0B1220]/12 pt-5"
+                        >
+                          <p className="font-mono text-[10px] tracking-[0.14em] text-ink-light-muted uppercase">
+                            Responsibilities ({exp.responsibilities.length})
+                          </p>
+                          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-light-secondary">
+                            {exp.responsibilities.map((item, i) => (
                               <li key={i} className="flex gap-2.5">
                                 <span
                                   aria-hidden="true"
-                                  className="mt-2 h-1.5 w-1.5 shrink-0 bg-cobalt"
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#2D4BD6]"
                                 />
                                 <span>{item}</span>
                               </li>
                             ))}
                           </ul>
-                        ) : null}
 
-                        {/* Tag Strip */}
-                        <div className="mt-4 flex flex-wrap gap-1.5">
-                          {exp.focusTags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="border border-[#0B1220]/10 bg-warm-surface px-2.5 py-1 font-mono text-[11px] text-ink-light-secondary"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Expandable Full Responsibilities + Visual Slots */}
-                        {isExpanded ? (
-                          <div
-                            id={panelId}
-                            className="mt-5 border-t border-[#0B1220]/12 pt-5"
-                          >
-                            <p className="font-mono text-[10px] tracking-[0.14em] text-ink-light-muted uppercase">
-                              Full Responsibilities ({exp.responsibilities.length})
-                            </p>
-                            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-light-secondary">
-                              {exp.responsibilities.map((item, i) => (
-                                <li key={i} className="flex gap-2.5">
-                                  <span
-                                    aria-hidden="true"
-                                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-cobalt"
-                                  />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-
-                            {exp.visuals.length > 0 ? (
-                              <div className="mt-5 border-t border-[#0B1220]/10 pt-4">
-                                <p className="font-mono text-[10px] tracking-[0.14em] text-ink-light-muted uppercase">
-                                  Documentation &amp; Visual Slots
-                                </p>
-                                <div
-                                  className={cn(
-                                    "mt-3 grid grid-cols-1 gap-3",
-                                    exp.visuals.length > 1 ? "sm:grid-cols-2" : "",
-                                  )}
-                                >
-                                  {exp.visuals.map((visual, vIdx) => {
-                                    const slideId = `${exp.id}-visual-${vIdx}`;
-                                    const visualExists = Boolean(
-                                      assetManifest[visual.src],
-                                    );
-                                    return (
-                                      <button
-                                        key={visual.src}
-                                        type="button"
-                                        onClick={() => openVisualInLightbox(slideId)}
-                                        className="group relative block text-left focus-visible:outline-2 focus-visible:outline-cobalt"
-                                        aria-label={`Inspect ${visual.caption} in lightbox`}
-                                      >
-                                        <MediaSlot
-                                          asset={visual}
-                                          exists={visualExists}
-                                          variant="landscape"
-                                          theme="light"
-                                          className="aspect-[3/2] w-full transition-colors group-hover:border-cobalt"
+                          {uploadedVisuals.length > 0 ? (
+                            <div className="mt-5 border-t border-[#0B1220]/10 pt-4">
+                              <p className="font-mono text-[10px] tracking-[0.14em] text-ink-light-muted uppercase">
+                                Documentation &amp; Field Visuals
+                              </p>
+                              <div
+                                className={cn(
+                                  "mt-3 grid grid-cols-1 gap-3",
+                                  uploadedVisuals.length > 1
+                                    ? "sm:grid-cols-2"
+                                    : "",
+                                )}
+                              >
+                                {uploadedVisuals.map((visual, vIdx) => {
+                                  const slideId = `${exp.id}-visual-${vIdx}`;
+                                  return (
+                                    <button
+                                      key={visual.src}
+                                      type="button"
+                                      onClick={() =>
+                                        openVisualInLightbox(slideId)
+                                      }
+                                      className="group relative block text-left"
+                                      aria-label={`Inspect ${visual.caption} in lightbox`}
+                                    >
+                                      <MediaSlot
+                                        asset={visual}
+                                        exists
+                                        variant="landscape"
+                                        theme="light"
+                                        className="aspect-[3/2] w-full"
+                                      />
+                                      <span className="mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] text-[#2D4BD6]">
+                                        <Expand
+                                          className="h-3 w-3"
+                                          aria-hidden="true"
                                         />
-                                        <span className="mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] text-cobalt">
-                                          <Expand className="h-3 w-3" aria-hidden="true" />
-                                          Open visual preview
-                                        </span>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
+                                        Open preview
+                                      </span>
+                                    </button>
+                                  );
+                                })}
                               </div>
-                            ) : null}
-                          </div>
-                        ) : null}
-
-                        {/* Progressive Disclosure Button */}
-                        <div className="mt-5 border-t border-[#0B1220]/10 pt-3.5">
-                          <button
-                            type="button"
-                            aria-expanded={isExpanded}
-                            aria-controls={panelId}
-                            onClick={() => toggleExpanded(exp.id)}
-                            className="inline-flex w-full items-center justify-between font-mono text-xs font-medium text-ink-light transition-colors hover:text-cobalt"
-                          >
-                            <span>
-                              {isExpanded
-                                ? "Hide detailed responsibilities & visuals"
-                                : `View full responsibilities (${exp.responsibilities.length}) & visuals`}
-                            </span>
-                            {isExpanded ? (
-                              <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                            ) : (
-                              <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                            )}
-                          </button>
+                            </div>
+                          ) : null}
                         </div>
-                      </article>
-                    </Reveal>
+                      ) : null}
+
+                      <div className="mt-4 border-t border-[#0B1220]/10 pt-3">
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          aria-controls={panelId}
+                          onClick={() => toggleExpanded(exp.id)}
+                          className="inline-flex min-h-11 w-full items-center justify-between font-mono text-xs font-medium text-ink-light transition-colors hover:text-[#2D4BD6]"
+                        >
+                          <span>
+                            {isExpanded
+                              ? "Hide full responsibilities"
+                              : `View all ${exp.responsibilities.length} responsibilities`}
+                          </span>
+                          {isExpanded ? (
+                            <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                          ) : (
+                            <ChevronDown
+                              className="h-4 w-4"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+                      </div>
+                    </article>
                   </div>
                 </li>
               );

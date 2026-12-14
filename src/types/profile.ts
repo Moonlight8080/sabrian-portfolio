@@ -6,10 +6,12 @@ export interface NavItem {
 
 export interface MediaAssetRef {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   caption: string;
   slotLabel: string;
   recommendedSize: string;
+  isEditorialFallback?: boolean;
 }
 
 export interface HeroContent {
@@ -39,21 +41,10 @@ export interface HeroContent {
   }[];
 }
 
-export interface KineticStatementItem {
+export interface KineticPillar {
   word: string;
   index: string;
   caption: string;
-  treatment: "mask-up" | "track-expand" | "slide-right" | "clip-diagonal";
-}
-
-export interface AboutContent {
-  pullQuote: string;
-  paragraphs: string[];
-  secondaryPortrait: MediaAssetRef;
-  identityFacts: {
-    label: string;
-    value: string;
-  }[];
 }
 
 export interface HighlightMetric {
@@ -64,6 +55,18 @@ export interface HighlightMetric {
   organizationTag: string;
   title: string;
   description: string;
+}
+
+export interface AboutContent {
+  centralNarrative: string;
+  pullQuote: string;
+  paragraphs: string[];
+  pillars: KineticPillar[];
+  workspaceImage: MediaAssetRef;
+  identityFacts: {
+    label: string;
+    value: string;
+  }[];
 }
 
 export interface CareerExperience {
@@ -119,7 +122,6 @@ export interface CertificateItem {
   issuer: string;
   year: string;
   category: string;
-  featured?: boolean;
   image: MediaAssetRef;
 }
 
@@ -128,15 +130,14 @@ export interface ProjectItem {
   index: string;
   title: string;
   category: string;
+  organization: string;
   year: string;
   shortDescription: string;
   problemOrObjective: string;
   contribution: string;
   tools: string[];
   mainImage: MediaAssetRef;
-  gallery?: MediaAssetRef[];
-  externalUrl?: string;
-  verifiedOutcome?: string;
+  verifiedOutcome: string;
 }
 
 export interface LanguageItem {
@@ -165,21 +166,18 @@ export interface PortfolioData {
   };
   nav: NavItem[];
   hero: HeroContent;
-  kineticStatements: KineticStatementItem[];
-  centralNarrative: string;
   about: AboutContent;
   highlights: HighlightMetric[];
-  experiences: CareerExperience[];
   expertise: SkillCategory[];
+  experiences: CareerExperience[];
+  projects: ProjectItem[];
   education: EducationData;
   leadership: {
     intro: string;
     roles: LeadershipRole[];
     gallery: MediaAssetRef[];
   };
-  certificates: CertificateItem[];
-  projects: ProjectItem[];
-  upcomingProjectCategories: string[];
   languages: LanguageItem[];
+  certificates: CertificateItem[];
   contact: ContactData;
 }

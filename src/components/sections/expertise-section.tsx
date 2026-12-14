@@ -49,19 +49,19 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
 
   return (
     <section
-      id="expertise"
-      aria-labelledby="expertise-heading"
-      className="bg-[#111827] py-20 text-warm-white sm:py-24 lg:py-28"
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="bg-[#111827] py-16 text-warm-white sm:py-22 lg:py-26"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
             <Reveal variant="fade-up">
               <p className="font-mono text-xs tracking-[0.16em] text-cyan uppercase">
-                04 / Core Expertise
+                02 / Skills &amp; Expertise
               </p>
               <h2
-                id="expertise-heading"
+                id="skills-heading"
                 className="mt-3 font-display text-3xl leading-[1.1] font-bold tracking-tight text-warm-white sm:text-4xl lg:text-5xl"
               >
                 Capabilities across people, systems &amp; data
@@ -69,7 +69,7 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
             </Reveal>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs text-ink-dark-muted">
               {categories.length} Domains · {totalSkillsCount} Core Areas
             </span>
@@ -77,7 +77,7 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
               className={cn(
-                "inline-flex items-center gap-2 border px-3.5 py-2 font-mono text-xs transition-colors",
+                "inline-flex min-h-11 items-center gap-2 border px-4 py-2 font-mono text-xs transition-colors",
                 showAll
                   ? "border-cyan bg-cyan/10 text-cyan"
                   : "border-white/15 bg-white/[0.03] text-warm-white hover:border-cyan hover:text-cyan",
@@ -89,51 +89,52 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
           </div>
         </div>
 
-        <LineDraw accent="subtle-dark" className="my-10" />
+        <LineDraw accent="subtle-dark" className="my-8 sm:my-10" />
 
         {showAll ? (
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {categories.map((cat, idx) => (
-              <Reveal key={cat.id} variant="fade-up" delayMs={idx * 60}>
-                <article className="flex h-full flex-col justify-between border border-white/12 bg-[#0B1220] p-6">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-cyan">
-                        {cat.code}
-                      </span>
-                      <span className="font-mono text-[10px] text-ink-dark-muted uppercase">
-                        {cat.skills.length} capabilities
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-xl font-semibold text-warm-white">
-                      {cat.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-dark-muted">
-                      {cat.subtitle}
-                    </p>
+            {categories.map((cat) => (
+              <article
+                key={cat.id}
+                className="flex h-full flex-col justify-between border border-white/12 bg-[#0B1220] p-6"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs text-cyan">
+                      {cat.code}
+                    </span>
+                    <span className="font-mono text-[10px] text-ink-dark-muted uppercase">
+                      {cat.skills.length} capabilities
+                    </span>
                   </div>
+                  <h3 className="mt-3 font-display text-xl font-semibold text-warm-white">
+                    {cat.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-dark-muted">
+                    {cat.subtitle}
+                  </p>
+                </div>
 
-                  <ul className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                    {cat.skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="border border-white/12 bg-[#172033] px-3 py-1.5 text-xs font-medium text-warm-white"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
+                <ul className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+                  {cat.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="border border-white/12 bg-[#172033] px-3 py-1.5 text-xs font-medium text-warm-white"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Category Selector Rail */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+            {/* Mobile-first touch grid -> Desktop vertical rail */}
             <div
               role="tablist"
               aria-label="Core expertise domains"
-              className="flex flex-col gap-2 lg:col-span-5"
+              className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
             >
               {categories.map((cat, index) => {
                 const isSelected = cat.id === activeCategory?.id;
@@ -148,13 +149,13 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
                     onClick={() => setSelectedId(cat.id)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
                     className={cn(
-                      "group flex items-center justify-between border px-4 py-3.5 text-left transition-all duration-150",
+                      "group flex min-h-12 items-center justify-between border px-4 py-3 text-left transition-colors duration-150",
                       isSelected
                         ? "border-cobalt bg-[#0B1220] text-warm-white"
                         : "border-white/10 bg-white/[0.02] text-ink-dark-muted hover:border-white/25 hover:text-warm-white",
                     )}
                   >
-                    <span className="flex items-center gap-3.5">
+                    <span className="flex items-center gap-3">
                       <span
                         className={cn(
                           "font-mono text-xs",
@@ -169,7 +170,7 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
                     </span>
                     <span
                       className={cn(
-                        "font-mono text-[11px]",
+                        "ml-2 font-mono text-[11px]",
                         isSelected ? "text-cyan" : "text-ink-dark-muted",
                       )}
                     >
@@ -180,7 +181,6 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
               })}
             </div>
 
-            {/* Active Category Detail Stage */}
             {activeCategory ? (
               <div
                 id={`expertise-panel-${activeCategory.id}`}
@@ -202,11 +202,11 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
                   </span>
                 </div>
 
-                <p className="mt-5 text-base leading-relaxed text-ink-dark-muted">
+                <p className="mt-5 text-sm leading-relaxed text-ink-dark-muted sm:text-base">
                   {activeCategory.subtitle}
                 </p>
 
-                <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {activeCategory.skills.map((skill, sIdx) => (
                     <li
                       key={skill}
@@ -222,8 +222,8 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
                   ))}
                 </ul>
 
-                <p className="mt-7 border-t border-white/10 pt-4 font-mono text-[11px] text-ink-dark-muted">
-                  Presented honestly by practice area—no arbitrary proficiency
+                <p className="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-ink-dark-muted">
+                  Organized by verified functional area—no arbitrary proficiency
                   percentages.
                 </p>
               </div>

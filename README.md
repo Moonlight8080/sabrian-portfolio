@@ -1,44 +1,29 @@
 # Sabrian Eka Putra (Rian) — Personal Portfolio
 
-A custom art-directed, motion-driven personal portfolio for **Sabrian Eka Putra (Rian)** — *Human Resources Administrator & IT Support | Information Systems Graduate | Data & Operations Enthusiast*.
-
-Built strictly inside `sabrian-portfolio/` with Next.js 16 App Router, React 19, TypeScript strict mode, Tailwind CSS 4, a custom lightweight Motion Design System, OWASP-hardened security headers + rotating nonce CSP, WCAG 2.2 AA accessibility, and zero-code-change replaceable media slots.
+An editorial, 3D motion-driven personal portfolio for **Sabrian Eka Putra (Rian)** — *Human Resources Administrator & IT Support | Information Systems Graduate | Data & Operations Enthusiast*.
 
 ---
 
-## 1. Architecture Overview
+## Architecture & Key Features
 
-- **Single Source of Truth:** [`src/content/profile.ts`](./src/content/profile.ts) holds all career chapters, metrics, expertise domains, education, leadership, certifications, languages, projects, and expected asset filenames.
-- **Zero-404 Asset Manifest:** [`src/lib/assets.ts`](./src/lib/assets.ts) checks `public/assets/` on the server via `node:fs` and feeds `assetManifest` to `<MediaSlot />` components so missing images display bespoke neutral placeholders cleanly without network errors.
-- **Native Motion System:** [`src/components/motion/`](./src/components/motion/) implements `MotionProvider`, `ScrollProgress`, `Reveal`, `TextReveal`, `LineDraw`, `ImageReveal`, `CountUp`, and `Lightbox` using `IntersectionObserver`, passive `requestAnimationFrame`, SVG stroke drawing, and CSS custom easing (`prefers-reduced-motion` compliant) with zero external heavy animation libraries.
-- **Security Hardening:** [`src/proxy.ts`](./src/proxy.ts) generates a per-request cryptographic nonce CSP (`'strict-dynamic'`), [`next.config.ts`](./next.config.ts) enforces `nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, and `CORP`, and [`src/lib/security.ts`](./src/lib/security.ts) validates external URLs and sanitizes JSON-LD.
+- **Interactive 3D Hero Stage ([hero-3d-stage.tsx](src/components/motion/hero-3d-stage.tsx), [hero-3d-canvas.tsx](src/components/motion/hero-3d-canvas.tsx)):** Dynamically imported (`ssr: false`) Three.js WebGL spatial core (`People · Processes · Data · Technology`) with automatic viewport/tab `requestAnimationFrame` pausing, pointer parallax, CSS 3D isometric lattice fallback for compact mobile/reduced-motion/non-WebGL devices, and automatic personal portrait override (`public/assets/profile/profile-main.webp`).
+- **Streamlined 7-Chapter UX:** `Hero` -> `About & Verified Highlights (600+, 30%, 82%, 30%)` -> `Skills & Expertise (6 interactive domains)` -> `Professional Experience (7 chapters)` -> `Selected Projects (5 verified initiatives + Case Details modal)` -> `Education, Leadership, Languages & 9 Certifications (Lightbox)` -> `Contact & Grounded Footer`.
+- **Self-Hosted Fonts & Local WebP Assets:** `Space Grotesk`, `Instrument Serif`, and `Plus Jakarta Sans` bundled via `next/font/local` (`src/app/fonts/`), paired with local curated Unsplash WebP photography in `public/assets/editorial/` (zero external network font/image dependencies).
+- **Security Hardening:** Per-request cryptographic nonce CSP (`src/proxy.ts`), `productionBrowserSourceMaps: false`, hardened headers (`next.config.ts`), `safeExternalUrl()` validation (`src/lib/security.ts`), and path-traversal-safe server `assetManifest` (`src/lib/assets.ts`).
 
 ---
 
-## 2. Running Locally & Verifying
+## Commands
 
 ```bash
 cd "C:\Users\Sabrian Eka Putra\sabrian-portfolio"
 pnpm install --frozen-lockfile
-pnpm dev
-```
-
-Open `http://localhost:3000`.
-
-### Production & QA Commands
-
-```bash
+pnpm dev          # Local development (http://localhost:3000)
 pnpm typecheck    # TypeScript strict check
-pnpm lint         # ESLint core-web-vitals + TypeScript rules
-pnpm build        # Optimized Next.js production build
-pnpm start        # Serve production build locally
-pnpm test:e2e     # Playwright E2E, responsive, security & WCAG 2.2 AA axe-core suite
+pnpm lint         # ESLint verification
+pnpm build        # Production Next.js build
+pnpm start        # Serve production build
+pnpm test:e2e     # 15 Playwright tests (10 viewports, security headers, 3D, WCAG 2.2 AA)
 ```
 
----
-
-## 3. Updating Content & Uploading Media
-
-- **Upload portraits, logos, fieldwork photos, certificates, projects, or CV PDF:** Follow [`ASSET_GUIDE.md`](./ASSET_GUIDE.md) — drop files into `public/assets/...` with the documented filenames and refresh.
-- **Update career roles, email, LinkedIn, or add project case studies:** Edit [`src/content/profile.ts`](./src/content/profile.ts).
-- **Environment variables:** Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` (and `ENABLE_HSTS=true` behind production HTTPS).
+See [`ASSET_GUIDE.md`](./ASSET_GUIDE.md) to replace editorial images with your own portraits, logos, project screenshots, certificate scans, or PDF CV with zero code changes.

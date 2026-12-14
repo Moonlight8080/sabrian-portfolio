@@ -8,6 +8,7 @@
   --warm-white: #f5f6f8;
   --warm-surface: #eceef2;
   --cobalt: #4263eb;
+  --cobalt-accessible: #2d4bd6;
   --cobalt-hover: #3451d1;
   --cyan: #38bdf8;
   --muted-grey: #707989;
@@ -19,15 +20,8 @@
   --ink-on-light-secondary: #2b3444;
   --ink-on-light-muted: #4d5666;
 
-  /* Hairline Rules & Borders */
-  --rule-dark: rgba(245, 246, 248, 0.12);
-  --rule-dark-strong: rgba(245, 246, 248, 0.24);
-  --rule-light: rgba(11, 18, 32, 0.12);
-  --rule-light-strong: rgba(11, 18, 32, 0.24);
-
-  /* Motion Curves & Durations */
+  /* Motion Curves */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -37,6 +31,7 @@
   --color-warm-white: var(--warm-white);
   --color-warm-surface: var(--warm-surface);
   --color-cobalt: var(--cobalt);
+  --color-cobalt-accessible: var(--cobalt-accessible);
   --color-cobalt-hover: var(--cobalt-hover);
   --color-cyan: var(--cyan);
   --color-muted-grey: var(--muted-grey);
@@ -54,7 +49,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.25rem;
+  scroll-padding-top: 5rem;
   background-color: var(--midnight);
   color: var(--ink-on-dark);
 }
@@ -74,7 +69,7 @@ body {
   color: var(--warm-white);
 }
 
-/* Crisp keyboard focus states across both light and dark sections */
+/* Crisp keyboard focus states across dark and light sections */
 :where(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
@@ -82,14 +77,14 @@ body {
 }
 
 .section-light :where(a, button, summary, [tabindex]):focus-visible {
-  outline-color: var(--cobalt);
+  outline-color: var(--cobalt-accessible);
 }
 
-/* Architectural editorial grid textures (zero noise bloat) */
+/* Subtle architectural grids */
 .dark-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(245, 246, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 246, 248, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 246, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 246, 248, 0.04) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -100,11 +95,57 @@ body {
   background-size: 36px 36px;
 }
 
-/* Hero Choreographed Opening Sequence (Progressive Enhancement) */
+/* CSS 3D Isometric Fallback Motion for Hero Stage */
+@keyframes iso-spin-slow {
+  from {
+    transform: rotateX(58deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(58deg) rotateZ(360deg);
+  }
+}
+
+@keyframes iso-spin-reverse {
+  from {
+    transform: rotateY(52deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateY(52deg) rotateZ(0deg);
+  }
+}
+
+@keyframes iso-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(6deg);
+  }
+}
+
+.iso-3d-scene {
+  perspective: 700px;
+  transform-style: preserve-3d;
+}
+
+.iso-ring-outer {
+  animation: iso-spin-slow 18s linear infinite;
+}
+
+.iso-ring-inner {
+  animation: iso-spin-reverse 14s linear infinite;
+}
+
+.iso-core {
+  animation: iso-float 5.5s ease-in-out infinite;
+}
+
+/* Hero Opening Choreography (fast, readable immediately) */
 @keyframes hero-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -116,25 +157,12 @@ body {
   from {
     opacity: 0.001;
     clip-path: inset(0 0 100% 0);
-    transform: translate3d(0, 26px, 0);
+    transform: translate3d(0, 20px, 0);
   }
   to {
     opacity: 1;
     clip-path: inset(0 0 0 0);
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes hero-portrait-unveil {
-  from {
-    opacity: 0.001;
-    clip-path: inset(0 0 100% 0);
-    transform: scale(1.04);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: scale(1);
   }
 }
 
@@ -154,57 +182,48 @@ body {
     opacity: 0.55;
   }
   50% {
-    transform: translateY(7px);
+    transform: translateY(6px);
     opacity: 1;
   }
 }
 
-.hero-beat-bg {
-  animation: hero-fade-up 420ms var(--ease-editorial) both;
-}
-
 .hero-beat-eyebrow {
-  animation: hero-fade-up 420ms var(--ease-editorial) 40ms both;
+  animation: hero-fade-up 380ms var(--ease-editorial) 30ms both;
 }
 
 .hero-beat-name-1 {
-  animation: hero-clip-up 480ms var(--ease-editorial) 90ms both;
+  animation: hero-clip-up 440ms var(--ease-editorial) 70ms both;
 }
 
 .hero-beat-name-2 {
-  animation: hero-clip-up 500ms var(--ease-editorial) 150ms both;
+  animation: hero-clip-up 460ms var(--ease-editorial) 120ms both;
 }
 
 .hero-beat-line {
   transform-origin: left center;
-  animation: hero-line-grow 460ms var(--ease-editorial) 200ms both;
+  animation: hero-line-grow 420ms var(--ease-editorial) 160ms both;
 }
 
 .hero-beat-tagline {
-  animation: hero-fade-up 420ms var(--ease-editorial) 230ms both;
+  animation: hero-fade-up 380ms var(--ease-editorial) 190ms both;
 }
 
 .hero-beat-copy {
-  animation: hero-fade-up 440ms var(--ease-editorial) 270ms both;
-}
-
-.hero-beat-portrait {
-  animation: hero-portrait-unveil 560ms var(--ease-editorial) 290ms both;
+  animation: hero-fade-up 400ms var(--ease-editorial) 220ms both;
 }
 
 .hero-beat-cta {
-  animation: hero-fade-up 420ms var(--ease-editorial) 320ms both;
+  animation: hero-fade-up 380ms var(--ease-editorial) 250ms both;
 }
 
 .hero-beat-scroll {
-  animation: hero-fade-up 420ms var(--ease-editorial) 380ms both;
+  animation: hero-fade-up 380ms var(--ease-editorial) 300ms both;
 }
 
 .scroll-cue-dot {
   animation: scroll-cue-pulse 2.2s ease-in-out infinite;
 }
 
-/* Reduced Motion Override: immediate readability, zero blocking motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -219,17 +238,18 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  .hero-beat-bg,
   .hero-beat-eyebrow,
   .hero-beat-name-1,
   .hero-beat-name-2,
   .hero-beat-line,
   .hero-beat-tagline,
   .hero-beat-copy,
-  .hero-beat-portrait,
   .hero-beat-cta,
   .hero-beat-scroll,
-  .scroll-cue-dot {
+  .scroll-cue-dot,
+  .iso-ring-outer,
+  .iso-ring-inner,
+  .iso-core {
     animation: none !important;
     opacity: 1 !important;
     clip-path: none !important;

@@ -25,10 +25,12 @@ export function MediaSlot({
 }: MediaSlotProps) {
   const [failed, setFailed] = useState(false);
 
-  const showImage = exists && !failed;
+  const resolvedSrc = exists ? asset.src : asset.fallbackSrc;
+  const usingFallback = !exists && Boolean(asset.fallbackSrc);
+  const showImage = Boolean(resolvedSrc) && !failed;
   const isDark = theme === "dark";
 
-  if (showImage) {
+  if (showImage && resolvedSrc) {
     return (
       <div
         className={cn(
@@ -41,7 +43,7 @@ export function MediaSlot({
         )}
       >
         <Image
-          src={asset.src}
+          src={resolvedSrc}
           alt={asset.alt}
           fill
           priority={priority}
@@ -58,6 +60,9 @@ export function MediaSlot({
             variant === "logo" ? "object-contain p-1.5" : "object-cover",
           )}
         />
+        {usingFallback ? (
+          <span className="sr-only">Editorial reference photography</span>
+        ) : null}
       </div>
     );
   }
@@ -72,7 +77,7 @@ export function MediaSlot({
     return (
       <div
         role="img"
-        aria-label={`${asset.caption} logo placeholder`}
+        aria-label={`${asset.caption} emblem`}
         className={cn(
           "flex h-11 w-11 shrink-0 items-center justify-center border font-display text-xs font-bold tracking-wider uppercase",
           isDark
@@ -89,7 +94,7 @@ export function MediaSlot({
   return (
     <div
       role="img"
-      aria-label={`${asset.alt} (visual slot ready for upload: ${asset.src})`}
+      aria-label={`${asset.alt} (visual slot: ${asset.src})`}
       className={cn(
         "relative flex flex-col justify-between overflow-hidden border p-5 sm:p-6",
         isDark
@@ -145,7 +150,7 @@ export function MediaSlot({
             isDark ? "text-[#A6B0C2]" : "text-[#4D5666]",
           )}
         >
-          Slot: {asset.src}
+          {asset.src}
         </p>
       </div>
 
@@ -158,7 +163,7 @@ export function MediaSlot({
         )}
       >
         <span>{asset.recommendedSize}</span>
-        <span>Awaiting asset</span>
+        <span>Upload ready</span>
       </div>
     </div>
   );

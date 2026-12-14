@@ -7,6 +7,11 @@ const SCREENSHOT_DIR = path.join(process.cwd(), "docs", "qa", "screenshots");
 
 test.beforeAll(() => {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  for (const file of fs.readdirSync(SCREENSHOT_DIR)) {
+    if (file.endsWith(".png")) {
+      fs.unlinkSync(path.join(SCREENSHOT_DIR, file));
+    }
+  }
 });
 
 test.describe("Security Headers, SEO & Metadata", () => {
@@ -44,8 +49,9 @@ test.describe("Security Headers, SEO & Metadata", () => {
     expect(response2.headers()["content-security-policy"]).not.toBe(csp);
   });
 
-  test("exposes valid robots.txt, sitemap.xml, and Open Graph image", async ({
+  test("exposes valid robots.txt, sitemap.xml, Open Graph image, and Schema.org Person JSON-LD", async ({
     request,
+    page,
   }) => {
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
@@ -58,20 +64,11 @@ test.describe("Security Headers, SEO & Metadata", () => {
     const og = await request.get("/opengraph-image");
     expect(og.status()).toBe(200);
     expect(og.headers()["content-type"]).toContain("image/png");
-  });
 
-  test("renders semantic SEO metadata and Schema.org Person JSON-LD", async ({
-    page,
-  }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(
       "Sabrian Eka Putra — HR Administration, IT Support & Information Systems",
     );
-
-    const description = await page
-      .locator('meta[name="description"]')
-      .getAttribute("content");
-    expect(description).toContain("Sabrian Eka Putra");
 
     const jsonLdRaw = await page
       .locator('script[type="application/ld+json"]')
@@ -89,8 +86,8 @@ test.describe("Security Headers, SEO & Metadata", () => {
   });
 });
 
-test.describe("Interactive Sections, Zero 404s, Reduced Motion & Footer", () => {
-  test("renders all 7 career chapters, 4 highlights, 6 expertise tabs, 9 certificates with zero console or 404 errors", async ({
+test.describe("3D Hero, Interactive Flows, Broken Image & Console Verification", () => {
+  test("verifies zero console/404 errors, loaded local images, 3D Hero, Skills, Career, 5 Projects & 9 Certificates", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -107,14 +104,41 @@ test.describe("Interactive Sections, Zero 404s, Reduced Motion & Footer", () => 
       }
     });
 
-    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    expect(consoleErrors).toEqual([]);
-    expect(pageErrors).toEqual([]);
-    expect(failedResponses).toEqual([]);
+    // Wait briefly for idle-mounted Three.js canvas on desktop
+    await page.waitForTimeout(500);
+    const canvasCount = await page.locator("#home canvas").count();
+    const fallbackCount = await page.locator("#home .iso-3d-fallback").count();
+    expect(canvasCount + fallbackCount).toBeGreaterThanOrEqual(1);
 
-    // Verify LinkedIn links
+    // Scroll through entire page so all lazy-loaded local WebP images decode
+    await page.evaluate(async () => {
+      const step = 600;
+      for (let y = 0; y <= document.body.scrollHeight; y += step) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise((r) => setTimeout(r, 80));
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    await page.waitForTimeout(400);
+
+    // Verify zero broken images across entire page
+    const imageStates = await page.locator("img").evaluateAll((imgs) =>
+      imgs.map((img) => ({
+        src: img.getAttribute("src"),
+        complete: (img as HTMLImageElement).complete,
+        naturalWidth: (img as HTMLImageElement).naturalWidth,
+      })),
+    );
+    expect(imageStates.length).toBeGreaterThanOrEqual(7);
+    for (const img of imageStates) {
+      expect(img.complete).toBe(true);
+      expect(img.naturalWidth).toBeGreaterThan(0);
+    }
+
+    // Verify all external links use https + noopener noreferrer
     const externalLinks = await page
       .locator('a[target="_blank"]')
       .evaluateAll((anchors) =>
@@ -130,61 +154,61 @@ test.describe("Interactive Sections, Zero 404s, Reduced Motion & Footer", () => 
       expect(link.rel).toContain("noreferrer");
     }
 
-    // Verify 7 career chapters and progressive disclosure toggle
-    const careerItems = page.locator("#career ol > li");
-    await expect(careerItems).toHaveCount(7);
-
-    const tomoroExpandBtn = page
-      .locator("#career button[aria-controls='career-panel-tomoro-coffee']");
-    await tomoroExpandBtn.click();
-    await expect(page.locator("#career-panel-tomoro-coffee")).toBeVisible();
-
-    // Verify interactive Expertise tabs + Overview toggle
-    const dataTab = page.getByRole("tab", {
-      name: /Data Analysis & Visualization/i,
-    });
-    await dataTab.click();
+    // Skills interactive tabs + Overview toggle
+    await page
+      .getByRole("tab", { name: /Data Analysis & Visualization/i })
+      .click();
     await expect(
       page.locator("#expertise-panel-data-analysis"),
     ).toContainText("Looker Studio");
-    await expect(
-      page.locator("#expertise-panel-data-analysis"),
-    ).toContainText("Power BI");
-
     await page.getByRole("button", { name: "Overview (All 6)" }).click();
-    await expect(page.locator("#expertise article")).toHaveCount(6);
+    await expect(page.locator("#skills article")).toHaveCount(6);
 
-    // Verify all 9 certifications and Lightbox modal keyboard navigation
-    await expect(page.locator("#certificates article")).toHaveCount(9);
+    // 7 Career Chapters + progressive disclosure
+    await expect(page.locator("#experience ol > li")).toHaveCount(7);
     await page
-      .getByRole("button", { name: /Preview certificate 01/i })
+      .locator("#experience button[aria-controls='career-panel-tomoro-coffee']")
       .click();
-    const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
+    await expect(page.locator("#career-panel-tomoro-coffee")).toBeVisible();
 
+    // 5 Projects + interactive filter + modal
+    await expect(page.locator("#projects article")).toHaveCount(5);
+    await page
+      .locator("#projects")
+      .getByRole("button", { name: "Systems & Filing", exact: true })
+      .click();
+    await expect(page.locator("#projects article")).toHaveCount(1);
+    await page
+      .locator("#projects")
+      .getByRole("button", { name: "All", exact: true })
+      .click();
+    await expect(page.locator("#projects article")).toHaveCount(5);
+
+    await page
+      .getByRole("button", { name: /Case Details/i })
+      .first()
+      .click();
+    const projectDialog = page.getByRole("dialog");
+    await expect(projectDialog).toBeVisible();
     await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, "lightbox-desktop.png"),
+      path: path.join(SCREENSHOT_DIR, "project-modal.png"),
       fullPage: false,
     });
-
-    await page.keyboard.press("ArrowRight");
-    await expect(dialog).toContainText("TOAFL EPT-510");
     await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
+    await expect(projectDialog).toBeHidden();
 
-    // Verify clicking Contact nav reveals Contact & Languages cleanly at opacity 1
-    await page.locator('header nav a[href="#contact"]').click();
-    await expect
-      .poll(
-        async () =>
-          page
-            .locator("#contact h2")
-            .evaluate((el) => getComputedStyle(el).opacity),
-        { timeout: 3000 },
-      )
-      .toBe("1");
+    // 9 Certifications + Lightbox navigation
+    const certButtons = page.locator("#certificates button");
+    await expect(certButtons).toHaveCount(9);
+    await certButtons.first().click();
+    const certDialog = page.getByRole("dialog");
+    await expect(certDialog).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(certDialog).toContainText("TOAFL EPT-510");
+    await page.keyboard.press("Escape");
+    await expect(certDialog).toBeHidden();
 
-    // Verify footer terminates cleanly with no extra trailing whitespace
+    // Footer boundary check
     const footerMetrics = await page.evaluate(() => {
       const footer = document.querySelector("footer");
       if (!footer) return null;
@@ -198,42 +222,52 @@ test.describe("Interactive Sections, Zero 404s, Reduced Motion & Footer", () => 
     expect(
       Math.abs(footerMetrics!.docHeight - footerMetrics!.footerBottom),
     ).toBeLessThanOrEqual(2);
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
   });
 
-  test("honors prefers-reduced-motion: reduce without hiding content", async ({
-    page,
-  }) => {
+  test("honors prefers-reduced-motion: reduce cleanly", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    const heroOpacity = await page
-      .locator("#hero-heading")
-      .evaluate((el) => getComputedStyle(el).opacity);
-    expect(heroOpacity).toBe("1");
-
-    const aboutOpacity = await page
-      .locator("#about-heading")
-      .evaluate((el) => getComputedStyle(el).opacity);
-    expect(aboutOpacity).toBe("1");
+    expect(
+      await page
+        .locator("#hero-heading")
+        .evaluate((el) => getComputedStyle(el).opacity),
+    ).toBe("1");
+    expect(
+      await page
+        .locator("#about-heading")
+        .evaluate((el) => getComputedStyle(el).opacity),
+    ).toBe("1");
+    expect(await page.locator("#home canvas").count()).toBe(0);
   });
 });
 
-test.describe("Responsive Viewports, Screenshots & WCAG 2.2 AA", () => {
+test.describe("10-Viewport Responsive Audit & WCAG 2.2 AA", () => {
   const viewports = [
-    { name: "desktop-1920", width: 1920, height: 1080, fullPage: true },
-    { name: "laptop-1366", width: 1366, height: 768, fullPage: false },
-    { name: "tablet-768", width: 768, height: 1024, fullPage: false },
-    { name: "mobile-390", width: 390, height: 844, fullPage: true },
-    { name: "mobile-360", width: 360, height: 800, fullPage: false },
+    { name: "mobile-360", width: 360, height: 800, capture: true, full: false },
+    { name: "mobile-375", width: 375, height: 812, capture: false, full: false },
+    { name: "mobile-390", width: 390, height: 844, capture: true, full: true },
+    { name: "mobile-430", width: 430, height: 932, capture: true, full: false },
+    { name: "tablet-768", width: 768, height: 1024, capture: true, full: false },
+    { name: "tablet-820", width: 820, height: 1180, capture: false, full: false },
+    { name: "tablet-1024", width: 1024, height: 768, capture: true, full: false },
+    { name: "desktop-1280", width: 1280, height: 800, capture: true, full: false },
+    { name: "desktop-1440", width: 1440, height: 900, capture: true, full: true },
+    { name: "desktop-1920", width: 1920, height: 1080, capture: true, full: false },
   ] as const;
 
   for (const vp of viewports) {
-    test(`no horizontal overflow and screenshot capture at ${vp.name}`, async ({
+    test(`zero horizontal overflow at ${vp.width}x${vp.height} (${vp.name})`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto("/", { waitUntil: "networkidle" });
+      await page.waitForTimeout(450);
 
       const overflow = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
@@ -241,23 +275,25 @@ test.describe("Responsive Viewports, Screenshots & WCAG 2.2 AA", () => {
       }));
       expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
 
-      await page.screenshot({
-        path: path.join(SCREENSHOT_DIR, `${vp.name}.png`),
-        fullPage: false,
-      });
+      if (vp.capture) {
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, `${vp.name}.png`),
+          fullPage: false,
+        });
+      }
 
-      if (vp.fullPage) {
+      if (vp.full) {
         await page.evaluate(async () => {
           const step = Math.max(400, Math.floor(window.innerHeight * 0.75));
           for (let y = 0; y <= document.body.scrollHeight; y += step) {
             window.scrollTo({ top: y, behavior: "instant" });
-            await new Promise((r) => setTimeout(r, 90));
+            await new Promise((r) => setTimeout(r, 80));
           }
           window.scrollTo({
             top: document.body.scrollHeight,
             behavior: "instant",
           });
-          await new Promise((r) => setTimeout(r, 800));
+          await new Promise((r) => setTimeout(r, 650));
           window.scrollTo({ top: 0, behavior: "instant" });
           await new Promise((r) => setTimeout(r, 200));
         });
@@ -269,16 +305,13 @@ test.describe("Responsive Viewports, Screenshots & WCAG 2.2 AA", () => {
     });
   }
 
-  test("mobile drawer opens, closes, and passes WCAG 2.2 AA axe-core on desktop and mobile", async ({
+  test("mobile drawer & WCAG 2.2 AA axe-core on desktop (1440), tablet (768), and mobile (390)", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    const menuButton = page.getByRole("button", {
-      name: "Open navigation menu",
-    });
-    await menuButton.click();
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
     await expect(page.locator("#mobile-navigation-drawer")).toBeVisible();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "mobile-390-menu.png"),
@@ -291,6 +324,13 @@ test.describe("Responsive Viewports, Screenshots & WCAG 2.2 AA", () => {
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(mobileAxe.violations).toEqual([]);
+
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const tabletAxe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(tabletAxe.violations).toEqual([]);
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });

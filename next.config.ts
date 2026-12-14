@@ -44,6 +44,7 @@ const baseSecurityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  productionBrowserSourceMaps: false,
   images: {
     formats: ["image/avif", "image/webp"],
   },
@@ -55,6 +56,15 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/images/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/assets/editorial/(.*)",
         headers: [
           {
             key: "Cache-Control",
