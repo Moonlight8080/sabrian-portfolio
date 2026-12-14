@@ -51,6 +51,14 @@ test.describe("Sabrian Portfolio — Static Dist E2E, Responsive & WCAG 2.2 AA",
 
     // Capture desktop Light Mode screenshot
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "light-desktop-1440.png"), fullPage: false });
+
+    // Nested SPA route refresh fallback check
+    const nestedResp = await page.goto("/projects/bps-efiling-ppid", { waitUntil: "networkidle" });
+    expect(nestedResp?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const reloadResp = await page.reload({ waitUntil: "networkidle" });
+    expect(reloadResp?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
   test("persists Dark Mode & Bahasa Indonesia across reload and passes WCAG 2.2 AA in both themes", async ({

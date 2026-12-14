@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.23.0",
   "description": "Personal portfolio website for Sabrian Eka Putra (Rian) — HR Administration, IT Support, HRIS/HRMS, and Information Systems.",
   "scripts": {
     "dev": "vite",

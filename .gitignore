@@ -7,6 +7,10 @@ dist/
 dist-ssr/
 *.local
 
+# Platform & local agent state
+.vercel/
+.ai-memory/
+
 # Environment files
 .env
 .env.local

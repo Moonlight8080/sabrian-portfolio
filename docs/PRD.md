@@ -2,7 +2,7 @@
 
 **Version:** 2.0  
 **Owner:** Sabrian Eka Putra (Rian)  
-**Target Artifact:** `C:\Users\Sabrian Eka Putra\sabrian-portfolio`
+**Target Artifact:** `<workspace>/sabrian-portfolio`
 
 ---
 

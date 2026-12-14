@@ -2,7 +2,7 @@
 
 **Audit Date:** 2026-12-14  
 **Baseline Checkpoint Commit:** `4815e9d` (`chore: checkpoint pre-vite-react-rebuild`)  
-**Workspace:** `C:\Users\Sabrian Eka Putra\sabrian-portfolio`  
+**Workspace:** `<workspace>/sabrian-portfolio`  
 **Toolchain Observed:** Node `v26.13.0`, `pnpm` `12.23.0`, `npm` `11.20.0`, Git `2.56.1`, Google Chrome installed locally, WSL2 not installed.
 
 ---
