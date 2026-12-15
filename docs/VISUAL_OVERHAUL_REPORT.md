@@ -1,6 +1,7 @@
 # Visual Overhaul Report — `sabrian-portfolio`
 
 **Date:** 2026-12-15  
+**Overhaul Commit:** `f4baeb9e342d1b0ea0ddadb34fc1c3c3fcd7ca3c`  
 **Architecture Preserved:** React 19 + TypeScript (strict) + Vite 8 + Tailwind CSS v4  
 **Primary Visual Reference:** `https://latasyaportfolio.vercel.app/` *(Note: `pramudyadji.com` and `galuhgumelar.my.id` presented automated anti-bot browser challenges and were not bypassed.)*
 
