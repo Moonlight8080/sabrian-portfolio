@@ -18,7 +18,19 @@ pnpm preview
 
 ---
 
-## 2. Deploy to Shared Hosting / cPanel (Apache)
+## 2. Deploy to Vercel Hobby (Free — Primary Production Host)
+This repository includes a minimal `vercel.json` configured for **Vite** (`pnpm install`, `pnpm build`, output `dist`, SPA deep-link rewrites to `/index.html`, and HTTP security headers) while preserving `public/.htaccess` and `public/_redirects` for other hosts.
+
+```powershell
+# Deploy directly to production on Vercel Hobby Free ($0)
+vercel deploy --prod --yes
+```
+
+Live production URL: `https://sabrian-portfolio.vercel.app`
+
+---
+
+## 3. Deploy to Shared Hosting / cPanel (Apache)
 1. Run `npm run build` locally.
 2. Open your cPanel **File Manager** and navigate to `public_html/` (or your addon domain folder).
 3. Upload **all contents inside `dist/`** (including hidden files like `.htaccess` — enable "Show Hidden Files" in cPanel settings so `.htaccess` is visible).

@@ -6,6 +6,45 @@ import { Modal } from "@/components/ui/Modal";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
+function ProjectMedia({
+  project,
+  hoverScale = false,
+}: {
+  project: ProjectItem;
+  hoverScale?: boolean;
+}) {
+  const isContain = project.imageFit === "contain";
+  const imgClass = cn(
+    "h-full w-full transition-transform duration-500",
+    isContain
+      ? "object-contain p-1.5"
+      : cn("object-cover", project.imagePosition || "object-center"),
+    hoverScale && !isContain ? "group-hover:scale-[1.03]" : ""
+  );
+
+  return (
+    <div
+      className={cn(
+        "aspect-[16/9] w-full overflow-hidden",
+        isContain ? "bg-[#f8fafc]" : "bg-[var(--bg-subtle)]"
+      )}
+    >
+      <picture>
+        {project.webpImage && <source srcSet={project.webpImage} type="image/webp" />}
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          width={960}
+          height={540}
+          loading="lazy"
+          decoding="async"
+          className={imgClass}
+        />
+      </picture>
+    </div>
+  );
+}
+
 export function ProjectsSection() {
   const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("all");
@@ -72,21 +111,11 @@ export function ProjectsSection() {
           {visibleProjects.map((project, idx) => (
             <Reveal
               key={project.id}
-              delayMs={idx * 50}
+              delayMs={idx * 40}
               className={cn(idx === 0 && visibleProjects.length % 2 === 1 ? "md:col-span-2" : "")}
             >
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] transition-colors hover:border-[var(--border-strong)]">
-                <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--bg-subtle)]">
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width={960}
-                    height={540}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
+                <ProjectMedia project={project} hoverScale />
 
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div>
@@ -113,7 +142,7 @@ export function ProjectsSection() {
                       {project.tools.slice(0, 3).map((tool) => (
                         <span
                           key={tool}
-                          className="rounded-md bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-secondary)] border border-[var(--border-subtle)]"
+                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
                         >
                           {tool}
                         </span>
@@ -124,7 +153,7 @@ export function ProjectsSection() {
                       type="button"
                       onClick={() => setActiveProject(project)}
                       data-testid={`open-project-${project.id}`}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--accent)] border border-[var(--border-subtle)] transition-colors hover:border-[var(--accent)] cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] cursor-pointer"
                     >
                       <span>{t.projects.openCaseStudy}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -159,14 +188,8 @@ export function ProjectsSection() {
               {activeProject.organization}
             </p>
 
-            <div className="mt-6 aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
-              <img
-                src={activeProject.image}
-                alt={activeProject.imageAlt}
-                width={960}
-                height={540}
-                className="h-full w-full object-cover"
-              />
+            <div className="mt-6 overflow-hidden rounded-xl border border-[var(--border-subtle)]">
+              <ProjectMedia project={activeProject} />
             </div>
 
             <dl className="mt-6 space-y-5 text-sm leading-relaxed">

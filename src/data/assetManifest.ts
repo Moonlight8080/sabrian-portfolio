@@ -1,0 +1,114 @@
+/**
+ * Centralized, verified asset manifest for sabrian-portfolio.
+ * All paths with spaces are safely URI-encoded so Vite and Vercel CDN serve them cleanly.
+ * Original user-uploaded PNG masters are preserved alongside optimized WebP companions.
+ */
+
+const enc = (path: string): string => encodeURI(path);
+
+export const assetManifest = {
+  portrait: {
+    src: enc("/assets/profile/1000001407.png"),
+    webpSrc: enc("/assets/profile/1000001407-opt.webp"),
+    width: 1080,
+    height: 1441,
+    isPlaceholder: false,
+  },
+  editorial: {
+    bpsPortal: {
+      src: enc("/assets/editorial/LPNK Digital e-Filing PPID Portal Support.png"),
+      webpSrc: enc("/assets/editorial/LPNK Digital e-Filing PPID Portal Support-opt.webp"),
+      fit: "cover" as const,
+      position: "object-top",
+    },
+    bpsFasih: {
+      src: enc("/assets/editorial/Economic Census 2026 SE2026 Field Data Digitization.png"),
+      webpSrc: enc("/assets/editorial/Economic Census 2026 SE2026 Field Data Digitization-opt.webp"),
+      fit: "contain" as const,
+      position: "object-center",
+    },
+    bjfReporting: {
+      src: enc("/assets/editorial/Archive Standardization Visual Reporting Workflow.webp"),
+      webpSrc: undefined,
+      fit: "cover" as const,
+      position: "object-center",
+    },
+    uinLogo: {
+      src: enc("/assets/editorial/logo uin.jpg"),
+      width: 554,
+      height: 554,
+    },
+    operationsOffice: {
+      src: enc("/assets/editorial/operations-office.webp"),
+      webpSrc: undefined,
+      fit: "cover" as const,
+      position: "object-center",
+    },
+    techInfrastructure: {
+      src: enc("/assets/editorial/tech-infrastructure.webp"),
+      webpSrc: undefined,
+      fit: "cover" as const,
+      position: "object-center",
+    },
+    workspaceMinimal: {
+      src: enc("/assets/editorial/workspace-minimal.webp"),
+      webpSrc: undefined,
+      fit: "cover" as const,
+      position: "object-center",
+    },
+  },
+  certificates: {
+    maganghubBps: {
+      src: enc("/assets/certificates/sertifikat_maganghub - Sabrian Eka Putra-1.jpg"),
+      width: 1683,
+      height: 1190,
+    },
+    essentialAdaptability: {
+      src: enc("/assets/certificates/Essential Skills - Adaptability-1.jpg"),
+      width: 1683,
+      height: 1191,
+    },
+    essentialDesignThinking: {
+      src: enc("/assets/certificates/Essential Skills - Design Thinking-1.jpg"),
+      width: 1683,
+      height: 1191,
+    },
+    dicodingFabric: {
+      src: enc(
+        "/assets/certificates/sertifikat_course_902_Belajar Penerapan Data Science dengan Microsoft Fabric-1.jpg"
+      ),
+      width: 1683,
+      height: 1190,
+    },
+    dicodingPython: {
+      src: enc("/assets/certificates/sertifikat_course_Memulai Pemrograman dengan Python-1.jpg"),
+      width: 1683,
+      height: 1190,
+    },
+    dicodingDataScience: {
+      src: enc("/assets/certificates/sertifikat_course_Belajar Dasar Data Science-1.jpg"),
+      width: 1683,
+      height: 1190,
+    },
+    dicodingFinancialLiteracy: {
+      src: enc("/assets/certificates/sertifikat_course_Introduction to Financial Literacy-1.jpg"),
+      width: 1683,
+      height: 1190,
+    },
+    dicodingAi: {
+      src: enc("/assets/certificates/sertifikat_course_Belajar Dasar AI-1.jpg"),
+      width: 1683,
+      height: 1190,
+    },
+    uinEpt510: {
+      src: enc("/assets/certificates/Sertifikat Toafl - Sabrian Eka Putra-1.jpg"),
+      width: 1440,
+      height: 1012,
+    },
+    myskillFrontend: {
+      src: enc("/assets/certificates/Sabrian Eka Putra  - E-Certif SC Introduction to Frontend-1.jpg"),
+      width: 1440,
+      height: 810,
+    },
+  },
+} as const;

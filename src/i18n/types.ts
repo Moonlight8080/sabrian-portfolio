@@ -9,6 +9,35 @@ export type ProjectCategory =
 
 export type SkillLevel = "practiced" | "familiar" | "developing";
 
+export type SkillIconKey =
+  | "excel"
+  | "googlesheets"
+  | "looker"
+  | "powerbi"
+  | "mysql"
+  | "postgresql"
+  | "sqlserver"
+  | "sql"
+  | "python"
+  | "htmlcss"
+  | "github"
+  | "googleworkspace"
+  | "notion"
+  | "figma"
+  | "msoffice"
+  | "hrms"
+  | "hradmin"
+  | "efiling"
+  | "workflow"
+  | "fasih"
+  | "ebmn"
+  | "troubleshooting"
+  | "maintenance"
+  | "infrastructure"
+  | "uml"
+  | "crud"
+  | "data";
+
 export interface MetricItem {
   id: string;
   value: string;
@@ -46,16 +75,21 @@ export interface ProjectItem {
   outcome: string;
   tools: string[];
   image: string;
+  webpImage?: string;
+  imageFit?: "cover" | "contain";
+  imagePosition?: string;
   imageAlt: string;
 }
 
 export interface SkillGroup {
   id: string;
+  code: string;
   title: string;
   subtitle: string;
   skills: {
     name: string;
     level: SkillLevel;
+    iconKey: SkillIconKey;
   }[];
 }
 
@@ -64,8 +98,15 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   year: string;
+  dateLabel: string;
   category: string;
   summary: string;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+  credentialId?: string;
+  verifyUrl?: string;
 }
 
 export interface PortfolioDictionary {
@@ -100,6 +141,7 @@ export interface PortfolioDictionary {
     location: string;
     primaryCta: string;
     secondaryCta: string;
+    linkedInCta: string;
     portraitCaptionPlaceholder: string;
     portraitCaptionReal: string;
     portraitAltPlaceholder: string;
@@ -147,6 +189,7 @@ export interface PortfolioDictionary {
     eyebrow: string;
     heading: string;
     subheading: string;
+    allFilterLabel: string;
     levelLegend: Record<SkillLevel, string>;
     groups: SkillGroup[];
   };
@@ -158,7 +201,8 @@ export interface PortfolioDictionary {
     period: string;
     location: string;
     narrative: string[];
-    campusAlt: string;
+    uinLogoAlt: string;
+    uinCrestCaption: string;
     leadershipHeading: string;
     leadership: {
       role: string;
@@ -171,10 +215,16 @@ export interface PortfolioDictionary {
       name: string;
       proficiency: string;
     }[];
+    credentialsEyebrow: string;
     certificationsHeading: string;
     certificationsSubheading: string;
+    additionalCredentialsHeading: string;
+    scanNotAttachedLabel: string;
     viewCertificate: string;
-    certModalNote: string;
+    verifyCredential: string;
+    credentialIdLabel: string;
+    issuedLabel: string;
+    certModalClose: string;
     certifications: CertificationItem[];
   };
   contact: {

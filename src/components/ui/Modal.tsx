@@ -1,15 +1,24 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ModalProps {
   open: boolean;
   onClose: () => void;
   titleId: string;
   closeLabel: string;
+  size?: "default" | "wide";
   children: ReactNode;
 }
 
-export function Modal({ open, onClose, titleId, closeLabel, children }: ModalProps) {
+export function Modal({
+  open,
+  onClose,
+  titleId,
+  closeLabel,
+  size = "default",
+  children,
+}: ModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -19,7 +28,6 @@ export function Modal({ open, onClose, titleId, closeLabel, children }: ModalPro
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Move focus to close button on open
     requestAnimationFrame(() => {
       closeButtonRef.current?.focus();
     });
@@ -42,7 +50,7 @@ export function Modal({ open, onClose, titleId, closeLabel, children }: ModalPro
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-3 backdrop-blur-xs sm:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -52,14 +60,17 @@ export function Modal({ open, onClose, titleId, closeLabel, children }: ModalPro
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-modal)] sm:p-8"
+        className={cn(
+          "relative max-h-[92vh] w-full overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-[var(--text-primary)] shadow-[var(--shadow-modal)] sm:p-8",
+          size === "wide" ? "max-w-5xl" : "max-w-3xl"
+        )}
       >
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
-          className="sticky top-0 float-right inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+          className="sticky top-0 z-10 float-right inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] cursor-pointer"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>

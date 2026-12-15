@@ -1,8 +1,15 @@
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { SkillLevel } from "@/i18n/types";
+import { SkillIcon } from "@/components/ui/SkillIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+
+const LEVEL_DOT_STYLES: Record<SkillLevel, string> = {
+  practiced: "bg-[var(--accent-solid)]",
+  familiar: "bg-[var(--text-secondary)]",
+  developing: "bg-[var(--border-strong)]",
+};
 
 const LEVEL_BADGE_STYLES: Record<SkillLevel, string> = {
   practiced: "bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/25",
@@ -12,10 +19,12 @@ const LEVEL_BADGE_STYLES: Record<SkillLevel, string> = {
 
 export function SkillsSection() {
   const { t } = useLanguage();
-  const [activeGroupId, setActiveGroupId] = useState<string>(t.skills.groups[0]?.id ?? "hr-admin");
+  const [selectedGroupId, setSelectedGroupId] = useState<string>("all");
 
-  const activeGroup =
-    t.skills.groups.find((group) => group.id === activeGroupId) ?? t.skills.groups[0];
+  const visibleGroups =
+    selectedGroupId === "all"
+      ? t.skills.groups
+      : t.skills.groups.filter((group) => group.id === selectedGroupId);
 
   return (
     <section
@@ -41,92 +50,132 @@ export function SkillsSection() {
           </div>
         </Reveal>
 
-        {/* Legend */}
+        {/* Honest Practice Legend */}
         <div className="mt-6 flex flex-wrap items-center gap-3 text-xs">
           {(["practiced", "familiar", "developing"] as const).map((level) => (
             <span
               key={level}
-              className={cn("rounded-full px-3 py-1 font-medium", LEVEL_BADGE_STYLES[level])}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-3 py-1 font-medium",
+                LEVEL_BADGE_STYLES[level]
+              )}
             >
-              {t.skills.levelLegend[level]}
+              <span
+                className={cn("h-2 w-2 rounded-full", LEVEL_DOT_STYLES[level])}
+                aria-hidden="true"
+              />
+              <span>{t.skills.levelLegend[level]}</span>
             </span>
           ))}
         </div>
 
-        {/* Interactive Split Layout */}
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Category Selector */}
-          <div
-            role="tablist"
-            aria-label={t.skills.heading}
-            className="flex flex-row gap-2 overflow-x-auto pb-2 lg:col-span-5 lg:flex-col lg:overflow-visible lg:pb-0"
+        {/* Interactive Domain Filter Pills */}
+        <div
+          role="group"
+          aria-label={t.skills.heading}
+          className="mt-8 flex flex-wrap gap-2"
+        >
+          <button
+            type="button"
+            onClick={() => setSelectedGroupId("all")}
+            aria-pressed={selectedGroupId === "all"}
+            data-testid="skill-filter-all"
+            className={cn(
+              "min-h-[44px] rounded-full border px-4 text-sm font-medium transition-colors cursor-pointer",
+              selectedGroupId === "all"
+                ? "border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]"
+                : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            )}
           >
-            {t.skills.groups.map((group) => {
-              const isSelected = activeGroup?.id === group.id;
-              return (
-                <button
-                  key={group.id}
-                  role="tab"
-                  type="button"
-                  id={`skill-tab-${group.id}`}
-                  aria-selected={isSelected}
-                  aria-controls={`skill-panel-${group.id}`}
-                  onClick={() => setActiveGroupId(group.id)}
+            {t.skills.allFilterLabel}
+          </button>
+
+          {t.skills.groups.map((group) => {
+            const isSelected = selectedGroupId === group.id;
+            return (
+              <button
+                key={group.id}
+                type="button"
+                onClick={() => setSelectedGroupId(group.id)}
+                aria-pressed={isSelected}
+                data-testid={`skill-filter-${group.id}`}
+                className={cn(
+                  "inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors cursor-pointer",
+                  isSelected
+                    ? "border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                )}
+              >
+                <span
+                  aria-hidden="true"
                   className={cn(
-                    "min-h-[48px] shrink-0 rounded-xl border px-4 py-3 text-left transition-colors cursor-pointer lg:w-full",
-                    isSelected
-                      ? "border-[var(--accent-solid)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]"
-                      : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]"
+                    "font-display text-xs font-bold",
+                    isSelected ? "text-[var(--accent-contrast)]/80" : "text-[var(--accent)]"
                   )}
                 >
-                  <span className="block font-display text-sm font-semibold sm:text-base">
-                    {group.title}
-                  </span>
-                  <span className="mt-0.5 hidden text-xs text-[var(--text-muted)] lg:block">
-                    {group.skills.length} capabilities
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  {group.code}
+                </span>
+                <span>{group.title}</span>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Active Category Panel */}
-          {activeGroup && (
-            <div
-              role="tabpanel"
-              id={`skill-panel-${activeGroup.id}`}
-              aria-labelledby={`skill-tab-${activeGroup.id}`}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] sm:p-8 lg:col-span-7"
-            >
-              <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                {activeGroup.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {activeGroup.subtitle}
-              </p>
-
-              <ul className="mt-6 divide-y divide-[var(--border-subtle)]">
-                {activeGroup.skills.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0"
-                  >
-                    <span className="text-sm font-medium text-[var(--text-primary)] sm:text-base">
-                      {skill.name}
-                    </span>
-                    <span
-                      className={cn(
-                        "rounded-full px-3 py-1 text-xs font-medium",
-                        LEVEL_BADGE_STYLES[skill.level]
-                      )}
-                    >
-                      {t.skills.levelLegend[skill.level]}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* Visual Brand-Logo Domain Panels */}
+        <div
+          className={cn(
+            "mt-8 grid grid-cols-1 gap-6",
+            visibleGroups.length > 1 ? "md:grid-cols-2" : "max-w-4xl"
           )}
+        >
+          {visibleGroups.map((group, idx) => (
+            <Reveal key={group.id} delayMs={Math.min(idx * 40, 160)}>
+              <article
+                data-testid={`skill-group-${group.id}`}
+                className="flex h-full flex-col rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] sm:p-7"
+              >
+                <div className="flex items-baseline justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+                  <div>
+                    <p className="font-display text-xs font-bold tracking-[0.18em] text-[var(--accent)]">
+                      {group.code} / 0{t.skills.groups.length}
+                    </p>
+                    <h3 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)]">
+                      {group.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {group.subtitle}
+                </p>
+
+                <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 transition-colors hover:border-[var(--border-strong)]"
+                    >
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--accent)] shadow-[var(--shadow-sm)]">
+                        <SkillIcon iconKey={skill.iconKey} className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold leading-snug text-[var(--text-primary)]">
+                          {skill.name}
+                        </p>
+                        <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                          <span
+                            className={cn("h-1.5 w-1.5 shrink-0 rounded-full", LEVEL_DOT_STYLES[skill.level])}
+                            aria-hidden="true"
+                          />
+                          <span>{t.skills.levelLegend[skill.level]}</span>
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
