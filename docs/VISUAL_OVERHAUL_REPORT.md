@@ -46,3 +46,17 @@
   - `docs/qa/screenshots/skills-desktop-1440.png` *(re-verified after removing ellipsis truncation)*
   - `docs/qa/screenshots/certs-gallery-1440.png`
   - `docs/qa/screenshots/cert-modal-1440.png` *(re-verified after tightening preview height to prevent bottom clipping)*
+
+---
+
+## 4. Live Vercel Hobby Free Deployment Verification (`https://sabrian-portfolio.vercel.app`)
+- **Deployment ID:** `dpl_HpqPtCRNMxWsSRGVsNcAf26qba25` (`READY`, Vite cloud build `516ms`, Vercel Hobby Free `$0`)
+- **Live Browser Verification (Chrome Desktop `1440×900` & Mobile `390×844`):**
+  - Root `/` HTTP `200`, `<h1>` top `y = 248px` (clean above-the-fold fit)
+  - `17/17` live images decoded (`brokenImages: []`), including Sabrian's real portrait (`1000001407-opt.webp`), BPS portal, BPS FASIH, BJF dashboard, UIN crest, and all 10 certificate scans
+  - `26` Skills SVG brand/system icons rendered + interactive domain filter verified
+  - Live certificate lightbox modal opens with full-resolution image & closes on `Escape`
+  - Nested SPA route `/projects/bps-efiling-ppid` + `reload()` HTTP `200` (zero 404)
+  - Dark Mode (`data-theme="dark"`) & Bahasa Indonesia (`lang="id"`) persisted across reload
+  - `0` console errors, `0` page errors, `0` failed requests, `0` horizontal overflow on Desktop & Mobile
+  - Live screenshots captured: `docs/qa/screenshots/vercel-live-desktop.png`, `docs/qa/screenshots/vercel-live-mobile.png`, `docs/qa/screenshots/vercel-live-certs.png`

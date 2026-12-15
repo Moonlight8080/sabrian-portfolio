@@ -16,7 +16,8 @@
 
 ## 2. Commit yang Dideploy
 - **Requested Baseline Rebuild Commit:** `ae9718a472d54ee85b75dafa5df61a32031669cc` (`feat: rebuild portfolio with React, Vite, dual theme, and ID/EN i18n`)
-- **Deployed Head Commit:** `2f98920ebe07a4edb3871774d4c582307d28b81a` (`chore: configure Vercel Vite SPA routing and harden gitignore`) — adds minimal `vercel.json` (Vite SPA rewrites + security headers without modifying `public/.htaccess` or `public/_redirects`), pins `"packageManager": "pnpm@12.23.0"`, hardens `.gitignore`, and adds nested SPA route E2E test.
+- **Visual Overhaul Commit:** `f4baeb9e342d1b0ea0ddadb34fc1c3c3fcd7ca3c` (`feat: overhaul Hero layout, visual Skills logos, and verified Certificate gallery`)
+- **Latest Verified Production Deploy Commit:** `363dfbf` (`dpl_HpqPtCRNMxWsSRGVsNcAf26qba25` — `READY`, cloud Vite build `516ms`, `17/17` live images verified at `https://sabrian-portfolio.vercel.app`)
 
 ## 3. Vercel Project
 - **Project:** `moonlight8080s-projects/sabrian-portfolio`
