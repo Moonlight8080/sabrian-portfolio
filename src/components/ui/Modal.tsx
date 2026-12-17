@@ -87,7 +87,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          "relative max-h-[92vh] w-full overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 text-[var(--text-primary)] shadow-[var(--shadow-modal)] sm:p-8",
+          "relative max-h-[92vh] w-full overflow-y-auto rounded-[24px] border border-[rgba(253,226,232,0.22)] bg-[#1C0F13] p-5 text-[#F8F3F1] shadow-[var(--shadow-modal)] sm:p-8",
           size === "wide" ? "max-w-5xl" : "max-w-3xl"
         )}
       >

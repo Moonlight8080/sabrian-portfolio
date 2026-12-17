@@ -284,7 +284,7 @@ export const id: PortfolioDictionary = {
     eyebrow: "03 / Kompetensi Inti & Kemampuan Teknis",
     heading: "Keahlian & Kapabilitas",
     subheading:
-      "Dikelompokkan berdasarkan bukti kerja nyata — memadukan logo teknologi autentik, sistem operasional kerja, dan perangkat AI produktivitas tanpa persentase buatan.",
+      "Kompetensi inti dan kemampuan teknis yang dibangun melalui pekerjaan operasional sehari-hari.",
     downloadCvCta: "Unduh CV",
     showAllLabel: "Lihat Semua 5 Domain",
     singleDomainLabel: "Tampilan Fokus",
@@ -453,7 +453,7 @@ export const id: PortfolioDictionary = {
     eyebrow: "04 / Karya & Studi Kasus Terpilih",
     heading: "Proyek Unggulan",
     subheading:
-      "Inisiatif sistem dan operasional nyata dari pengalaman kerja terverifikasi — dilengkapi visual platform publik resmi tanpa membuka data internal rahasia.",
+      "Karya sistem dan operasional terpilih dari peran nyata, ditampilkan dengan visual platform publik.",
     emailMeCta: "Kirim Email",
     folderHint: "ARAHKAN KURSOR · KLIK UNTUK MEMBUKA STUDI KASUS",
     filters: [
@@ -653,7 +653,7 @@ export const id: PortfolioDictionary = {
     eyebrow: "06 / Kredensial Terverifikasi",
     heading: "Sertifikasi Profesional",
     subheading:
-      "Seluruh dua belas dokumen sertifikat terverifikasi — mencakup pemagangan nasional, pelatihan Sensus Ekonomi BPS, SQL, Data Science, Microsoft Fabric, Python, AI, kemampuan bahasa Inggris, kompetensi kerja, dan dasar frontend.",
+      "Dua belas kredensial terverifikasi di bidang magang pemerintah, data, AI, pemrograman, bahasa, dan kompetensi kerja.",
     filters: [
       { id: "all", label: "Semua (12)" },
       { id: "gov-internship", label: "Instansi & Magang" },
@@ -880,7 +880,7 @@ export const id: PortfolioDictionary = {
     eyebrow: "07 / Penghargaan & Pengakuan",
     heading: "Penghargaan & Prestasi",
     subheading:
-      "Pengakuan resmi kompetisi tingkat provinsi dan prestasi publik — terpisah dari sertifikat pelatihan dan kursus.",
+      "Penghargaan resmi kompetisi tingkat provinsi dan pengakuan publik.",
     viewAward: "Lihat Dokumen Penghargaan",
     issuerLabel: "Penyelenggara",
     dateLabel: "Tanggal",

@@ -1,24 +1,17 @@
 import { describe, expect, it, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import App from "@/App";
 
-describe("Dual Theme (Light & Dark Mode)", () => {
+describe("Reference Espresso-Burgundy Visual Identity (Single Reference Theme)", () => {
   beforeEach(() => {
     window.localStorage.clear();
-    document.documentElement.dataset.theme = "light";
+    document.documentElement.dataset.theme = "dark";
   });
 
-  it("toggles between light and dark mode and persists preference", () => {
+  it("applies the single reference palette without an invented second theme toggle", () => {
     render(<App />);
-    expect(document.documentElement.dataset.theme).toBe("light");
-
-    const toggle = screen.getByTestId("theme-toggle");
-    fireEvent.click(toggle);
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(window.localStorage.getItem("sabrian-theme")).toBe("dark");
-
-    fireEvent.click(toggle);
-    expect(document.documentElement.dataset.theme).toBe("light");
-    expect(window.localStorage.getItem("sabrian-theme")).toBe("light");
+    expect(screen.queryByTestId("theme-toggle")).not.toBeInTheDocument();
+    expect(screen.getByTestId("floating-nav-pill")).toBeInTheDocument();
+    expect(screen.getByTestId("language-switch")).toBeInTheDocument();
   });
 });

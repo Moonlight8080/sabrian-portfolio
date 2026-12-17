@@ -1,42 +1,41 @@
 import { useEffect, useRef } from "react";
-import { ArrowDownRight, ArrowRight, Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileConfig } from "@/data/profileConfig";
 import { ensureGsapRegistered, gsap, prefersReducedMotion } from "@/lib/gsap";
 
 /**
- * Full-screen editorial Hero (Motion Scenes 1–4):
- * 1. Entrance choreography
- * 2. Clip-mask headline reveal ("HR ADMIN &" solid + "IT SUPPORT" outline)
- * 3. Overlapping real portrait entrance & mask
- * 4. Scroll-driven transition: headline separation, portrait scale & radius morph, canvas tone shift
+ * Reference-matched Hero + Coupled Bio Section (`ref-1440-hero.png` & `ref-1440-bio.png`):
+ * - Overhead neon light-tube + volumetric pink-burgundy spotlight cone.
+ * - Massive 2-line solid `#FDE2E8` Clash Grotesk headline (`HR ADMIN &` / `IT SUPPORT`).
+ * - Centered overlapping portrait card + scroll-driven 3D flip reveal into `#about` Bio grid.
  */
 export function HeroSection() {
   const { t } = useLanguage();
   const portrait = profileConfig.portrait;
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const bgToneRef = useRef<HTMLDivElement>(null);
-  const ruleRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const tubeRef = useRef<HTMLDivElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
-  const portraitWrapRef = useRef<HTMLDivElement>(null);
-  const actionsRef = useRef<HTMLDivElement>(null);
+  const heroCardRef = useRef<HTMLDivElement>(null);
+  const bioRef = useRef<HTMLElement>(null);
+  const bioCardInnerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     ensureGsapRegistered();
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion()) return;
+    const hero = heroRef.current;
+    if (!hero || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      // Scenes 1, 2, 3: Coordinated entrance timeline
+      // Hero Entrance Choreography
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      if (ruleRef.current) {
+      if (tubeRef.current) {
         tl.fromTo(
-          ruleRef.current,
-          { scaleX: 0, transformOrigin: "left center" },
-          { scaleX: 1, duration: 0.65 },
+          tubeRef.current,
+          { scaleX: 0.35, opacity: 0.25 },
+          { scaleX: 1, opacity: 1, duration: 0.75 },
           0
         );
       }
@@ -44,39 +43,29 @@ export function HeroSection() {
       if (line1Ref.current && line2Ref.current) {
         tl.fromTo(
           [line1Ref.current, line2Ref.current],
-          { yPercent: 28, clipPath: "inset(0 0 100% 0)" },
+          { y: 24 },
           {
-            yPercent: 0,
-            clipPath: "inset(0 0 0% 0)",
+            y: 0,
             duration: 0.78,
-            stagger: 0.1,
+            stagger: 0.12,
           },
-          0.08
+          0.1
         );
       }
 
-      if (portraitWrapRef.current) {
+      if (heroCardRef.current) {
         tl.fromTo(
-          portraitWrapRef.current,
-          { scale: 0.92, y: 18 },
-          { scale: 1, y: 0, duration: 0.82 },
-          0.18
+          heroCardRef.current,
+          { y: 26, scale: 0.92 },
+          { y: 0, scale: 1, duration: 0.82 },
+          0.22
         );
       }
 
-      if (actionsRef.current) {
-        tl.fromTo(
-          actionsRef.current,
-          { y: 14 },
-          { y: 0, duration: 0.58 },
-          0.3
-        );
-      }
-
-      // Scene 4: Scroll-driven hero transformation
+      // Scroll-driven Hero Transition
       const scrollTl = gsap.timeline({
         scrollTrigger: {
-          trigger: section,
+          trigger: hero,
           start: "top top",
           end: "bottom top",
           scrub: 0.5,
@@ -84,163 +73,234 @@ export function HeroSection() {
       });
 
       if (line1Ref.current) {
-        scrollTl.to(line1Ref.current, { yPercent: -22, xPercent: -3.5, ease: "none" }, 0);
+        scrollTl.to(line1Ref.current, { yPercent: -16, ease: "none" }, 0);
       }
       if (line2Ref.current) {
-        scrollTl.to(line2Ref.current, { yPercent: -12, xPercent: 3.5, ease: "none" }, 0);
+        scrollTl.to(line2Ref.current, { yPercent: -8, ease: "none" }, 0);
       }
-      if (portraitWrapRef.current) {
+      if (heroCardRef.current) {
         scrollTl.to(
-          portraitWrapRef.current,
-          {
-            scale: 1.1,
-            y: -14,
-            borderRadius: "14px",
-            ease: "none",
-          },
+          heroCardRef.current,
+          { y: 42, scale: 1.08, rotateY: 14, ease: "none" },
           0
         );
       }
-      if (bgToneRef.current) {
-        scrollTl.to(bgToneRef.current, { opacity: 1, ease: "none" }, 0);
-      }
-    }, section);
+    }, hero);
 
-    return () => ctx.revert();
+    // Bio 3D Flip Reveal on Scroll
+    let bioCtx: gsap.Context | null = null;
+    if (bioRef.current && bioCardInnerRef.current) {
+      bioCtx = gsap.context(() => {
+        gsap.fromTo(
+          bioCardInnerRef.current,
+          { rotateY: -22, scale: 0.94 },
+          {
+            rotateY: 0,
+            scale: 1,
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: bioRef.current,
+              start: "top 78%",
+              once: true,
+            },
+          }
+        );
+      }, bioRef.current);
+    }
+
+    return () => {
+      ctx.revert();
+      bioCtx?.revert();
+    };
   }, []);
 
   return (
-    <section
-      id="home"
-      ref={sectionRef}
-      aria-labelledby="hero-heading"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip border-b border-[var(--border)] bg-[var(--bg-canvas)] pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-9 xl:pt-28 xl:pb-12"
-    >
-      {/* Scroll-driven background tone layer */}
-      <div
-        ref={bgToneRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[var(--bg-surface)] opacity-0"
-      />
+    <>
+      {/* Stage 1: Full-Screen Hero with Overhead Light-Tube & Volumetric Spotlight */}
+      <section
+        id="home"
+        ref={heroRef}
+        aria-labelledby="hero-heading"
+        className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-x-clip bg-[var(--bg-canvas)] px-4 pt-24 pb-12 sm:px-8 sm:pt-28"
+      >
+        {/* Upper Crimson Ambient Halo + Trapezoidal Volumetric Spotlight Cone */}
+        <div
+          aria-hidden="true"
+          className="hero-tube-halo pointer-events-none absolute inset-x-0 top-10 mx-auto h-[240px] w-full max-w-[1160px]"
+        />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 sm:px-6 lg:px-8">
-        {/* Professional Identity Bar Above Headline */}
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium tracking-[0.06em] text-[var(--text-secondary)]">
-            <span className="font-display font-bold uppercase tracking-[0.12em] text-[var(--text-primary)]">
-              SABRIAN EKA PUTRA
-              <span className="text-[var(--primary)]">.</span>
-              <span className="ml-2 font-mono text-[11px] font-medium text-[var(--text-muted)]">
-                S.KOM · {t.hero.currentRoleBadge}
-              </span>
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
-              {t.hero.location}
-            </span>
+        {/* Overhead Neon Light-Tube Bar with Wall Mounts & Anchored Trapezoid Cone */}
+        <div className="relative z-10 mb-8 flex w-[86%] max-w-[1060px] flex-col items-center sm:mb-10">
+          <div ref={tubeRef} aria-hidden="true" className="flex w-full items-center justify-center">
+            <span className="h-3.5 w-3 rounded-sm border border-[rgba(253,226,232,0.24)] bg-[#2B0F19]" />
+            <div className="hero-light-tube h-[5px] flex-1 rounded-full" />
+            <span className="h-3.5 w-3 rounded-sm border border-[rgba(253,226,232,0.24)] bg-[#2B0F19]" />
           </div>
           <div
-            ref={ruleRef}
             aria-hidden="true"
-            className="mt-3 h-px w-full bg-[var(--border-strong)]"
+            className="hero-spotlight-cone pointer-events-none absolute top-[5px] left-1/2 h-[72vh] w-[125%] max-w-none -translate-x-1/2"
           />
         </div>
 
-        {/* Center Editorial Composition: Mega-Headline + Overlapping Real Portrait */}
-        <div className="relative my-3 flex flex-col items-center sm:my-5 lg:my-4 xl:my-7">
+        {/* Massive Two-Line Clash Grotesk Blush Headline + Overlapping Portrait Card */}
+        <div className="relative z-10 flex w-full max-w-6xl flex-col items-center">
           <h1
             id="hero-heading"
             data-testid="hero-headline"
-            className="relative z-10 flex w-full flex-col items-center text-center font-display text-[clamp(2.85rem,9.6vw,8.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em]"
+            className="hero-neon-text flex flex-col items-center text-center font-display text-[clamp(2.5rem,8.4vw,8.1rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em]"
           >
-            <span className="block overflow-hidden py-0.5">
-              <span
-                ref={line1Ref}
-                data-testid="hero-line-1"
-                className="block text-[var(--text-primary)]"
-              >
+            <span className="block py-1">
+              <span ref={line1Ref} data-testid="hero-line-1" className="block">
                 {t.hero.headlineLine1}
               </span>
             </span>
-            <span className="block overflow-hidden py-0.5">
-              <span
-                ref={line2Ref}
-                data-testid="hero-line-2"
-                className="headline-outline block"
-              >
+            <span className="block py-1">
+              <span ref={line2Ref} data-testid="hero-line-2" className="block">
                 {t.hero.headlineLine2}
               </span>
             </span>
           </h1>
 
-          {/* Real Sabrian Studio Portrait Overlapping the Headline Composition */}
+          {/* Overlapping Portrait Card (220x290 desktop / 184x244 mobile) */}
           <div
-            ref={portraitWrapRef}
+            ref={heroCardRef}
             data-testid="hero-portrait-frame"
-            className="relative z-20 -mt-2 w-[210px] overflow-hidden rounded-[26px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-card)] sm:-mt-6 sm:w-[244px] lg:-mt-9 lg:w-[242px] xl:-mt-14 xl:w-[292px]"
+            className="card-3d-scene relative z-30 -mt-7 w-[184px] sm:-mt-12 sm:w-[224px] lg:-mt-16 lg:w-[238px]"
           >
-            <div className="aspect-[4/5] w-full overflow-hidden bg-[var(--bg-subtle)]">
-              <picture>
-                <source srcSet={portrait.webpSrc} type="image/webp" />
-                <img
-                  src={portrait.src}
-                  alt={t.hero.portraitAltReal}
-                  width={portrait.width}
-                  height={portrait.height}
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="async"
-                  className="h-full w-full object-cover object-[50%_22%]"
-                />
-              </picture>
+            <div className="overflow-hidden rounded-[22px] border border-[rgba(253,226,232,0.24)] bg-[rgba(35,18,24,0.88)] p-1.5 shadow-[0_24px_56px_rgba(0,0,0,0.72),0_0_32px_rgba(184,50,83,0.28)] backdrop-blur-md">
+              <div className="aspect-[22/29] w-full overflow-hidden rounded-[17px] bg-[#1C0F13]">
+                <picture>
+                  <source srcSet={portrait.webpSrc} type="image/webp" />
+                  <img
+                    src={portrait.src}
+                    alt={t.hero.portraitAltReal}
+                    width={portrait.width}
+                    height={portrait.height}
+                    fetchPriority="high"
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover object-[50%_22%]"
+                  />
+                </picture>
+              </div>
+            </div>
+          </div>
+
+          {/* Subtle Scroll Cue */}
+          <p className="mt-7 text-center font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--text-muted)]">
+            SABRIAN EKA PUTRA · {t.hero.location}
+          </p>
+        </div>
+      </section>
+
+      {/* Stage 2: Coupled Reference Bio Grid (`ref-1440-bio.png`) */}
+      <section
+        id="about"
+        ref={bioRef}
+        aria-labelledby="bio-heading"
+        className="relative bg-[var(--bg-canvas)] py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_296px_1.2fr] lg:gap-12">
+            {/* Left Column: Cursive `Hey!` + Name Intro */}
+            <div className="space-y-4">
+              <h2
+                id="bio-heading"
+                className="font-script -rotate-2 text-[clamp(3.6rem,6.6vw,5.4rem)] leading-none text-[#FDE2E8]"
+              >
+                Hey!
+              </h2>
+              <p className="text-base leading-relaxed text-[#F8F3F1]/90 sm:text-lg">
+                {t.hero.greeting}{" "}
+                <strong className="font-bold text-[#FDE2E8]">
+                  {t.hero.introNameHighlight}
+                </strong>
+                . {t.hero.introLeft}
+              </p>
+              <p className="font-mono text-xs italic text-[var(--text-muted)]">
+                “{t.hero.tagline}”
+              </p>
+            </div>
+
+            {/* Center Column: 3D Flip Revealed Portrait Card */}
+            <div className="card-3d-scene mx-auto w-[250px] sm:w-[290px] lg:w-full">
+              <div
+                ref={bioCardInnerRef}
+                className="overflow-hidden rounded-[24px] border border-[rgba(253,226,232,0.22)] bg-[rgba(35,18,24,0.85)] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.72),0_0_30px_rgba(184,50,83,0.24)]"
+              >
+                <div className="aspect-[3/4] w-full overflow-hidden rounded-[18px] bg-[#1C0F13]">
+                  <picture>
+                    <source srcSet={portrait.webpSrc} type="image/webp" />
+                    <img
+                      src={portrait.src}
+                      alt={t.hero.portraitAltReal}
+                      width={portrait.width}
+                      height={portrait.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-[50%_22%]"
+                    />
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Biographical Paragraphs + 3 Glass CTA Pills */}
+            <div className="space-y-5">
+              <div className="space-y-3.5 text-sm leading-relaxed text-[#EFE6E4]/90 sm:text-[0.95rem]">
+                {t.about.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 30)}>{paragraph}</p>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href={profileConfig.cv.src}
+                  download={profileConfig.cv.downloadName}
+                  data-testid="hero-download-cv"
+                  className="latasya-glass-btn inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full px-5 text-xs font-bold"
+                >
+                  <Download className="h-4 w-4 text-[#FDE2E8]" aria-hidden="true" />
+                  <span>{t.hero.downloadCvCta}</span>
+                </a>
+
+                <a
+                  href="#experience"
+                  data-testid="hero-view-experience"
+                  className="latasya-glass-btn inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-5 text-xs font-bold"
+                >
+                  <span>{t.hero.viewExperienceCta}</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#FDE2E8]" aria-hidden="true" />
+                </a>
+
+                <a
+                  href="#projects"
+                  data-testid="hero-explore-projects"
+                  className="latasya-glass-btn inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-5 text-xs font-bold"
+                >
+                  <span>{t.hero.exploreProjectsCta}</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#FDE2E8]" aria-hidden="true" />
+                </a>
+              </div>
+
+              {/* Verified Operational Outcomes Strip */}
+              <dl className="grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-5 sm:grid-cols-4">
+                {t.about.metrics.map((metric) => (
+                  <div key={metric.id}>
+                    <dt className="font-display text-2xl font-bold text-[#FDE2E8] tabular-nums">
+                      {metric.value}
+                    </dt>
+                    <dd className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">
+                      {metric.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>
-
-        {/* Bottom Editorial Rail: Positioning Line + 3 Primary Actions */}
-        <div
-          ref={actionsRef}
-          className="grid grid-cols-1 items-end gap-6 border-t border-[var(--border)] pt-6 lg:grid-cols-12"
-        >
-          <div className="lg:col-span-5">
-            <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.95rem]">
-              {t.hero.introLeft}
-            </p>
-            <p className="mt-2 font-serif-editorial text-lg italic text-[var(--text-primary)]">
-              “{t.hero.tagline}”
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 lg:col-span-7 lg:justify-end">
-            <a
-              href={profileConfig.cv.src}
-              download={profileConfig.cv.downloadName}
-              data-testid="hero-download-cv"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent-solid)] px-6 text-sm font-semibold text-[var(--accent-contrast)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-solid-hover)]"
-            >
-              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{t.hero.downloadCvCta}</span>
-            </a>
-
-            <a
-              href="#experience"
-              data-testid="hero-view-experience"
-              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              <span>{t.hero.viewExperienceCta}</span>
-              <ArrowDownRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
-
-            <a
-              href="#projects"
-              data-testid="hero-explore-projects"
-              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-transparent px-5 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-            >
-              <span>{t.hero.exploreProjectsCta}</span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

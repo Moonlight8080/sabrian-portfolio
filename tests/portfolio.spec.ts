@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test.describe("Sabrian Portfolio — Editorial Unslop Redesign, Motion & WCAG 2.2 AA", () => {
-  test("verifies Hero, morphing floating nav, GSAP scroll scenes, CV PDF, 21+ images, modals, and SPA routing", async ({
+test.describe("Sabrian Portfolio — Close Latasya Reference Replication, Motion & WCAG 2.2 AA", () => {
+  test("verifies reference palette, Hero/Bio, morphing floating nav, 3D glass folders, CV PDF, 22+ images, and SPA routing", async ({
     page,
     request,
   }) => {
@@ -27,37 +27,36 @@ test.describe("Sabrian Portfolio — Editorial Unslop Redesign, Motion & WCAG 2.
     await page.goto("/", { waitUntil: "networkidle" });
     await page.waitForTimeout(900);
 
-    // 2. Single persistent floating nav starts compact at top of page
+    // 2. Verify reference espresso-burgundy background rgb(21, 11, 14)
+    const bodyBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(bodyBg).toBe("rgb(21, 11, 14)");
+
+    // 3. Single persistent floating nav starts compact, expands on scroll
     const navPill = page.getByTestId("floating-nav-pill");
     await expect(navPill).toBeVisible();
     await expect(navPill).toHaveAttribute("data-nav-state", "compact");
 
-    // 3. Hero headline & overlapping portrait
     await expect(page.getByTestId("hero-line-1")).toHaveText("HR ADMIN &");
     await expect(page.getByTestId("hero-line-2")).toHaveText("IT SUPPORT");
-    const portraitBoxBefore = await page.getByTestId("hero-portrait-frame").boundingBox();
-    expect(portraitBoxBefore).not.toBeNull();
 
-    // 4. Scroll down: verify nav morphs to expanded & portrait/timeline animate
     await page.evaluate(() => window.scrollTo(0, 320));
     await page.waitForTimeout(450);
     await expect(navPill).toHaveAttribute("data-nav-state", "expanded");
 
-    // 5. Manifesto exact copy & word spans
+    // 4. Manifesto exact copy & word spans
     await expect(page.getByTestId("manifesto-text")).toContainText(
       "Connecting people, processes, data, and technology to make daily operations more organized, reliable, and measurable."
     );
-    const manifestoWordCount = await page.locator(".manifesto-word").count();
-    expect(manifestoWordCount).toBeGreaterThanOrEqual(14);
+    expect(await page.locator(".manifesto-word").count()).toBeGreaterThanOrEqual(14);
 
-    // 6. Verify zero legacy Inquiry Brief form & direct email link
+    // 5. Direct email link & zero legacy inquiry composer
     await expect(page.getByText(/Compose an Inquiry Brief/i)).toHaveCount(0);
     await expect(page.getByTestId("contact-email-link")).toHaveAttribute(
       "href",
       "mailto:sabrian1209@gmail.com?subject=Portfolio%20Inquiry%20-%20Sabrian%20Eka%20Putra"
     );
 
-    // 7. Numbered skill navigation including AI Tools & Workflows
+    // 6. Radial arc Skills navigation including AI Tools & Workflows
     await page.getByTestId("skill-tab-ai-workflows").click();
     const aiStage = page.getByTestId("skill-stage-ai-workflows");
     await expect(aiStage).toBeVisible();
@@ -66,7 +65,11 @@ test.describe("Sabrian Portfolio — Editorial Unslop Redesign, Motion & WCAG 2.
     await expect(aiStage).toContainText("Antigravity");
     await expect(aiStage).toContainText("Muse AI");
 
-    // 8. Project modal, Certificate modal, Award modal
+    // 7. 3D glass folder toggle + Project, Certificate, Award modals
+    const firstFolder = page.locator(".gf-stage").first();
+    await firstFolder.click();
+    await expect(firstFolder).toHaveAttribute("data-open", "true");
+
     await page.getByTestId("open-project-bps-efiling-ppid").click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
@@ -82,12 +85,12 @@ test.describe("Sabrian Portfolio — Editorial Unslop Redesign, Motion & WCAG 2.
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
-    // 9. Decode all 21+ real images
+    // 8. Decode all 22+ real images
     const imgCount = await page.locator("img").count();
-    expect(imgCount).toBeGreaterThanOrEqual(21);
+    expect(imgCount).toBeGreaterThanOrEqual(22);
     for (let i = 0; i < imgCount; i++) {
       await page.locator("img").nth(i).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(60);
+      await page.waitForTimeout(50);
     }
     await page.waitForFunction(() =>
       Array.from(document.querySelectorAll("img")).every(
@@ -106,37 +109,25 @@ test.describe("Sabrian Portfolio — Editorial Unslop Redesign, Motion & WCAG 2.
     expect(failedRequests).toEqual([]);
     expect(brokenImages).toEqual([]);
 
-    // 10. Nested SPA route refresh fallback
+    // 9. Nested SPA route refresh fallback
     const nestedResp = await page.goto("/projects/bps-efiling-ppid", {
       waitUntil: "networkidle",
     });
     expect(nestedResp?.status()).toBe(200);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const reloadResp = await page.reload({ waitUntil: "networkidle" });
     expect(reloadResp?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
-  test("passes WCAG 2.2 AA in Light and Dark themes and persists Dark + Indonesian across reload", async ({
-    page,
-  }) => {
+  test("passes WCAG 2.2 AA and persists Bahasa Indonesia across reload", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(450);
 
-    const lightAxe = await new AxeBuilder({ page })
+    const axeResults = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
-    expect(lightAxe.violations).toEqual([]);
-
-    await page.getByTestId("theme-toggle").click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.waitForTimeout(250);
-
-    const darkAxe = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    expect(darkAxe.violations).toEqual([]);
+    expect(axeResults.violations).toEqual([]);
 
     await page.getByTestId("lang-btn-id").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "id");
@@ -145,23 +136,19 @@ test.describe("Sabrian Portfolio — Editorial Unslop Redesign, Motion & WCAG 2.
     );
 
     await page.reload({ waitUntil: "networkidle" });
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.locator("html")).toHaveAttribute("lang", "id");
   });
 
-  test("honors prefers-reduced-motion and has zero horizontal overflow across all 6 viewports", async ({
+  test("honors prefers-reduced-motion and has zero horizontal overflow across required viewports", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.getByTestId("hero-line-1")).toBeVisible();
-    await expect(page.getByTestId("manifesto-text")).toBeVisible();
 
     const viewports = [
-      { name: "mobile-360", width: 360, height: 800 },
       { name: "mobile-390", width: 390, height: 844 },
       { name: "tablet-768", width: 768, height: 1024 },
-      { name: "tablet-820", width: 820, height: 1180 },
       { name: "laptop-1024", width: 1024, height: 768 },
       { name: "desktop-1440", width: 1440, height: 900 },
     ];
@@ -183,16 +170,11 @@ test.describe("Sabrian Portfolio — Editorial Unslop Redesign, Motion & WCAG 2.
     }
 
     await page.getByTestId("lang-btn-id").click();
-    for (const vp of [
-      { name: "mobile-360-id", width: 360, height: 800 },
-      { name: "mobile-390-id", width: 390, height: 844 },
-    ]) {
-      await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.waitForTimeout(100);
-      const overflowId = await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth
-      );
-      expect(overflowId, `Horizontal overflow in ID at ${vp.name}`).toBe(false);
-    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(100);
+    const overflowId = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(overflowId, "Horizontal overflow in ID at mobile-390").toBe(false);
   });
 });

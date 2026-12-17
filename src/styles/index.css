@@ -20,17 +20,8 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-body);
-    line-height: 1.65;
+    line-height: 1.6;
     overflow-x: clip;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    color: var(--text-primary);
-    letter-spacing: -0.025em;
   }
 
   ::selection {
@@ -39,13 +30,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-vivid);
     outline-offset: 3px;
     border-radius: 6px;
   }
 
-  section[id],
-  div[id="credentials"] {
+  section[id] {
     scroll-margin-top: 6rem;
   }
 }
@@ -54,37 +44,209 @@
   font-family: var(--font-display);
 }
 
-.font-serif-editorial {
-  font-family: var(--font-serif);
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  text-shadow:
+    0 0 14px rgba(253, 226, 232, 0.48),
+    0 0 36px rgba(214, 60, 96, 0.36);
 }
 
 .font-body {
   font-family: var(--font-body);
 }
 
-/* Editorial outline display typography */
-.headline-outline {
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Reference Hero 6-layer Blush-to-Burgundy Neon Text Shadow */
+.hero-neon-text {
+  color: #fde2e8;
+  text-shadow:
+    0 0 8px rgba(253, 226, 232, 0.72),
+    0 0 18px rgba(244, 184, 197, 0.5),
+    0 0 36px rgba(184, 56, 86, 0.62),
+    0 0 62px rgba(110, 26, 43, 0.78),
+    0 0 110px rgba(61, 13, 23, 0.72);
+}
+
+/* Overhead Neon Light-Tube & Volumetric Pink-Burgundy Spotlight Cone */
+.hero-light-tube {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 117, 151, 0.5) 0%,
+    #fde2e8 16%,
+    #ffffff 50%,
+    #fde2e8 84%,
+    rgba(255, 117, 151, 0.5) 100%
+  );
+  box-shadow:
+    0 0 18px rgba(253, 226, 232, 0.95),
+    0 0 46px rgba(255, 117, 151, 0.72),
+    0 10px 72px rgba(184, 50, 83, 0.62);
+}
+
+.hero-spotlight-cone {
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  filter: blur(1.5px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 130, 165, 0.36) 0%,
+    rgba(184, 50, 83, 0.25) 36%,
+    rgba(62, 22, 34, 0.16) 72%,
+    rgba(21, 11, 14, 0) 100%
+  );
+}
+
+.hero-tube-halo {
+  background: radial-gradient(
+    ellipse 58% 60% at 50% 45%,
+    rgba(184, 42, 78, 0.4) 0%,
+    rgba(104, 20, 44, 0.2) 55%,
+    rgba(21, 11, 14, 0) 85%
+  );
+}
+
+/* Reference Stacked Dark Card Gradient */
+.latasya-card {
+  background: linear-gradient(
+    160deg,
+    rgba(38, 19, 26, 0.92) 0%,
+    rgba(26, 13, 18, 0.96) 100%
+  );
+  border: 1px solid rgba(253, 226, 232, 0.12);
+  box-shadow: var(--shadow-card);
+}
+
+.latasya-card:hover {
+  border-color: rgba(253, 226, 232, 0.24);
+}
+
+/* Reference Espresso Glass Pill Button */
+.latasya-glass-btn {
+  background: rgba(48, 22, 30, 0.68);
+  border: 1px solid rgba(253, 226, 232, 0.2);
+  color: #f8f3f1;
+  transition:
+    background-color 220ms var(--ease-spring),
+    border-color 220ms var(--ease-spring),
+    transform 220ms var(--ease-spring),
+    box-shadow 220ms var(--ease-spring);
+}
+
+.latasya-glass-btn:hover {
+  background: rgba(74, 28, 42, 0.85);
+  border-color: rgba(253, 226, 232, 0.42);
+  box-shadow: 0 8px 24px rgba(184, 50, 83, 0.28);
+  transform: translateY(-2px);
+}
+
+/* Skills Radial Arc Inactive Hollow Outline Numbers */
+.skill-arc-outline {
   color: transparent;
-  -webkit-text-stroke: 1.75px var(--text-primary);
+  -webkit-text-stroke: 1.5px rgba(253, 226, 232, 0.62);
 }
 
-.skill-num-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.4px var(--muted-readable);
+.skill-arc-active-glow {
+  color: #fde2e8;
+  text-shadow:
+    0 0 22px rgba(253, 226, 232, 0.85),
+    0 0 46px rgba(255, 117, 151, 0.45);
 }
 
-/* Subtle reveal motion — keeps opacity: 1 so content is never invisible to a11y tools */
-.reveal-block {
-  opacity: 1;
-  transform: translateY(0);
-  transition: transform 360ms var(--ease-editorial);
+/* Breathing Rose Period Dot */
+@keyframes dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 1;
+  }
 }
 
-.reveal-block[data-reveal="hidden"] {
-  transform: translateY(10px);
+.animate-dot-pulse {
+  display: inline-block;
+  animation: dot-pulse 2.2s ease-in-out infinite;
 }
 
-/* Subtle horizontal technology strip */
+/* 3D Continuous Portrait Card Perspective */
+.card-3d-scene {
+  perspective: 1200px;
+}
+
+.card-3d-inner {
+  transform-style: preserve-3d;
+  transition: transform 650ms var(--ease-spring);
+}
+
+.card-3d-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-3d-back {
+  transform: rotateY(180deg);
+}
+
+/* 3D Die-Cut Frosted-Glass Folder Stage (Latasya Projects) */
+.gf-stage {
+  perspective: 1100px;
+}
+
+.gf-flap {
+  transform-origin: bottom center;
+  transition: transform 420ms var(--ease-spring), box-shadow 420ms var(--ease-spring);
+}
+
+.gf-sheet {
+  transition: transform 420ms var(--ease-spring);
+}
+
+.gf-stage:hover .gf-flap {
+  transform: rotateX(-11deg);
+}
+
+.gf-stage:hover .gf-sheet {
+  transform: translateY(-16px) scale(1.02);
+}
+
+.gf-stage[data-open="true"] .gf-flap {
+  transform: rotateX(-24deg);
+}
+
+.gf-stage[data-open="true"] .gf-sheet {
+  transform: translateY(-34px) scale(1.04);
+}
+
+/* Reference Inverted Blush Curved-Dome Footer */
+.footer-dome {
+  border-top-left-radius: 50% 64px;
+  border-top-right-radius: 50% 64px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 -28px 100px 0px rgba(224, 48, 96, 0.72);
+}
+
+@media (min-width: 768px) {
+  .footer-dome {
+    border-top-left-radius: 50% 85px;
+    border-top-right-radius: 50% 85px;
+  }
+}
+
+.footer-horizon-glow {
+  background: radial-gradient(
+    ellipse 76% 100% at 50% 100%,
+    rgba(232, 48, 96, 0.92) 0%,
+    rgba(156, 26, 62, 0.62) 45%,
+    rgba(21, 11, 14, 0) 78%
+  );
+}
+
+/* Reference Stadium Marquee */
 @keyframes marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -98,15 +260,15 @@
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    black 8%,
-    black 92%,
+    black 10%,
+    black 90%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    black 8%,
-    black 92%,
+    black 10%,
+    black 90%,
     transparent 100%
   );
 }
@@ -114,7 +276,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 52s linear infinite;
+  animation: marquee-scroll 50s linear infinite;
 }
 
 .marquee-mask:hover .marquee-track,
@@ -127,11 +289,8 @@
     scroll-behavior: auto;
   }
 
-  .reveal-block,
-  .reveal-block[data-reveal="hidden"] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .animate-dot-pulse {
+    animation: none;
   }
 
   .marquee-track {

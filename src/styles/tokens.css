@@ -1,106 +1,56 @@
-:root {
-  /* Typography */
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-
-  /* Editorial Technology · Electric Cobalt · Graphite Ink — Light Theme */
-  --canvas: #f4f4f2;
-  --surface: #fafaf8;
-  --surface-raised: #ffffff;
-  --text: #17191e;
-  --muted: #737780;
-  --muted-readable: #575b64; /* >= 5.9:1 on #F4F4F2 & #FAFAF8 (WCAG 2.2 AA) */
-  --primary: #0736fe;
-  --accent-soft: #e6ebff;
-  --border: #dcdddf;
-
-  /* Semantic Aliases */
-  --bg-canvas: var(--canvas);
-  --bg-surface: var(--surface);
-  --bg-elevated: var(--surface-raised);
-  --bg-subtle: #eaeae6;
-  --bg-header: rgba(250, 250, 248, 0.88);
-
-  --text-primary: var(--text);
-  --text-secondary: #343841;
-  --text-muted: var(--muted-readable);
-
-  --border-subtle: var(--border);
-  --border-strong: #bfc2c8;
-
-  /* Controlled Electric Cobalt Accent */
-  --accent: var(--primary);
-  --accent-hover: #0529c7;
-  --accent-solid: #0736fe;
-  --accent-solid-hover: #0529c7;
-  --accent-vivid: #0736fe;
-  --accent-contrast: #ffffff;
-
-  /* Inverted Curved Horizon Footer in Light Mode */
-  --footer-bg: #111216;
-  --footer-text: #f4f5f2;
-  --footer-muted: #a4a8b1;
-  --footer-accent: #7a92ff;
-  --footer-border: #2a2d36;
-
-  --status-success: #15803d;
-  --status-error: #b91c1c;
-
-  --shadow-sm: 0 2px 10px -2px rgba(23, 25, 30, 0.06);
-  --shadow-pill: 0 12px 32px -12px rgba(23, 25, 30, 0.14);
-  --shadow-card: 0 14px 36px -18px rgba(23, 25, 30, 0.1);
-  --shadow-modal: 0 28px 72px -16px rgba(17, 18, 22, 0.34);
-
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+:root,
 [data-theme="dark"] {
-  /* Editorial Technology · Electric Cobalt · Graphite Ink — Dark Theme */
-  --canvas: #111216;
-  --surface: #181a20;
-  --surface-raised: #22252d;
-  --text: #f4f5f2;
-  --muted: #a4a8b1;
-  --muted-readable: #a4a8b1; /* >= 7.4:1 on #181A20 (WCAG 2.2 AA) */
-  --primary: #4d6bff;
-  --accent-soft: #1a2650;
-  --border: #30333c;
+  /* Reference Typography — latasyaportfolio.vercel.app */
+  --font-display: "Clash Grotesk", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Semantic Aliases */
-  --bg-canvas: var(--canvas);
-  --bg-surface: var(--surface);
-  --bg-elevated: var(--surface-raised);
-  --bg-subtle: #1e2028;
-  --bg-header: rgba(24, 26, 32, 0.88);
+  /* Reference Espresso-Burgundy & Baby-Blush Pink Palette */
+  --color-bg: #150b0e;
+  --color-base: #1c0f13;
+  --color-slope: #3e1622;
+  --color-crest: #fde2e8;
+  --accent-rose: #b83253;
+  --accent-glow: #ff7597;
 
-  --text-primary: var(--text);
-  --text-secondary: #d0d3dc;
-  --text-muted: var(--muted);
+  --bg-canvas: #150b0e;
+  --bg-surface: #180d11;
+  --bg-elevated: #231218;
+  --bg-subtle: rgba(38, 19, 26, 0.72);
+  --bg-pill: rgba(34, 11, 21, 0.88);
+  --bg-marquee: rgba(36, 18, 25, 0.94);
 
-  --border-subtle: var(--border);
-  --border-strong: #464a57;
+  --text-primary: #f8f3f1;
+  --text-secondary: #efe6e4;
+  --text-blush: #fde2e8;
+  --text-muted: rgba(253, 226, 232, 0.74);
 
-  /* Controlled Electric Cobalt Accent (AA-verified on #181A20 & #22252D) */
-  --accent: #7a92ff; /* >= 5.6:1 for small text on #181A20/#22252D */
-  --accent-hover: #9bb0ff;
-  --accent-solid: #1f47f5; /* >= 5.2:1 with #FFFFFF button label */
-  --accent-solid-hover: #2d55ff;
-  --accent-vivid: #4d6bff;
+  --accent: #fde2e8;
+  --accent-vivid: #ff7597;
+  --accent-solid: #b83253;
+  --accent-solid-hover: #cf3d61;
   --accent-contrast: #ffffff;
+  --accent-soft: rgba(184, 50, 83, 0.22);
 
-  /* Inverted Curved Horizon Footer in Dark Mode */
-  --footer-bg: #f4f4f2;
-  --footer-text: #17191e;
-  --footer-muted: #575b64;
-  --footer-accent: #0736fe;
-  --footer-border: #dcdddf;
+  --border: rgba(253, 226, 232, 0.12);
+  --border-subtle: rgba(253, 226, 232, 0.12);
+  --border-strong: rgba(253, 226, 232, 0.24);
+
+  /* Inverted Curved-Dome Blush Footer */
+  --footer-bg: #fcecef;
+  --footer-text: #2b0f19;
+  --footer-muted: rgba(43, 15, 25, 0.8);
+  --footer-accent: #8f1d3e;
+  --footer-border: rgba(43, 15, 25, 0.16);
 
   --status-success: #4ade80;
-  --status-error: #f87171;
+  --status-error: #fca5a5;
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34);
-  --shadow-pill: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
-  --shadow-card: 0 18px 42px -18px rgba(0, 0, 0, 0.5);
-  --shadow-modal: 0 32px 80px -16px rgba(0, 0, 0, 0.84);
+  --shadow-pill: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 18px rgba(184, 50, 83, 0.2);
+  --shadow-card: 0 16px 40px -10px rgba(0, 0, 0, 0.65), 0 1px 2px rgba(253, 226, 232, 0.05);
+  --shadow-modal: 0 32px 80px -16px rgba(0, 0, 0, 0.86);
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
 }

@@ -1,183 +1,32 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Mail, Plus } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileConfig } from "@/data/profileConfig";
 import { Modal } from "@/components/ui/Modal";
-import { ensureGsapRegistered, gsap, prefersReducedMotion } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import type { ProjectCategory, ProjectItem } from "@/i18n/types";
 
-interface TiltProjectCardProps {
-  project: ProjectItem;
-  indexLabel: string;
-  openLabel: string;
-  onOpen: (project: ProjectItem) => void;
-  featuredSpan?: boolean;
-}
+const FOLDER_ACCENT_MAP: Record<
+  ProjectItem["folderTone"],
+  { back: string; tab: string }
+> = {
+  cobalt: { back: "bg-[#6B1D36]", tab: "bg-[#8A2646]" },
+  cyan: { back: "bg-[#1B4D3E]", tab: "bg-[#256652]" },
+  indigo: { back: "bg-[#5C2D1E]", tab: "bg-[#7A3B27]" },
+  slate: { back: "bg-[#4A203B]", tab: "bg-[#642C50]" },
+  ocean: { back: "bg-[#244252]", tab: "bg-[#31596E]" },
+};
 
 /**
- * Editorial Project Card with subtle desktop-only pointer tilt (Motion Scene 10).
- * Touch devices and prefers-reduced-motion never execute pointer tilt.
+ * Reference-matched 3-Column 3D Frosted-Glass Folder Project Grid (`ref-1440-projects.png`):
+ * - 3-column desktop grid (`repeat(3, 1fr)`), dark rounded `.latasya-card` panels.
+ * - Interactive 3D die-cut frosted-glass folder (hover to lean, click to open flap).
+ * - Peeking real Sabrian project screenshots, monochrome pills, and `[View Details ↗]` modal.
  */
-function TiltProjectCard({
-  project,
-  indexLabel,
-  openLabel,
-  onOpen,
-  featuredSpan = false,
-}: TiltProjectCardProps) {
-  const cardRef = useRef<HTMLElement>(null);
-  const rotateXRef = useRef<((v: number) => gsap.core.Tween) | null>(null);
-  const rotateYRef = useRef<((v: number) => gsap.core.Tween) | null>(null);
-  const canTiltRef = useRef(false);
-
-  useEffect(() => {
-    ensureGsapRegistered();
-    const card = cardRef.current;
-    if (!card || typeof window === "undefined") return;
-
-    const finePointer =
-      window.matchMedia &&
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    canTiltRef.current = Boolean(finePointer && !prefersReducedMotion());
-
-    if (!canTiltRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.set(card, { transformPerspective: 1100, transformStyle: "preserve-3d" });
-      rotateXRef.current = gsap.quickTo(card, "rotateX", {
-        duration: 0.35,
-        ease: "power2.out",
-      });
-      rotateYRef.current = gsap.quickTo(card, "rotateY", {
-        duration: 0.35,
-        ease: "power2.out",
-      });
-    }, card);
-
-    return () => {
-      ctx.revert();
-      rotateXRef.current = null;
-      rotateYRef.current = null;
-    };
-  }, []);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (!canTiltRef.current || e.pointerType !== "mouse") return;
-    const card = cardRef.current;
-    if (!card || !rotateXRef.current || !rotateYRef.current) return;
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateYRef.current(x * 7);
-    rotateXRef.current(-y * 7);
-  };
-
-  const handlePointerLeave = () => {
-    if (!canTiltRef.current) return;
-    rotateXRef.current?.(0);
-    rotateYRef.current?.(0);
-  };
-
-  const isContain = project.imageFit === "contain";
-
-  return (
-    <article
-      ref={cardRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      data-testid={`project-card-${project.id}`}
-      className={cn(
-        "group flex flex-col border-t border-[var(--border-strong)] pt-6 transition-colors",
-        featuredSpan && "md:col-span-2 md:grid md:grid-cols-12 md:items-start md:gap-8"
-      )}
-    >
-      {/* Framed Real Project Screenshot */}
-      <div className={cn(featuredSpan && "md:col-span-7")}>
-        <div className="mb-3 flex items-center justify-between gap-2 font-mono text-xs text-[var(--text-muted)]">
-          <span className="font-semibold text-[var(--accent)] tabular-nums">
-            {indexLabel} · {project.categoryLabel}
-          </span>
-          <span className="tabular-nums">{project.period}</span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => onOpen(project)}
-          aria-label={`${openLabel}: ${project.title}`}
-          className={cn(
-            "block w-full overflow-hidden rounded-xl border border-[var(--border)] transition-transform duration-300 group-hover:border-[var(--border-strong)] cursor-pointer",
-            isContain ? "bg-[#f8f8f6] p-2" : "bg-[var(--bg-subtle)]"
-          )}
-        >
-          <div className="aspect-[16/10] w-full overflow-hidden rounded-lg">
-            <picture>
-              {project.webpImage && (
-                <source srcSet={project.webpImage} type="image/webp" />
-              )}
-              <img
-                src={project.image}
-                alt={project.imageAlt}
-                loading="lazy"
-                decoding="async"
-                className={cn(
-                  "h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]",
-                  isContain ? "object-contain" : "object-cover",
-                  project.imagePosition === "top" ? "object-top" : "object-center"
-                )}
-              />
-            </picture>
-          </div>
-        </button>
-      </div>
-
-      {/* Editorial Copy & Case-Study Action */}
-      <div
-        className={cn(
-          "mt-5 flex flex-1 flex-col justify-between",
-          featuredSpan && "md:col-span-5 md:mt-7 md:self-center"
-        )}
-      >
-        <div>
-          <p className="text-xs font-semibold text-[var(--accent)]">
-            {project.organization}
-          </p>
-          <h3 className="mt-1.5 font-display text-xl font-bold leading-snug text-[var(--text-primary)] sm:text-2xl">
-            {project.shortTitle}
-          </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-            {project.tagline}
-          </p>
-          {featuredSpan && (
-            <p className="mt-3 border-t border-[var(--border)] pt-3 text-xs leading-relaxed text-[var(--text-muted)]">
-              {project.outcome}
-            </p>
-          )}
-        </div>
-
-        <div className="mt-5 space-y-4">
-          <p className="font-mono text-xs text-[var(--text-muted)]">
-            {project.tools.join(" · ")}
-          </p>
-
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            data-testid={`open-project-${project.id}`}
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)] cursor-pointer"
-          >
-            <span>{openLabel}</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export function ProjectsSection() {
   const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
+  const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({});
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const visibleProjects =
@@ -185,31 +34,35 @@ export function ProjectsSection() {
       ? t.projects.items
       : t.projects.items.filter((project) => project.category === activeCategory);
 
+  const toggleFolder = (id: string) => {
+    setOpenFolders((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-b border-[var(--border)] bg-[var(--bg-canvas)] py-20 sm:py-24 lg:py-28"
+      className="bg-[var(--bg-canvas)] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
             <h2
               id="projects-heading"
-              className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl"
+              className="font-script text-[clamp(2.8rem,6.2vw,5rem)] leading-[1.05] text-[#FDE2E8]"
             >
               {t.projects.heading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
               {t.projects.subheading}
             </p>
           </div>
 
           <a
             href={profileConfig.mailtoUrl}
-            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="latasya-glass-btn inline-flex min-h-[42px] w-fit shrink-0 items-center gap-2 rounded-full px-5 text-xs font-bold"
           >
-            <Mail className="h-4 w-4" aria-hidden="true" />
+            <Mail className="h-4 w-4 text-[#FDE2E8]" aria-hidden="true" />
             <span>{t.projects.emailMeCta}</span>
           </a>
         </div>
@@ -229,10 +82,10 @@ export function ProjectsSection() {
                 aria-pressed={isSelected}
                 onClick={() => setActiveCategory(filter.id)}
                 className={cn(
-                  "min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer",
+                  "min-h-[38px] rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer",
                   isSelected
-                    ? "bg-[var(--accent-solid)] text-[var(--accent-contrast)]"
-                    : "border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    ? "bg-[#B83253] text-white"
+                    : "border border-[rgba(253,226,232,0.14)] bg-[rgba(35,18,24,0.65)] text-[#FDE2E8]/85 hover:border-[rgba(253,226,232,0.3)]"
                 )}
               >
                 {filter.label}
@@ -241,21 +94,148 @@ export function ProjectsSection() {
           })}
         </div>
 
-        {/* Two-Column Editorial Project Grid on Desktop, One Column on Small Screens */}
+        {/* 3-Column 3D Frosted-Glass Folder Grid */}
         <div
           data-testid="projects-grid"
-          className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10"
+          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
-          {visibleProjects.map((project, idx) => (
-            <TiltProjectCard
-              key={project.id}
-              project={project}
-              indexLabel={`0${idx + 1}`}
-              openLabel={t.projects.openCaseStudy}
-              onOpen={setSelectedProject}
-              featuredSpan={visibleProjects.length % 2 === 1 && idx === 0}
-            />
-          ))}
+          {visibleProjects.map((project) => {
+            const tone = FOLDER_ACCENT_MAP[project.folderTone];
+            const isOpen = Boolean(openFolders[project.id]);
+            const isContain = project.imageFit === "contain";
+
+            return (
+              <article
+                key={project.id}
+                data-testid={`project-card-${project.id}`}
+                className="latasya-card flex h-full flex-col overflow-hidden rounded-[20px] pt-5 transition-transform duration-300 hover:-translate-y-1"
+              >
+                {/* Interactive 3D Frosted-Glass Folder Stage */}
+                <div className="px-5">
+                  <div
+                    className="gf-stage relative mx-auto h-[235px] w-full max-w-[330px] cursor-pointer select-none"
+                    data-open={isOpen ? "true" : "false"}
+                    onClick={() => toggleFolder(project.id)}
+                  >
+                    {/* Colored Back Folder Tab + Pocket */}
+                    <div
+                      className={cn(
+                        "absolute top-0 left-0 h-7 w-[48%] rounded-t-[14px] border-t border-x border-white/15",
+                        tone.tab
+                      )}
+                    />
+                    <div
+                      className={cn(
+                        "absolute inset-x-0 top-5 bottom-0 rounded-[18px] rounded-tl-none border border-white/12 shadow-inner",
+                        tone.back
+                      )}
+                    />
+
+                    {/* Peeking Real Project Screenshot Sheet */}
+                    <div
+                      className={cn(
+                        "gf-sheet absolute inset-x-3 top-8 bottom-6 overflow-hidden rounded-xl border border-white/25 shadow-lg",
+                        isContain ? "bg-[#f8f5f6] p-1.5" : "bg-[#180D11]"
+                      )}
+                    >
+                      <picture>
+                        {project.webpImage && (
+                          <source srcSet={project.webpImage} type="image/webp" />
+                        )}
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt}
+                          loading="lazy"
+                          decoding="async"
+                          className={cn(
+                            "h-full w-full",
+                            isContain ? "object-contain" : "object-cover object-top"
+                          )}
+                        />
+                      </picture>
+                    </div>
+
+                    {/* Smoked Frosted-Glass Front Flap (~60% height matching Reference) */}
+                    <div className="gf-flap absolute inset-x-0 bottom-0 flex h-[142px] items-end justify-between rounded-[18px] border border-[rgba(253,226,232,0.22)] bg-gradient-to-b from-[rgba(38,20,27,0.52)] via-[rgba(24,12,17,0.78)] to-[rgba(18,9,13,0.92)] p-4 shadow-[inset_0_1px_0_rgba(253,226,232,0.28)] backdrop-blur-xl">
+                      <div className="min-w-0 pr-2">
+                        <p className="truncate font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FDE2E8]/80">
+                          {project.categoryLabel}
+                        </p>
+                        <p className="truncate font-display text-sm font-bold text-white">
+                          {project.shortTitle}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleFolder(project.id);
+                        }}
+                        aria-label={`Toggle folder preview for ${project.shortTitle}`}
+                        aria-expanded={isOpen}
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[rgba(253,226,232,0.22)] bg-[rgba(38,19,26,0.88)] text-[#FDE2E8] transition-transform cursor-pointer"
+                      >
+                        <Plus
+                          className={cn(
+                            "h-4 w-4 transition-transform duration-300",
+                            isOpen && "rotate-45"
+                          )}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="mt-3 text-center font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                    {t.projects.folderHint}
+                  </p>
+                </div>
+
+                {/* Card Body */}
+                <div className="flex flex-1 flex-col justify-between p-5 pt-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#FDE2E8]/75">
+                      <span className="truncate">{project.organization}</span>
+                      <span className="shrink-0 tabular-nums">{project.period}</span>
+                    </div>
+
+                    <h3 className="mt-2 font-display text-[1.15rem] font-bold leading-snug text-[#F8F3F1]">
+                      {project.shortTitle}
+                    </h3>
+                    <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-[#EFE6E4]/88">
+                      {project.tagline}
+                    </p>
+                  </div>
+
+                  <div className="mt-5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tools.slice(0, 4).map((tool) => (
+                        <span
+                          key={tool}
+                          className="rounded-full border border-[rgba(253,226,232,0.12)] bg-[rgba(62,39,35,0.45)] px-2.5 py-1 text-[11px] font-medium text-[#FDE2E8]/90"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 border-t border-[rgba(253,226,232,0.1)] pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        data-testid={`open-project-${project.id}`}
+                        className="latasya-glass-btn inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-bold cursor-pointer"
+                      >
+                        <span>{t.projects.openCaseStudy}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#FDE2E8]" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 
@@ -270,26 +250,26 @@ export function ProjectsSection() {
         {selectedProject && (
           <div className="space-y-6 pr-2">
             <div>
-              <p className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
+              <p className="font-mono text-xs font-semibold text-[#FF7597] tabular-nums">
                 {selectedProject.categoryLabel} · {selectedProject.period}
               </p>
               <h3
                 id="project-modal-title"
-                className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+                className="mt-2 font-display text-2xl font-bold tracking-tight text-[#FDE2E8] sm:text-3xl"
               >
                 {selectedProject.title}
               </h3>
-              <p className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">
+              <p className="mt-1 text-sm font-semibold text-[#EFE6E4]/85">
                 {selectedProject.organization}
               </p>
             </div>
 
             <div
               className={cn(
-                "overflow-hidden rounded-xl border border-[var(--border)]",
+                "overflow-hidden rounded-2xl border border-[rgba(253,226,232,0.16)]",
                 selectedProject.imageFit === "contain"
-                  ? "bg-[#f8f8f6] p-2"
-                  : "bg-[var(--bg-subtle)]"
+                  ? "bg-[#f8f5f6] p-2"
+                  : "bg-[#150B0E]"
               )}
             >
               <img
@@ -304,57 +284,59 @@ export function ProjectsSection() {
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-6 border-t border-[var(--border)] pt-6 sm:grid-cols-2">
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[rgba(253,226,232,0.12)] bg-[rgba(21,11,14,0.7)] p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FF7597]">
                   {t.projects.labels.context}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[#EFE6E4]/90">
                   {selectedProject.context}
                 </p>
               </div>
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <div className="rounded-2xl border border-[rgba(253,226,232,0.12)] bg-[rgba(21,11,14,0.7)] p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FF7597]">
                   {t.projects.labels.problem}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[#EFE6E4]/90">
                   {selectedProject.problem}
                 </p>
               </div>
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <div className="rounded-2xl border border-[rgba(253,226,232,0.12)] bg-[rgba(21,11,14,0.7)] p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FF7597]">
                   {t.projects.labels.role}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[#EFE6E4]/90">
                   {selectedProject.role}
                 </p>
               </div>
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <div className="rounded-2xl border border-[rgba(253,226,232,0.12)] bg-[rgba(21,11,14,0.7)] p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FF7597]">
                   {t.projects.labels.approach}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[#EFE6E4]/90">
                   {selectedProject.approach}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] p-5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <div className="rounded-2xl border border-[rgba(253,226,232,0.24)] bg-[#B83253]/20 p-5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FDE2E8]">
                 {t.projects.labels.outcome}
               </p>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-[var(--text-primary)]">
+              <p className="mt-2 text-sm font-medium leading-relaxed text-white">
                 {selectedProject.outcome}
               </p>
             </div>
 
-            <div className="border-t border-[var(--border)] pt-4">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                {t.projects.labels.tools}
-              </p>
-              <p className="mt-2 font-mono text-xs text-[var(--text-primary)]">
-                {selectedProject.tools.join(" · ")}
-              </p>
+            <div className="flex flex-wrap gap-2 border-t border-[rgba(253,226,232,0.12)] pt-4">
+              {selectedProject.tools.map((tool) => (
+                <span
+                  key={tool}
+                  className="rounded-full border border-[rgba(253,226,232,0.14)] bg-[rgba(62,39,35,0.45)] px-3 py-1 text-xs font-medium text-[#FDE2E8]"
+                >
+                  {tool}
+                </span>
+              ))}
             </div>
           </div>
         )}

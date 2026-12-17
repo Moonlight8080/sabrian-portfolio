@@ -284,7 +284,7 @@ export const en: PortfolioDictionary = {
     eyebrow: "03 / Core Competencies & Technical Capabilities",
     heading: "Skills & Capabilities",
     subheading:
-      "Grouped by verified operational evidence — combining authentic technology logos, practical workplace systems, and modern AI productivity tools without fake percentage bars.",
+      "Core competencies and technical capabilities built through daily operational work.",
     downloadCvCta: "Download CV",
     showAllLabel: "View All 5 Domains",
     singleDomainLabel: "Focused View",
@@ -453,7 +453,7 @@ export const en: PortfolioDictionary = {
     eyebrow: "04 / Selected Works & Case Studies",
     heading: "Featured Projects",
     subheading:
-      "Real operational and systems initiatives from verified work experience — presented with actual public platform visuals without exposing confidential records.",
+      "Selected systems and operations work from real roles, shown with public platform visuals.",
     emailMeCta: "Email Me",
     folderHint: "HOVER TO LEAN · CLICK TO OPEN CASE STUDY",
     filters: [
@@ -653,7 +653,7 @@ export const en: PortfolioDictionary = {
     eyebrow: "06 / Verified Credentials",
     heading: "Professional Certifications",
     subheading:
-      "All twelve verified certificate documents — covering national internship completion, BPS Economic Census training, SQL, Data Science, Microsoft Fabric, Python, AI, English proficiency, workplace skills, and frontend fundamentals.",
+      "Twelve verified credentials across government internship, data, AI, programming, language, and workplace skills.",
     filters: [
       { id: "all", label: "All (12)" },
       { id: "gov-internship", label: "Government & Internship" },
@@ -880,7 +880,7 @@ export const en: PortfolioDictionary = {
     eyebrow: "07 / Awards & Recognition",
     heading: "Awards & Recognition",
     subheading:
-      "Official provincial competition honors and public recognitions — distinct from course and training certifications.",
+      "Official provincial competition honors and public recognition.",
     viewAward: "Inspect Award Document",
     issuerLabel: "Organizer",
     dateLabel: "Awarded",

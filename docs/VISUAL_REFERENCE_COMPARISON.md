@@ -1,67 +1,58 @@
-# Visual Reference Comparison and Refinement Log
+# Visual Reference Comparison: Latasya Replication (Three Refinement Rounds)
 
 ## 1. Scope
 
-This report compares the local redesign of `sabrian-portfolio` against the primary visual reference (`https://latasyaportfolio.vercel.app/`).
-The comparison covers 6 viewport widths (`360px`, `390px`, `768px`, `820px`, `1024px`, `1440px`), 9 sections, 6 side-by-side comparison composites, 1 scroll video recording, and 2 visual refinement rounds.
+This report compares `sabrian-portfolio` against `https://latasyaportfolio.vercel.app/` at matching viewport widths (`1440px`, `1024px`, `768px`, and `390px`).
+All comparisons use freshly captured screenshots from both websites across three refinement rounds (`r1`, `r2`, and `r3`).
 
-## 2. Visual Artifacts
+## 2. Side-by-Side Comparison Artifacts (`docs/qa/comparisons/`)
 
-### 2.1 Round 2 Local Screenshots (`docs/qa/unslop-screenshots/round2/`)
+- `latasya-r3-hero-1440.png`
+- `latasya-r3-bio-1440.png`
+- `latasya-r3-marquee-1440.png`
+- `latasya-r3-experience-1440.png`
+- `latasya-r3-skills-1440.png`
+- `latasya-r3-projects-1440.png`
+- `latasya-r3-footer-1440.png`
+- `latasya-r3-mobile-390.png`
 
-1. `01-hero-1440.png` — Desktop Hero at `scrollY = 0` with compact `sabrian.` floating pill.
-2. `02-hero-after-scroll-1440.png` — Desktop Hero after scroll (`scrollY = 320`) with expanded 5-link pill, shifted headline, and scaled portrait.
-3. `03-manifesto-1440.png` — Word-by-word scroll-scrubbed Manifesto.
-4. `04-experience-1440.png` — Vertical cobalt timeline with active node and open hairline rows.
-5. `05-skills-1440.png` — Large numbered `01`–`05` skill navigation with `05 AI Tools & Workflows` active.
-6. `06-projects-1440.png` — Two-column editorial project grid with real screenshots.
-7. `07-certifications-1440.png` — Twelve verified certificate scans.
-8. `08-awards-1440.png` — Two verified 2026 provincial awards.
-9. `09-footer-1440.png` — Direct email contact and inverted curved-horizon footer.
-10. `10-hero-dark-1440.png` — Dark theme (`#111216`) Hero composition.
-11. `vp-360.png`, `vp-390.png`, `vp-768.png`, `vp-820.png`, `vp-1024.png` — Responsive matrix captures.
+## 3. Section-by-Section Parity Summary
 
-### 2.2 Side-by-Side Reference Comparisons (`docs/qa/comparisons/`)
-
-- `round2-compare-hero-1440.png`
-- `round2-compare-experience-1440.png`
-- `round2-compare-skills-1440.png`
-- `round2-compare-projects-1440.png`
-- `round2-compare-footer-1440.png`
-- `round2-compare-mobile-390.png`
-
-### 2.3 Scroll Recording (`docs/qa/recordings/`)
-
-- `portfolio-scroll-round1.webm` (Round 1 baseline recording)
-- `portfolio-scroll-round2.webm` (Round 2 verified recording)
-
-## 3. Structural Comparison Against Reference
-
-| Section | Reference Pattern (`latasyaportfolio.vercel.app`) | Sabrian Portfolio Implementation |
+| Section | Reference (`latasyaportfolio.vercel.app`) | Sabrian Implementation |
 | :--- | :--- | :--- |
-| Floating Navigation | Single centered floating pill with lowercase brand mark | Single persistent pill (`sabrian.` with cobalt dot) that morphs from compact to 5-link expanded state on scroll |
-| Hero | Dominant two-line display headline with overlapping centered portrait | Full-screen `HR ADMIN &` (solid) + `IT SUPPORT` (outline) headline with unclipped portrait overlap, 3 CTAs, and GSAP scroll transform |
-| Manifesto | Large centered statement with word-by-word scroll contrast | Exact EN and ID manifesto sentences scrubbed word-by-word via GSAP `ScrollTrigger` at WCAG 2.2 AA contrast |
-| Technology Strip | Horizontal scrolling verified tool strip | Flat architectural strip with consistent `20px` authentic SVG logos, zero nested pill clutter, and reduced-motion fallback |
-| Experience | Left vertical scroll-drawn progress rail with circular nodes | Scroll-scrubbed Electric Cobalt rail with open hairline-divided rows across all 7 verified experiences |
-| Skills | Large numbered domain switcher with active solid and inactive outline numbers | Large `01`–`05` cobalt/outline selector with GSAP panel transitions and dedicated `AI Tools & Workflows` group |
-| Projects | Card showcase with hover motion and detail modal | Two-column editorial grid on desktop (one column on mobile), desktop-only pointer tilt, zero folder cards, and accessible case-study modal |
-| Footer | High-contrast inverted curved-horizon 4-column footer | Inverted Graphite/Paper curved-horizon footer with `sabrian.` lockup, `Email Me`, `Explore`, `Connect`, and `Resources` |
+| Palette | `#150B0E` espresso burgundy, `#FDE2E8` baby blush, `#FF7597`/`#B83253` velvet rose, `#FCECEF` blush footer | Exact `#150B0E` canvas, `#FDE2E8` blush display, `#FF7597`/`#B83253` glow/rail, `#FCECEF` curved-dome footer |
+| Typography | `Clash Grotesk` display, `Great Vibes` script, `Plus Jakarta Sans` UI/body, `JetBrains Mono` labels | Identical 4-font system loaded cleanly |
+| Floating Nav | Fixed centered dark glass pill (`latasya.`) expanding on click + top-right `ID \| ENG` pill | Fixed centered dark glass pill (`sabrian.` with pulsing rose dot) expanding on click or scroll + top-right `ID \| ENG` pill |
+| Hero & Bio | Overhead neon light-tube, trapezoidal spotlight cone, 2-line neon display headline, overlapping portrait card, coupled 3-column Bio with cursive `Hey!` and 3 glass CTAs | Identical overhead tube + feathered trapezoid cone, `HR ADMIN &` / `IT SUPPORT` neon display, overlapping portrait card, coupled 3-column Bio with cursive `Hey!`, 3D flip portrait, and `Download CV`, `View Experience`, `Explore Projects` |
+| Manifesto & Marquee | Centered word-by-word scrubbed manifesto + dark plum rounded-full stadium marquee capsule | Word-by-word GSAP scrubbed manifesto (EN & ID) + sculptural stadium marquee with Sabrian's 20 verified tools |
+| Experience | Cursive heading + left scroll-scrubbed glowing laser rail with bullseye nodes + stacked dark cards | Identical laser rail, bullseye nodes, and stacked `.latasya-card` panels across all 7 verified roles |
+| Skills | Left glowing SVG radial curved arc with solid active number & hollow outline inactive numbers + 3 overlapping Venn discs | Identical glowing SVG arc dial (`01`–`05`), dot-on-arc alignment, stepper pill, tool logo pills (incl. `Claude`, `Google Gemini`, `Antigravity`, `Muse AI`), and 3 burgundy-to-rose Venn discs |
+| Projects | 3-column desktop grid of 3D die-cut frosted-glass folders (hover lean + click open) | 3-column desktop grid of 3D frosted-glass folders holding Sabrian's 5 real project screenshots + case-study modal |
+| Certifications & Awards | N/A (Sabrian additions) | Styled in the exact `.latasya-card` + cursive heading system with all 12 real certificate scans and both 2026 awards |
+| Footer | Convex `#FCECEF` blush dome with `#2B0F19` ink, upward crimson glow, 4 columns, `──── ✦ ────` bar | Identical convex `#FCECEF` dome, upward crimson aurora, `sabrian.` lockup, `Email Me ↗` (`sabrian1209@gmail.com`), LinkedIn, CV PDF, and `──── ✦ ────` bar |
 
-## 4. Refinement Rounds
+## 4. Three Visual Refinement Rounds
 
-### 4.1 Refinement Round 1 Findings
+### Round 1 (`r1`) Baseline Audit
+1. Headline `overflow-hidden` clipped the 6-layer neon `text-shadow` into rectangular boxes.
+2. Spotlight cone used a faint ellipse instead of a trapezoidal beam anchored to the tube brackets.
+3. Skills radial arc was faint and side-labels pushed Venn discs below the fold.
+4. 3D folder frosted front flaps (`96px`) were too short compared to the reference (~60% height).
+5. Script headings lacked neon bloom, marquee capsule was too thin, and footer crimson horizon glow was faint.
 
-1. Floating navigation links placed `Projects` before `Skills`, and the section spy dropped tall sections during scroll.
-2. At `1024×768`, the Hero bottom action rail sat below the initial fold; at `360px` and `390px`, the portrait overlapped too high across `IT SUPPORT`.
-3. Featured project `01` had unused vertical space in the right column and cropped the left edge of the BPS portal header.
-4. Active tab `05` in Skills needed stronger row grounding and sticky panel alignment.
-5. The vertical `Juara Favorit` award photo created white sidebars next to the landscape `Juara 1` charter.
+### Round 2 (`r2`) Refinements
+1. Removed `overflow-hidden` from Hero headline wrappers, added trapezoidal `.hero-spotlight-cone` + upper halo, and centered the mobile subtitle.
+2. Upgraded Skills SVG arc with glowing gradient stroke and compact orbital numbers (`lg:sr-only` side labels).
+3. Increased 3D folder `.gf-flap` to `142px` with translucent smoked-glass gradient (`backdrop-blur-xl`).
+4. Added `.font-script` blush-to-crimson neon bloom, chunkier marquee capsule (`px-8 py-6`), and stronger footer rim glow.
 
-### 4.2 Refinement Round 2 Changes and Verification
+### Round 3 (`r3`) Final Micro-Refinements
+1. Moved the orbital dot before each number in `SkillsSection.tsx` (`left-0`, `xOffset = [18, 56, 76, 56, 18]`) so every dot rides directly on the glowing SVG curve with zero text overlap.
+2. Sized `.hero-spotlight-cone` to `w-[125%] max-w-none` with `filter: blur(1.5px)` so the trapezoid top matches 100% of the light-tube width at `1440px` and `390px`.
+3. Raised the Footer crimson aurora height (`h-[240px]`, `pt-24`) and upward dome box-shadow (`0 -28px 100px 0px rgba(224,48,96,0.72)`).
 
-1. Updated `src/hooks/useActiveSection.ts` to deterministic scroll-position tracking and reordered `Header.tsx` links to `About · Experience · Skills · Projects · Contact` — **PASS**.
-2. Tightened Hero vertical rhythm at `lg` and softened mobile portrait negative margin (`-mt-2`) so all 3 CTAs fit above the fold at `1024×768` and `IT SUPPORT` remains clear at `360px` and `390px` — **PASS**.
-3. Added concise verified outcome text and `md:self-center` to the featured project column and changed `bpsPortal.fit` to `"contain"` in `src/data/assetManifest.ts` — **PASS**.
-4. Added subtle active-row background tint and `lg:sticky lg:top-28` to the Skills detail panel — **PASS**.
-5. Unified Awards media containers with `bg-[var(--bg-subtle)]` soft mats and `aspect-[4/3]` framing — **PASS**.
+### Round 4 (`r4`) Freebuff Completion Refinement
+1. Enlarged the three overlapping operational-focus Venn discs to `186px` with a smaller overlap and removed the 3-line clamp, so all disc copy is fully readable at `1440px` and `820px`.
+2. Replaced internal-sounding uppercase subtitles in Skills, Projects, Certifications, and Awards with concise natural-language subtitles in both English and Indonesian.
+3. Switched section subtitles from mono uppercase micro-labels to the reference body-font style for a closer match to `latasyaportfolio.vercel.app/`.
+4. Re-captured every required viewport (`1440`, `1024`, `820`, `768`, `390`, `360`) in `docs/qa/freebuff-final/` with `qa-report.json`: zero console errors, zero broken images, zero horizontal overflow.

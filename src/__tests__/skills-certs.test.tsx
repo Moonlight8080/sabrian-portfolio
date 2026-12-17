@@ -19,9 +19,9 @@ describe("Blue Redesign: Brand Logo, Portrait, Skills & AI Tools, 12 Certificati
     const heroCv = screen.getByTestId("hero-download-cv");
     expect(heroCv.getAttribute("href")).toBe("/assets/documents/cv-sabrian-eka-putra.pdf");
 
-    const portrait = screen.getByAltText(/Formal studio portrait of Sabrian Eka Putra/i);
-    expect(portrait).toBeInTheDocument();
-    expect(portrait.getAttribute("src")).toContain("1000001407.png");
+    const portraits = screen.getAllByAltText(/Formal studio portrait of Sabrian Eka Putra/i);
+    expect(portraits.length).toBeGreaterThanOrEqual(1);
+    expect(portraits[0]?.getAttribute("src")).toContain("1000001407.png");
   });
 
   it("renders 5 interactive skill domains including AI Tools & Workflows (Claude, Gemini, Antigravity, Muse AI)", () => {
