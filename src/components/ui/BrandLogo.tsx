@@ -1,21 +1,25 @@
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
-  compact?: boolean;
+  variant?: "short" | "full";
   inverted?: boolean;
   className?: string;
 }
 
 /**
- * Custom architectural Connected-Systems Monogram (SEP) + SABRIAN EKA PUTRA wordmark.
- * Scales crisply in Light (Blue Editorial) and Dark (Midnight Blue) themes.
+ * Original architectural SEP monogram + lowercase `sabrian.` short mark
+ * (or full `SABRIAN EKA PUTRA` wordmark) with Electric Cobalt final dot.
  */
-export function BrandLogo({ compact = false, inverted = false, className }: BrandLogoProps) {
+export function BrandLogo({
+  variant = "short",
+  inverted = false,
+  className,
+}: BrandLogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <svg
         viewBox="0 0 40 40"
-        className="h-9 w-9 shrink-0"
+        className="h-8 w-8 shrink-0"
         aria-hidden="true"
         fill="none"
         data-testid="brand-monogram"
@@ -23,11 +27,11 @@ export function BrandLogo({ compact = false, inverted = false, className }: Bran
         <rect
           width="40"
           height="40"
-          rx="11"
+          rx="10"
           className={cn(
             inverted
               ? "fill-[var(--accent-solid)]"
-              : "fill-[var(--accent-solid)] dark:fill-[var(--bg-elevated)]"
+              : "fill-[#17191E] dark:fill-[#22252D]"
           )}
         />
         <rect
@@ -35,62 +39,74 @@ export function BrandLogo({ compact = false, inverted = false, className }: Bran
           y="1"
           width="38"
           height="38"
-          rx="10"
-          stroke="var(--accent-vivid)"
-          strokeOpacity="0.45"
+          rx="9"
+          stroke={inverted ? "var(--footer-accent)" : "var(--primary)"}
+          strokeOpacity="0.65"
           strokeWidth="1.2"
         />
-        {/* Connected S + P architectural strokes with E crossbar & cyan node */}
         <path
           d="M17.5 12H12.5C10.8 12 9.5 13.3 9.5 15C9.5 16.7 10.8 18 12.5 18H16.5C18.2 18 19.5 19.3 19.5 21V24.5C19.5 26.4 18 28 16 28H10.5"
-          stroke="#FFFFFF"
+          stroke="#F4F5F2"
           strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M23 28V12H27.8C30 12 31.5 13.5 31.5 15.7C31.5 17.9 30 19.4 27.8 19.4H23"
-          stroke="#FFFFFF"
+          stroke="#F4F5F2"
           strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M23 20H28.5"
-          stroke="var(--accent-vivid)"
+          stroke={inverted ? "#FFFFFF" : "var(--primary)"}
           strokeWidth="2.2"
           strokeLinecap="round"
         />
-        <circle cx="30" cy="26.5" r="2.3" fill="var(--accent-vivid)" />
+        <circle
+          cx="30"
+          cy="26.5"
+          r="2.4"
+          fill={inverted ? "var(--footer-accent)" : "var(--primary)"}
+        />
       </svg>
 
-      <span className="flex flex-col leading-none">
+      {variant === "short" ? (
         <span
           className={cn(
-            "font-display text-sm font-bold tracking-[0.08em] sm:text-[0.95rem]",
+            "font-display text-lg font-bold lowercase leading-none tracking-[-0.03em]",
             inverted ? "text-[var(--footer-text)]" : "text-[var(--text-primary)]"
           )}
         >
-          SABRIAN
-          {!compact && (
-            <span
-              className={cn(
-                "hidden font-medium tracking-[0.12em] sm:inline",
-                inverted ? "text-[var(--footer-accent)]" : "text-[var(--accent)]"
-              )}
-            >
-              {" "}
-              EKA PUTRA
-            </span>
-          )}
+          sabrian
           <span
-            className={inverted ? "text-[var(--footer-accent)]" : "text-[var(--accent-vivid)]"}
+            className={cn(
+              inverted ? "text-[var(--footer-accent)]" : "text-[var(--primary)]"
+            )}
             aria-hidden="true"
           >
             .
           </span>
         </span>
-      </span>
+      ) : (
+        <span
+          className={cn(
+            "font-display text-sm font-bold uppercase leading-none tracking-[0.12em]",
+            inverted ? "text-[var(--footer-text)]" : "text-[var(--text-primary)]"
+          )}
+        >
+          SABRIAN EKA PUTRA
+          <span
+            className={cn(
+              inverted ? "text-[var(--footer-accent)]" : "text-[var(--primary)]"
+            )}
+            aria-hidden="true"
+          >
+            .
+          </span>
+        </span>
+      )}
     </span>
   );
 }

@@ -10,19 +10,18 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
   body {
     margin: 0;
+    min-height: 100vh;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-body);
     line-height: 1.65;
     overflow-x: clip;
-    transition:
-      background-color 220ms var(--ease-editorial),
-      color 220ms var(--ease-editorial);
   }
 
   h1,
@@ -30,8 +29,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
     color: var(--text-primary);
+    letter-spacing: -0.025em;
   }
 
   ::selection {
@@ -40,14 +39,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-vivid);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 6px;
   }
 
   section[id],
   div[id="credentials"] {
-    scroll-margin-top: 6.75rem;
+    scroll-margin-top: 6rem;
   }
 }
 
@@ -63,7 +62,18 @@
   font-family: var(--font-body);
 }
 
-/* Subtle reveal motion — keeps opacity: 1 so content is never invisible to users or a11y tools */
+/* Editorial outline display typography */
+.headline-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.75px var(--text-primary);
+}
+
+.skill-num-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--muted-readable);
+}
+
+/* Subtle reveal motion — keeps opacity: 1 so content is never invisible to a11y tools */
 .reveal-block {
   opacity: 1;
   transform: translateY(0);
@@ -74,37 +84,42 @@
   transform: translateY(10px);
 }
 
-/* Contained Stadium Technology Marquee */
+/* Subtle horizontal technology strip */
 @keyframes marquee-scroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .marquee-mask {
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 46s linear infinite;
+  animation: marquee-scroll 52s linear infinite;
 }
 
-.marquee-container:hover .marquee-track,
-.marquee-container:focus-within .marquee-track {
+.marquee-mask:hover .marquee-track,
+.marquee-mask:focus-within .marquee-track {
   animation-play-state: paused;
-}
-
-/* Hero atmospheric light beam */
-.hero-spotlight-bg {
-  background-image:
-    radial-gradient(60% 42% at 50% 0%, var(--spotlight-core) 0%, transparent 72%),
-    radial-gradient(45% 35% at 50% 18%, var(--spotlight-beam) 0%, transparent 75%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,17 +127,11 @@
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
+  .reveal-block,
   .reveal-block[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 
   .marquee-track {
@@ -130,5 +139,14 @@
     flex-wrap: wrap;
     width: auto;
     justify-content: center;
+  }
+
+  .marquee-clone {
+    display: none;
+  }
+
+  .marquee-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 }

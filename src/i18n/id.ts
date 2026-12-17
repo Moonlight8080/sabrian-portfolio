@@ -33,8 +33,8 @@ export const id: PortfolioDictionary = {
     eyebrow: "Administrasi HR · IT Support · Sistem Informasi",
     greeting: "Halo, saya Rian!",
     introNameHighlight: "Sabrian Eka Putra",
-    headlineLine1: "SABRIAN EKA",
-    headlineLine2: "PUTRA.",
+    headlineLine1: "HR ADMIN &",
+    headlineLine2: "IT SUPPORT",
     pillars: ["Manusia", "Proses", "Data", "Teknologi"],
     introLeft:
       "Lulusan Sistem Informasi yang menghubungkan manusia, proses, data, dan teknologi agar operasional kerja sehari-hari berjalan lebih cepat, rapi, dan andal.",
@@ -77,8 +77,9 @@ export const id: PortfolioDictionary = {
   },
   about: {
     eyebrow: "01 / Tentang Saya",
-    manifestoLead: "Menghubungkan manusia, proses, data, dan teknologi dengan",
-    manifestoAccent: "kejelasan operasional.",
+    manifestoLead:
+      "Menghubungkan manusia, proses, data, dan teknologi agar operasional harian bekerja lebih rapi, andal, dan terukur.",
+    manifestoAccent: "rapi, andal, dan terukur.",
     heading: "Saat operasional SDM bertemu sistem yang andal.",
     paragraphs: [
       "Saya adalah lulusan S1 Sistem Informasi dari UIN Raden Intan Lampung (S.Kom) dengan pengalaman praktis di administrasi HR, IT support, operasional HRIS/HRMS, pendataan statistik, operasional pengembangan bisnis, dan pengarsipan digital.",

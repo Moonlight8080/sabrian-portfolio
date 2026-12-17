@@ -27,11 +27,19 @@ describe("Bilingual i18n (EN & ID)", () => {
   it("switches between English and Bahasa Indonesia and persists to localStorage", () => {
     render(<App />);
     expect(document.documentElement.lang).toBe("en");
+    expect(screen.getByTestId("hero-line-1")).toHaveTextContent("HR ADMIN &");
+    expect(screen.getByTestId("hero-line-2")).toHaveTextContent("IT SUPPORT");
+    expect(screen.getByTestId("manifesto-text")).toHaveTextContent(
+      "Connecting people, processes, data, and technology to make daily operations more organized, reliable, and measurable."
+    );
     expect(screen.getByRole("heading", { name: "Work Experience" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("lang-btn-id"));
     expect(document.documentElement.lang).toBe("id");
     expect(window.localStorage.getItem("sabrian-lang")).toBe("id");
+    expect(screen.getByTestId("manifesto-text")).toHaveTextContent(
+      "Menghubungkan manusia, proses, data, dan teknologi agar operasional harian bekerja lebih rapi, andal, dan terukur."
+    );
     expect(screen.getByRole("heading", { name: "Pengalaman Kerja" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("lang-btn-en"));

@@ -23,8 +23,8 @@ export const assetManifest = {
     bpsPortal: {
       src: enc("/assets/editorial/LPNK Digital e-Filing PPID Portal Support.png"),
       webpSrc: enc("/assets/editorial/LPNK Digital e-Filing PPID Portal Support-opt.webp"),
-      fit: "cover" as const,
-      position: "object-top",
+      fit: "contain" as const,
+      position: "object-center",
     },
     bpsFasih: {
       src: enc("/assets/editorial/Economic Census 2026 SE2026 Field Data Digitization.png"),

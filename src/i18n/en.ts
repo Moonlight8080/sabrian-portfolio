@@ -33,8 +33,8 @@ export const en: PortfolioDictionary = {
     eyebrow: "HR Administration · IT Support · Information Systems",
     greeting: "Hey, I'm Rian!",
     introNameHighlight: "Sabrian Eka Putra",
-    headlineLine1: "SABRIAN EKA",
-    headlineLine2: "PUTRA.",
+    headlineLine1: "HR ADMIN &",
+    headlineLine2: "IT SUPPORT",
     pillars: ["People", "Processes", "Data", "Technology"],
     introLeft:
       "An Information Systems graduate connecting people, processes, data, and technology to make everyday workplace operations faster, cleaner, and more reliable.",
@@ -77,8 +77,9 @@ export const en: PortfolioDictionary = {
   },
   about: {
     eyebrow: "01 / About Me",
-    manifestoLead: "Connecting people, processes, data, and technology with",
-    manifestoAccent: "operational clarity.",
+    manifestoLead:
+      "Connecting people, processes, data, and technology to make daily operations more organized, reliable, and measurable.",
+    manifestoAccent: "organized, reliable, and measurable.",
     heading: "Where people operations meet dependable systems.",
     paragraphs: [
       "I am an Information Systems graduate from UIN Raden Intan Lampung (S.Kom) with hands-on experience across human resources administration, IT support, HRIS/HRMS operations, statistical data collection, business development operations, and digital archiving.",

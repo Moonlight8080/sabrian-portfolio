@@ -11,6 +11,15 @@ dist-ssr/
 .vercel/
 .ai-memory/
 .local-originals/
+.agent/
+.agents/hooks.json
+.agents/skills/design-taste-frontend/
+skills-lock.json
+
+# Intermediate Round 1 QA captures (Round 2 verified evidence is tracked)
+docs/qa/unslop-screenshots/round1/
+docs/qa/comparisons/round1-*
+docs/qa/recordings/portfolio-scroll-round1.webm
 
 # Environment files
 .env

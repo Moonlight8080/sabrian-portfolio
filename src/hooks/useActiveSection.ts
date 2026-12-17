@@ -1,35 +1,39 @@
 import { useEffect, useState } from "react";
 
+/**
+ * Deterministic scroll-position section spy.
+ * Handles tall sections (Experience, Projects, Certifications) reliably without IntersectionObserver drops.
+ */
 export function useActiveSection(sectionIds: readonly string[]): string {
   const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? "home");
 
   useEffect(() => {
     if (typeof window === "undefined" || sectionIds.length === 0) return;
 
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const updateActive = () => {
+      const marker = window.scrollY + Math.min(window.innerHeight * 0.32, 260);
+      let current = sectionIds[0] ?? "home";
 
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) {
+          current = id;
         }
-      },
-      {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
       }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      setActiveId(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, [sectionIds]);
 
   return activeId;

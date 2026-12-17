@@ -8,17 +8,20 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-8 overflow-hidden rounded-t-[2.25rem] bg-[var(--footer-bg)] text-[var(--footer-text)] sm:rounded-t-[3rem]">
-      <div className="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 lg:px-8 lg:pt-16">
+    <footer className="relative mt-6 overflow-hidden rounded-t-[2.25rem] border-t border-[var(--footer-border)] bg-[var(--footer-bg)] text-[var(--footer-text)] sm:rounded-t-[3.5rem]">
+      <div className="mx-auto max-w-6xl px-4 pt-16 pb-10 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: Brand + Summary + Email Pill */}
+          {/* Column 1: Brand Lockup + Summary + Email Pill */}
           <div className="space-y-4 lg:col-span-5">
             <a
               href="#home"
-              className="inline-flex items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-vivid)]"
+              className="inline-flex items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--footer-accent)]"
             >
-              <BrandLogo inverted />
+              <BrandLogo variant="short" inverted />
             </a>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--footer-muted)]">
+              SABRIAN EKA PUTRA
+            </p>
             <p className="max-w-sm text-sm leading-relaxed text-[var(--footer-muted)]">
               {t.footer.summary}
             </p>
@@ -35,7 +38,7 @@ export function Footer() {
 
           {/* Column 2: Explore */}
           <div className="lg:col-span-2">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--footer-accent)]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--footer-accent)]">
               {t.footer.exploreHeading}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--footer-muted)]">
@@ -74,7 +77,7 @@ export function Footer() {
 
           {/* Column 3: Connect */}
           <div className="lg:col-span-2">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--footer-accent)]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--footer-accent)]">
               {t.footer.connectHeading}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--footer-muted)]">
@@ -106,7 +109,7 @@ export function Footer() {
 
           {/* Column 4: Resources */}
           <div className="lg:col-span-3">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--footer-accent)]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--footer-accent)]">
               {t.footer.resourcesHeading}
             </p>
             <ul className="mt-4 space-y-3 text-sm text-[var(--footer-muted)]">
@@ -135,23 +138,18 @@ export function Footer() {
         </div>
 
         {/* Bottom Hairline Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--footer-border)] pt-6 text-xs text-[var(--footer-muted)] sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[var(--footer-border)] pt-6 text-xs text-[var(--footer-muted)] sm:flex-row">
           <p>
             © {year} Sabrian Eka Putra · {t.footer.rights}
           </p>
 
-          <div className="flex items-center gap-4">
-            <span aria-hidden="true" className="text-[var(--footer-accent)]">
-              ✦
-            </span>
-            <a
-              href="#home"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--footer-border)] px-3.5 py-1.5 text-xs font-medium text-[var(--footer-text)] transition-colors hover:border-[var(--footer-accent)] hover:text-[var(--footer-accent)]"
-            >
-              <span>{t.footer.backToTop}</span>
-              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
+          <a
+            href="#home"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--footer-border)] px-3.5 py-1.5 text-xs font-medium text-[var(--footer-text)] transition-colors hover:border-[var(--footer-accent)] hover:text-[var(--footer-accent)]"
+          >
+            <span>{t.footer.backToTop}</span>
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

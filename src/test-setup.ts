@@ -65,3 +65,16 @@ if (typeof window !== "undefined" && !window.IntersectionObserver) {
     value: MockIntersectionObserver,
   });
 }
+
+// Mock ResizeObserver for jsdom / GSAP ScrollTrigger
+if (typeof window !== "undefined" && !window.ResizeObserver) {
+  class MockResizeObserver implements ResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  Object.defineProperty(window, "ResizeObserver", {
+    writable: true,
+    value: MockResizeObserver,
+  });
+}
