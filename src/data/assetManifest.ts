@@ -1,7 +1,6 @@
 /**
  * Centralized, verified asset manifest for sabrian-portfolio.
  * All paths with spaces are safely URI-encoded so Vite and Vercel CDN serve them cleanly.
- * Original user-uploaded PNG masters are preserved alongside optimized WebP companions.
  */
 
 const enc = (path: string): string => encodeURI(path);
@@ -13,6 +12,12 @@ export const assetManifest = {
     width: 1080,
     height: 1441,
     isPlaceholder: false,
+  },
+  documents: {
+    cv: {
+      src: enc("/assets/documents/cv-sabrian-eka-putra.pdf"),
+      downloadName: "CV-Sabrian-Eka-Putra.pdf",
+    },
   },
   editorial: {
     bpsPortal: {
@@ -58,6 +63,11 @@ export const assetManifest = {
     },
   },
   certificates: {
+    bpsMoocSe2026: {
+      src: enc("/assets/certificates/sertifikat_bps_mooc_se2026.jpg"),
+      width: 1684,
+      height: 1191,
+    },
     maganghubBps: {
       src: enc("/assets/certificates/sertifikat_maganghub - Sabrian Eka Putra-1.jpg"),
       width: 1683,
@@ -85,6 +95,11 @@ export const assetManifest = {
       width: 1683,
       height: 1190,
     },
+    dicodingSql: {
+      src: enc("/assets/certificates/sertifikat_course_Belajar Dasar SQL-1.jpg"),
+      width: 1684,
+      height: 1191,
+    },
     dicodingDataScience: {
       src: enc("/assets/certificates/sertifikat_course_Belajar Dasar Data Science-1.jpg"),
       width: 1683,
@@ -109,6 +124,18 @@ export const assetManifest = {
       src: enc("/assets/certificates/Sabrian Eka Putra  - E-Certif SC Introduction to Frontend-1.jpg"),
       width: 1440,
       height: 810,
+    },
+  },
+  awards: {
+    bpsVideoJuara1: {
+      src: enc("/assets/awards/bps-se2026-video-juara-1.jpg"),
+      width: 1600,
+      height: 1131,
+    },
+    bmbkVideoFavorit: {
+      src: enc("/assets/awards/bmbk-lampung-video-juara-favorit.jpg"),
+      width: 1600,
+      height: 1200,
     },
   },
 } as const;

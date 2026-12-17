@@ -3,22 +3,26 @@ import type { PortfolioDictionary } from "./types";
 
 const ed = assetManifest.editorial;
 const certs = assetManifest.certificates;
+const awards = assetManifest.awards;
 
 export const en: PortfolioDictionary = {
   meta: {
     title: "Sabrian Eka Putra (Rian) — HR Administration, IT Support & Information Systems",
     description:
-      "Personal portfolio of Sabrian Eka Putra (Rian) — Human Resources Administrator & IT Support, Information Systems graduate from UIN Raden Intan Lampung focusing on HRIS/HRMS, data management, and operational workflow improvement.",
+      "Personal portfolio of Sabrian Eka Putra (Rian) — Human Resources Administrator & IT Support, Information Systems graduate from UIN Raden Intan Lampung focusing on HRIS/HRMS, data operations, and workflow systems.",
   },
   skipToContent: "Skip to main content",
   nav: {
     home: "Home",
     about: "About",
     experience: "Experience",
-    projects: "Projects",
     skills: "Skills",
-    education: "Credentials",
+    projects: "Projects",
+    education: "Education",
+    credentials: "Certifications",
+    awards: "Awards",
     contact: "Contact",
+    downloadCv: "Download CV",
     openMenu: "Open navigation menu",
     closeMenu: "Close navigation menu",
     switchThemeToDark: "Switch to Dark Mode",
@@ -26,35 +30,59 @@ export const en: PortfolioDictionary = {
     languageLabel: "Switch language",
   },
   hero: {
-    eyebrow: "Human Resources Administrator & IT Support",
-    greeting: "Hello, I'm",
-    headlineLine1: "Sabrian Eka",
-    headlineLine2: "Putra.",
+    eyebrow: "HR Administration · IT Support · Information Systems",
+    greeting: "Hey, I'm Rian!",
+    introNameHighlight: "Sabrian Eka Putra",
+    headlineLine1: "SABRIAN EKA",
+    headlineLine2: "PUTRA.",
     pillars: ["People", "Processes", "Data", "Technology"],
-    intro:
-      "I connect people, processes, data, and technology to make everyday operations work better — combining HR administration fundamentals, HRIS/HRMS workflows, IT support, and an Information Systems foundation.",
-    taglineLabel: "Personal Note",
+    introLeft:
+      "An Information Systems graduate connecting people, processes, data, and technology to make everyday workplace operations faster, cleaner, and more reliable.",
+    introRight:
+      "Experienced across healthcare HR administration & HRMS workflows, national statistical data operations at BPS Lampung, IT support, and structured digital reporting.",
     tagline: "Your expectations are my daily side quests.",
     location: "Bandar Lampung, Indonesia",
-    primaryCta: "Explore Projects",
-    secondaryCta: "Career Journey",
-    linkedInCta: "LinkedIn",
-    portraitCaptionPlaceholder: "Portrait placeholder",
-    portraitCaptionReal: "Sabrian Eka Putra, S.Kom · Bandar Lampung, Indonesia",
-    portraitAltPlaceholder: "Portrait placeholder",
+    downloadCvCta: "Download CV",
+    viewExperienceCta: "View Experience",
+    exploreProjectsCta: "Explore Projects",
+    portraitCaptionReal: "Sabrian Eka Putra, S.Kom · Bandar Lampung",
     portraitAltReal:
       "Formal studio portrait of Sabrian Eka Putra (Rian) wearing a dark navy suit and tie",
     currentRoleBadge: "HR Administrator · pramitalab.id",
   },
+  marquee: {
+    ariaLabel: "Verified tools and technologies",
+    items: [
+      { name: "Microsoft Excel", iconKey: "excel" },
+      { name: "HRMS / HRIS", iconKey: "hrms" },
+      { name: "Google Sheets", iconKey: "googlesheets" },
+      { name: "SQL", iconKey: "sql" },
+      { name: "MySQL", iconKey: "mysql" },
+      { name: "PostgreSQL", iconKey: "postgresql" },
+      { name: "SQL Server", iconKey: "sqlserver" },
+      { name: "Python", iconKey: "python" },
+      { name: "Microsoft Fabric", iconKey: "fabric" },
+      { name: "Looker Studio", iconKey: "looker" },
+      { name: "Power BI", iconKey: "powerbi" },
+      { name: "BPS FASIH", iconKey: "fasih" },
+      { name: "e-BMN", iconKey: "ebmn" },
+      { name: "HTML5 & CSS3", iconKey: "htmlcss" },
+      { name: "Git & GitHub", iconKey: "github" },
+      { name: "Vercel", iconKey: "vercel" },
+      { name: "Figma", iconKey: "figma" },
+      { name: "Notion", iconKey: "notion" },
+      { name: "Claude", iconKey: "claude" },
+      { name: "Google Gemini", iconKey: "gemini" },
+    ],
+  },
   about: {
     eyebrow: "01 / About Me",
-    heading: "Where people operations meet reliable systems.",
-    pullQuote:
-      "I connect people, processes, data, and technology to make everyday operations work better.",
+    manifestoLead: "Connecting people, processes, data, and technology with",
+    manifestoAccent: "operational clarity.",
+    heading: "Where people operations meet dependable systems.",
     paragraphs: [
-      "I am an Information Systems graduate from UIN Raden Intan Lampung with a multidisciplinary background spanning human resources administration, IT support, HRIS/HRMS operations, data management, business development operations, and administrative process improvement.",
-      "My work has taken me across healthcare services, government statistical administration, education, retail expansion operations, and customer-facing teams. Across every setting, I have learned that reliable operations depend on accurate data, structured workflows, clear communication, and people willing to solve everyday friction.",
-      "I enjoy understanding how internal systems work, spotting bottlenecks in documentation or record keeping, and applying practical tools — from HRMS and e-filing platforms to Excel, SQL, and visual reporting — so teams can work with greater clarity and accuracy.",
+      "I am an Information Systems graduate from UIN Raden Intan Lampung (S.Kom) with hands-on experience across human resources administration, IT support, HRIS/HRMS operations, statistical data collection, business development operations, and digital archiving.",
+      "Across healthcare services, national statistics (BPS Provinsi Lampung), retail expansion, furniture administration, and education, I focus on turning messy manual workflows into structured, accurate, and maintainable systems.",
     ],
     metricsHeading: "Verified Operational Outcomes",
     metrics: [
@@ -62,29 +90,25 @@ export const en: PortfolioDictionary = {
         id: "se2026-entities",
         value: "600+",
         label: "Pre-Listed Entities Digitized",
-        context:
-          "Economic Census 2026 (SE2026) field data collection handled via the official BPS FASIH application.",
+        context: "Economic Census 2026 (SE2026) field data collection via official BPS FASIH app.",
       },
       {
         id: "bps-retention",
         value: "30%",
         label: "Data Retention Accuracy Gain",
-        context:
-          "Administrative data retention accuracy improvement via the LPNK digital e-filing platform during the BPS internship.",
+        context: "LPNK digital e-filing platform implemented during the BPS Lampung internship.",
       },
       {
         id: "bjf-archive",
         value: "82%",
         label: "Archive Accuracy Improvement",
-        context:
-          "Administrative archive accuracy achieved through structured Excel & Google Sheets data management at Berkah Jaya Furniture.",
+        context: "Structured Excel & Google Sheets record management at Berkah Jaya Furniture.",
       },
       {
         id: "bjf-efficiency",
         value: "30%",
         label: "Documentation Efficiency Gain",
-        context:
-          "Documentation process efficiency improvement through digital workflow standardization at Berkah Jaya Furniture.",
+        context: "Digital documentation workflow standardization at Berkah Jaya Furniture.",
       },
     ],
     focusLabel: "Core Focus Areas",
@@ -97,10 +121,11 @@ export const en: PortfolioDictionary = {
     ],
   },
   experience: {
-    eyebrow: "02 / Experience",
-    heading: "Career Journey",
+    eyebrow: "02 / Career & Internship History",
+    heading: "Work Experience",
     subheading:
-      "Seven verified roles across healthcare, national statistics, retail operations, furniture administration, education, and entertainment — listed in reverse chronological order.",
+      "Seven verified roles across healthcare, national statistics, retail operations, administration, education, and entertainment.",
+    exploreSkillsCta: "Explore Skills",
     showDetails: "View responsibilities",
     hideDetails: "Hide responsibilities",
     responsibilitiesLabel: "Key Responsibilities & Outcomes",
@@ -108,6 +133,7 @@ export const en: PortfolioDictionary = {
     items: [
       {
         id: "pramita-hr",
+        domainTag: "LATEST · HEALTHCARE HR & SYSTEMS",
         role: "Human Resources Administrator",
         organization: "pramitalab.id",
         type: "Full-time",
@@ -115,14 +141,13 @@ export const en: PortfolioDictionary = {
         location: "Bandar Lampung, Indonesia",
         workMode: "On-site",
         summary:
-          "Delivering reliable HR administration, employee data accuracy, and digital record management within healthcare services while supporting HRMS workflows and basic technical troubleshooting.",
+          "Delivering reliable HR administration, employee data accuracy, and digital record management within healthcare services while supporting HRMS workflows and internal IT troubleshooting.",
         responsibilities: [
-          "Manage end-to-end HR documentation and employee personnel records.",
+          "Manage end-to-end HR documentation, attendance administration, and employee personnel records.",
           "Maintain employee data accuracy, confidentiality, and organizational compliance.",
           "Maintain centralized employee databases using HRMS and Microsoft Excel.",
-          "Optimize document organization and digital administration workflows.",
-          "Support onboarding documentation, official correspondence, and employee administrative inquiries.",
-          "Assist with HR software maintenance and basic internal IT troubleshooting.",
+          "Optimize document organization, onboarding records, and official correspondence.",
+          "Assist with HR software maintenance and day-to-day internal technical troubleshooting.",
         ],
         tools: ["HRMS / HRIS", "Microsoft Excel", "Digital Records", "IT Troubleshooting"],
         image: ed.workspaceMinimal.src,
@@ -130,8 +155,9 @@ export const en: PortfolioDictionary = {
       },
       {
         id: "bps-se2026",
+        domainTag: "NATIONAL STATISTICS · FIELD DATA",
         role: "Petugas Sensus Ekonomi 2026 (SE2026)",
-        organization: "Badan Pusat Statistik",
+        organization: "Badan Pusat Statistik Provinsi Lampung",
         type: "Seasonal",
         period: "Jun 2026 – Aug 2026",
         location: "Lampung, Indonesia",
@@ -142,8 +168,7 @@ export const en: PortfolioDictionary = {
           "Conducted end-to-end field data collection using the official BPS FASIH application.",
           "Recorded and digitized demographic and business profiles of more than 600 pre-listed entities.",
           "Cross-checked and verified field entries to uphold data integrity, accuracy, and completeness.",
-          "Applied structured interviewing and communication skills with households and business owners.",
-          "Independently managed daily field schedules and documentation to meet census deadlines.",
+          "Applied structured interviewing and independently managed daily schedules to meet census deadlines.",
         ],
         tools: ["BPS FASIH", "Field Verification", "Data Digitization"],
         image: ed.bpsFasih.src,
@@ -151,8 +176,9 @@ export const en: PortfolioDictionary = {
       },
       {
         id: "bps-internship",
+        domainTag: "GOVERNMENT SYSTEMS · NATIONAL INTERNSHIP",
         role: "Analysis of Administrative Support and Internal Systems",
-        organization: "Badan Pusat Statistik",
+        organization: "Badan Pusat Statistik Provinsi Lampung",
         type: "Internship",
         period: "Nov 2025 – May 2026",
         location: "Bandar Lampung, Indonesia",
@@ -162,8 +188,8 @@ export const en: PortfolioDictionary = {
         responsibilities: [
           "Developed and implemented a digital e-filing system for LPNK administrative documents, improving data retention accuracy by 30%.",
           "Managed and verified LPNK internal inventory assets using Microsoft Excel and e-BMN.",
-          "Analyzed official correspondence workflows and recommended procedural improvements to accelerate administrative responses.",
-          "Contributed to updates and content organization on the PPID internal website/portal.",
+          "Analyzed official correspondence workflows and recommended procedural improvements to accelerate responses.",
+          "Contributed updates and content organization on the PPID internal website/portal (completed with BAIK rating).",
         ],
         tools: ["e-Filing System", "e-BMN", "Microsoft Excel", "PPID Portal"],
         image: ed.bpsPortal.src,
@@ -171,6 +197,7 @@ export const en: PortfolioDictionary = {
       },
       {
         id: "tomoro-bd",
+        domainTag: "RETAIL EXPANSION · OPERATIONS",
         role: "Business Development Operations",
         organization: "TOMORO COFFEE",
         type: "Full-time",
@@ -180,18 +207,18 @@ export const en: PortfolioDictionary = {
         summary:
           "Assessed strategic retail expansion sites across Lampung, managing site surveys, location databases, stakeholder negotiations, and leasing documentation completeness.",
         responsibilities: [
-          "Surveyed and assessed prospective business locations, verifying site measurements and field metrics.",
-          "Researched location history, ownership status, and commercial viability.",
-          "Prepared structured survey reports, location maps, and supporting site documentation.",
+          "Surveyed and assessed prospective business locations, verifying site measurements and traffic/demographic metrics.",
+          "Prepared structured survey reports, competitor maps, and supporting site documentation.",
           "Maintained a centralized database of strategic expansion locations.",
-          "Communicated and negotiated with property owners and stakeholders while verifying lease, ownership, tax, and handover documents.",
+          "Coordinated with property owners and verified lease, ownership, tax, and handover documents.",
         ],
-        tools: ["Site Survey Mapping", "Location Database", "Stakeholder Coordination", "Legal Documentation"],
+        tools: ["Site Survey Mapping", "Location Database", "Excel Modeling", "Legal Documentation"],
         image: ed.operationsOffice.src,
         imageAlt: "Modern operations office representing business development site assessment",
       },
       {
         id: "bjf-admin",
+        domainTag: "ADMINISTRATION · ARCHIVE TRANSFORMATION",
         role: "Administrative Support",
         organization: "Berkah Jaya Furniture",
         type: "Contract",
@@ -204,7 +231,7 @@ export const en: PortfolioDictionary = {
           "Optimized administrative data management across Microsoft Excel and Google Sheets.",
           "Improved archive accuracy by 82% through standardized naming, indexing, and validation rules.",
           "Improved documentation process efficiency by 30% via digital workflow implementation.",
-          "Built data analysis and visualization-based operational reports to strengthen internal transparency.",
+          "Built data analysis and visualization-based operational reports for management transparency.",
         ],
         tools: ["Microsoft Excel", "Google Sheets", "Visual Reporting", "Digital Workflows"],
         image: ed.bjfReporting.src,
@@ -212,6 +239,7 @@ export const en: PortfolioDictionary = {
       },
       {
         id: "al-azhar-it",
+        domainTag: "EDUCATION · IT SUPPORT",
         role: "IT Support",
         organization: "Al Azhar Islamic School Indonesia",
         type: "Internship",
@@ -221,16 +249,17 @@ export const en: PortfolioDictionary = {
         summary:
           "Supported school IT infrastructure and implemented a digital academic administration workflow that accelerated academic data input by up to 30%.",
         responsibilities: [
-          "Implemented a digital administration system that accelerated academic data input processes by up to 30%.",
-          "Performed routine data maintenance and basic technical troubleshooting.",
+          "Implemented a digital administration system accelerating academic data input processes by up to 30%.",
+          "Performed routine data maintenance, Windows workstation support, and basic technical troubleshooting.",
           "Analyzed operational workflows and recommended practical system improvements for staff efficiency.",
         ],
-        tools: ["IT Support", "Digital Administration", "Data Maintenance", "Workflow Analysis"],
+        tools: ["IT Support", "Windows", "Digital Administration", "Data Maintenance"],
         image: ed.techInfrastructure.src,
         imageAlt: "Technical infrastructure representing school IT support and systems",
       },
       {
         id: "trans-studio",
+        domainTag: "OPERATIONS · CAREER FOUNDATION",
         role: "Frontliner & Data Entry",
         organization: "Trans Studio",
         type: "Part-time",
@@ -242,7 +271,7 @@ export const en: PortfolioDictionary = {
         responsibilities: [
           "Managed ticket sales and card top-ups accurately through POS systems.",
           "Monitored ride utilization and visitor throughput, maintaining daily operational data records.",
-          "Collaborated with operations teams to surface data-driven promotional insights and support a 15% visitor satisfaction initiative.",
+          "Collaborated with operations teams to surface data-driven promotional insights (+15% visitor satisfaction target).",
         ],
         tools: ["POS Systems", "Data Entry", "Operational Reporting"],
         image: ed.operationsOffice.src,
@@ -250,24 +279,195 @@ export const en: PortfolioDictionary = {
       },
     ],
   },
-  projects: {
-    eyebrow: "03 / Selected Projects",
-    heading: "Systems & Operational Case Studies",
+  skills: {
+    eyebrow: "03 / Core Competencies & Technical Capabilities",
+    heading: "Skills & Capabilities",
     subheading:
-      "Real operational initiatives from verified work experience — documented with official public platform visuals without disclosing confidential internal records.",
+      "Grouped by verified operational evidence — combining authentic technology logos, practical workplace systems, and modern AI productivity tools without fake percentage bars.",
+    downloadCvCta: "Download CV",
+    showAllLabel: "View All 5 Domains",
+    singleDomainLabel: "Focused View",
+    competencyStackLabel: "TOOLS & CAPABILITIES",
+    operationalFocusLabel: "KEY OPERATIONAL FOCUS",
+    prevDomainLabel: "Previous skill domain",
+    nextDomainLabel: "Next skill domain",
+    levelLegend: {
+      practiced: "Experienced in practice",
+      familiar: "Familiar with",
+      developing: "Currently developing",
+    },
+    groups: [
+      {
+        id: "hr-hris",
+        code: "01",
+        title: "Human Resources & HRIS",
+        subtitle:
+          "Day-to-day HR administration, personnel data accuracy, attendance tracking, and structured digital filing.",
+        skills: [
+          { name: "HR Administration", context: "Onboarding & compliance", level: "practiced", iconKey: "hradmin" },
+          { name: "HRIS / HRMS", context: "Centralized employee DB", level: "practiced", iconKey: "hrms" },
+          { name: "Digital e-Filing", context: "Document retention", level: "practiced", iconKey: "efiling" },
+          { name: "Workflow Optimization", context: "SOP & process clarity", level: "practiced", iconKey: "workflow" },
+        ],
+        focusAreas: [
+          {
+            title: "Personnel Data Accuracy",
+            description: "Maintaining confidential, audit-ready employee records across HRMS and spreadsheets.",
+          },
+          {
+            title: "Attendance & Onboarding",
+            description: "Coordinating onboarding documentation, official letters, and employee inquiries.",
+          },
+          {
+            title: "Digital Record Systems",
+            description: "Standardizing naming conventions and e-filing structures for fast retrieval.",
+          },
+        ],
+      },
+      {
+        id: "it-support",
+        code: "02",
+        title: "IT Support & Infrastructure",
+        subtitle:
+          "Practical workstation troubleshooting, Windows support, asset inventory verification, and technical documentation.",
+        skills: [
+          { name: "IT Troubleshooting", context: "Hardware & software", level: "practiced", iconKey: "troubleshooting" },
+          { name: "Windows Support", context: "Workstation operations", level: "practiced", iconKey: "windows" },
+          { name: "System Maintenance", context: "HR & school software", level: "practiced", iconKey: "maintenance" },
+          { name: "e-BMN Asset Audit", context: "Inventory verification", level: "practiced", iconKey: "ebmn" },
+          { name: "Networking Basics", context: "Connectivity & infra", level: "familiar", iconKey: "networking" },
+        ],
+        focusAreas: [
+          {
+            title: "Hardware & Software Care",
+            description: "Resolving routine workstation, printer, and internal HR application issues.",
+          },
+          {
+            title: "Inventory & e-BMN",
+            description: "Auditing and reconciling institutional hardware and internal assets.",
+          },
+          {
+            title: "Technical Documentation",
+            description: "Writing clear operational guides and workflow recommendations for staff.",
+          },
+        ],
+      },
+      {
+        id: "data-databases",
+        code: "03",
+        title: "Data, BI & Databases",
+        subtitle:
+          "Transforming field surveys, spreadsheets, and relational records into clean datasets and visual reports.",
+        skills: [
+          { name: "Microsoft Excel", context: "Reporting & validation", level: "practiced", iconKey: "excel" },
+          { name: "Google Sheets", context: "Collaborative tracking", level: "practiced", iconKey: "googlesheets" },
+          { name: "BPS FASIH", context: "600+ census entities", level: "practiced", iconKey: "fasih" },
+          { name: "SQL", context: "Relational querying", level: "familiar", iconKey: "sql" },
+          { name: "MySQL", context: "Academic & web DB", level: "familiar", iconKey: "mysql" },
+          { name: "Looker Studio", context: "Visual dashboards", level: "familiar", iconKey: "looker" },
+          { name: "Microsoft Fabric", context: "Data science workflow", level: "familiar", iconKey: "fabric" },
+          { name: "Power BI", context: "Business intelligence", level: "developing", iconKey: "powerbi" },
+          { name: "PostgreSQL", context: "Relational DB", level: "developing", iconKey: "postgresql" },
+          { name: "SQL Server", context: "Enterprise DB basics", level: "developing", iconKey: "sqlserver" },
+        ],
+        focusAreas: [
+          {
+            title: "Data Integrity & Validation",
+            description: "Eliminating duplicate records and enforcing consistent formatting rules.",
+          },
+          {
+            title: "Visual Operational Reports",
+            description: "Turning operational tables into readable charts for quick decision making.",
+          },
+          {
+            title: "Relational Modeling",
+            description: "Structuring normalized schemas and SQL queries for reliable lookups.",
+          },
+        ],
+      },
+      {
+        id: "web-tools",
+        code: "04",
+        title: "Web, Systems & Productivity",
+        subtitle:
+          "Information Systems analysis diagrams, foundational web technologies, version control, and workspace tools.",
+        skills: [
+          { name: "Flowcharts, ERD & UML", context: "System analysis", level: "practiced", iconKey: "uml" },
+          { name: "Microsoft Office", context: "Daily documentation", level: "practiced", iconKey: "msoffice" },
+          { name: "Google Workspace", context: "Cloud collaboration", level: "practiced", iconKey: "googleworkspace" },
+          { name: "Notion", context: "Knowledge & SOPs", level: "practiced", iconKey: "notion" },
+          { name: "HTML5 & CSS3", context: "Frontend foundations", level: "familiar", iconKey: "htmlcss" },
+          { name: "CRUD Web Apps", context: "Academic & internal", level: "familiar", iconKey: "crud" },
+          { name: "Git & GitHub", context: "Version control", level: "familiar", iconKey: "github" },
+          { name: "Vercel", context: "Static web deployment", level: "familiar", iconKey: "vercel" },
+          { name: "Figma", context: "UI layout wireframes", level: "familiar", iconKey: "figma" },
+          { name: "Python", context: "Scripting & data basics", level: "developing", iconKey: "python" },
+        ],
+        focusAreas: [
+          {
+            title: "Process & System Mapping",
+            description: "Translating administrative needs into clear flowcharts, ERDs, and use cases.",
+          },
+          {
+            title: "Workspace Standardization",
+            description: "Organizing shared cloud folders, Notion hubs, and repeatable templates.",
+          },
+          {
+            title: "Modern Web Delivery",
+            description: "Maintaining clean web interfaces with Git version control and static deploys.",
+          },
+        ],
+      },
+      {
+        id: "ai-workflows",
+        code: "05",
+        title: "AI Tools & Workflows",
+        subtitle:
+          "Practical AI tools used daily to accelerate research, structured documentation, workflow analysis, and development productivity — positioned honestly as work enablers.",
+        isAiGroup: true,
+        skills: [
+          { name: "Claude", context: "Structured analysis & docs", level: "practiced", iconKey: "claude" },
+          { name: "Google Gemini", context: "Research & multimodal tasks", level: "practiced", iconKey: "gemini" },
+          { name: "Antigravity", context: "AI-assisted web workflows", level: "familiar", iconKey: "antigravity" },
+          { name: "Muse AI", context: "Creative & workflow support", level: "familiar", iconKey: "museai" },
+        ],
+        focusAreas: [
+          {
+            title: "Research & Synthesis",
+            description: "Summarizing long operational SOPs, regulations, and documentation accurately.",
+          },
+          {
+            title: "Documentation Velocity",
+            description: "Drafting structured reports, checklists, and clear bilingual communication.",
+          },
+          {
+            title: "Assisted Prototyping",
+            description: "Using AI coding workflows responsibly while verifying every output manually.",
+          },
+        ],
+      },
+    ],
+  },
+  projects: {
+    eyebrow: "04 / Selected Works & Case Studies",
+    heading: "Featured Projects",
+    subheading:
+      "Real operational and systems initiatives from verified work experience — presented with actual public platform visuals without exposing confidential records.",
+    emailMeCta: "Email Me",
+    folderHint: "HOVER TO LEAN · CLICK TO OPEN CASE STUDY",
     filters: [
       { id: "all", label: "All Work" },
       { id: "systems", label: "Systems & e-Filing" },
-      { id: "data-ops", label: "Data & Census Ops" },
+      { id: "data-ops", label: "Data & Census" },
       { id: "hr-admin", label: "Admin & Reporting" },
-      { id: "business-ops", label: "Business Operations" },
+      { id: "business-ops", label: "Business Ops" },
     ],
-    openCaseStudy: "Read case study",
-    modalClose: "Close preview",
+    openCaseStudy: "View Details",
+    modalClose: "Close case study",
     labels: {
       context: "Context",
       problem: "Operational Need",
-      role: "My Role",
+      role: "My Contribution",
       approach: "Approach & Execution",
       outcome: "Verified Outcome",
       tools: "Tools & Systems",
@@ -275,12 +475,16 @@ export const en: PortfolioDictionary = {
     items: [
       {
         id: "bps-efiling-ppid",
+        shortTitle: "LPNK e-Filing & PPID",
+        folderTag: "BPS Lampung · e-Filing & e-BMN",
+        folderTone: "cobalt",
         title: "LPNK Digital e-Filing & PPID Portal Support",
         organization: "Badan Pusat Statistik Provinsi Lampung",
         period: "Nov 2025 – May 2026",
         category: "systems",
         categoryLabel: "Systems & e-Filing",
-        tagline: "Structured electronic archiving and asset verification for government administrative workflows.",
+        tagline:
+          "Structured electronic archiving, internal asset verification, and PPID portal updates for provincial government operations.",
         context:
           "National Graduate Internship within Administrative Support and Internal Services at Badan Pusat Statistik Provinsi Lampung.",
         problem:
@@ -290,7 +494,7 @@ export const en: PortfolioDictionary = {
           "Designed and implemented a digital e-filing structure for LPNK documents, audited internal inventory assets with Excel and e-BMN, mapped correspondence bottlenecks, and contributed updates to the PPID internal portal.",
         outcome:
           "Improved administrative data retention accuracy by 30% and completed the 6-month national internship program with a Good (BAIK) rating.",
-        tools: ["Digital e-Filing", "e-BMN", "Microsoft Excel", "PPID Portal", "Workflow Analysis"],
+        tools: ["e-Filing", "e-BMN", "Microsoft Excel", "PPID Portal"],
         image: ed.bpsPortal.src,
         webpImage: ed.bpsPortal.webpSrc,
         imageFit: ed.bpsPortal.fit,
@@ -299,22 +503,26 @@ export const en: PortfolioDictionary = {
       },
       {
         id: "bps-se2026-field",
+        shortTitle: "SE2026 FASIH Ops",
+        folderTag: "BPS · 600+ Pre-Listed Entities",
+        folderTone: "cyan",
         title: "Economic Census 2026 (SE2026) Field Data Digitization",
         organization: "Badan Pusat Statistik",
         period: "Jun 2026 – Aug 2026",
         category: "data-ops",
-        categoryLabel: "Data & Census Ops",
-        tagline: "High-accuracy field interviewing, cross-checking, and digital capture across 600+ pre-listed entities.",
+        categoryLabel: "Data & Census",
+        tagline:
+          "High-accuracy field interviewing, cross-checking, and digital capture across 600+ pre-listed business and household entities.",
         context:
           "National Economic Census 2026 field operations across Lampung using the official BPS FASIH mobile/digital platform.",
         problem:
-          "Large-scale demographic and business records require consistent verification in the field to avoid missing or inconsistent entries under strict reporting deadlines.",
+          "Large-scale demographic and business records require consistent field verification to prevent missing or inconsistent entries under strict deadlines.",
         role: "Petugas Sensus Ekonomi 2026 (Field Enumerator)",
         approach:
-          "Planned independent daily coverage routes, conducted structured interviews with households and business owners, and cross-checked every submission inside BPS FASIH before final sync.",
+          "Planned independent daily coverage routes, conducted structured interviews with households and business owners, and cross-checked every submission inside BPS FASIH before sync.",
         outcome:
-          "Recorded, verified, and digitized profiles for more than 600 pre-listed entities on schedule while maintaining data completeness.",
-        tools: ["BPS FASIH", "Data Verification", "Field Operations", "Structured Interviewing"],
+          "Recorded, verified, and digitized profiles for more than 600 pre-listed entities on schedule with verified data integrity.",
+        tools: ["BPS FASIH", "Data Verification", "Field Operations"],
         image: ed.bpsFasih.src,
         webpImage: ed.bpsFasih.webpSrc,
         imageFit: ed.bpsFasih.fit,
@@ -323,22 +531,26 @@ export const en: PortfolioDictionary = {
       },
       {
         id: "bjf-archive-reporting",
+        shortTitle: "Archive & Reporting",
+        folderTag: "Excel · Sheets · +82% Accuracy",
+        folderTone: "indigo",
         title: "Archive Standardization & Visual Reporting Workflow",
         organization: "Berkah Jaya Furniture",
         period: "Nov 2023 – Sep 2024",
         category: "hr-admin",
         categoryLabel: "Admin & Reporting",
-        tagline: "Transforming fragmented spreadsheets into an accurate archive and transparent visual reporting system.",
+        tagline:
+          "Transforming fragmented spreadsheets into an accurate archive and transparent visual reporting workflow.",
         context:
           "Contract administrative support role covering daily operational records and management reporting in Greater Bandar Lampung.",
         problem:
           "Manual record-keeping created inconsistent archives and slow document preparation across operational teams.",
         role: "Administrative Support",
         approach:
-          "Restructured Excel and Google Sheets templates with consistent taxonomy and validation checks, introduced digital documentation steps, and built clear visual summary reports.",
+          "Restructured Excel and Google Sheets templates with consistent taxonomy and validation rules, introduced digital documentation steps, and built clear visual summary reports.",
         outcome:
           "Improved archive accuracy by 82% and documentation process efficiency by 30%, strengthening internal operational transparency.",
-        tools: ["Microsoft Excel", "Google Sheets", "Data Visualization", "Digital Workflows"],
+        tools: ["Microsoft Excel", "Google Sheets", "Visual Reporting"],
         image: ed.bjfReporting.src,
         imageFit: ed.bjfReporting.fit,
         imagePosition: ed.bjfReporting.position,
@@ -346,12 +558,16 @@ export const en: PortfolioDictionary = {
       },
       {
         id: "al-azhar-academic-admin",
+        shortTitle: "Academic IT Workflow",
+        folderTag: "Al Azhar · +30% Input Speed",
+        folderTone: "ocean",
         title: "Academic Digital Administration Workflow",
         organization: "Al Azhar Islamic School Indonesia",
         period: "Aug 2023 – Oct 2023",
         category: "systems",
         categoryLabel: "Systems & e-Filing",
-        tagline: "Accelerating academic data entry and internal IT maintenance in an educational environment.",
+        tagline:
+          "Accelerating academic data entry and internal IT maintenance in an on-site school environment.",
         context:
           "On-site IT Support internship supporting academic administrative staff and day-to-day school systems.",
         problem:
@@ -361,7 +577,7 @@ export const en: PortfolioDictionary = {
           "Mapped existing academic input workflows, assisted in rolling out a structured digital administration system, performed routine data maintenance, and documented improvement proposals.",
         outcome:
           "Accelerated academic data input processes by up to 30% while improving day-to-day workflow reliability.",
-        tools: ["Digital Administration", "IT Support", "Data Maintenance", "Process Mapping"],
+        tools: ["IT Support", "Digital Admin", "Process Mapping"],
         image: ed.techInfrastructure.src,
         imageFit: ed.techInfrastructure.fit,
         imagePosition: ed.techInfrastructure.position,
@@ -369,22 +585,26 @@ export const en: PortfolioDictionary = {
       },
       {
         id: "tomoro-location-db",
+        shortTitle: "Expansion Site DB",
+        folderTag: "TOMORO COFFEE · Lampung",
+        folderTone: "slate",
         title: "Strategic Site Survey & Expansion Location Database",
         organization: "TOMORO COFFEE",
         period: "Oct 2024 – Oct 2025",
         category: "business-ops",
-        categoryLabel: "Business Operations",
-        tagline: "End-to-end site assessment, location intelligence database, and leasing document verification.",
+        categoryLabel: "Business Ops",
+        tagline:
+          "End-to-end site assessment, competitor & location intelligence database, and leasing document verification.",
         context:
           "Full-time Business Development Operations supporting retail store expansion across Lampung.",
         problem:
           "Expansion decisions depended on verified physical measurements, ownership history, tax/lease completeness, and comparable site reports.",
         role: "Business Development Operations",
         approach:
-          "Conducted field site surveys, compiled maps and structured assessment reports, maintained a centralized database of prospective locations, and coordinated lease/handover documentation with property owners.",
+          "Conducted field site surveys, compiled maps and structured assessment reports, maintained a centralized database of prospective locations, and coordinated lease/handover documentation.",
         outcome:
           "Delivered verified location intelligence and complete legal/handover dossiers to support store expansion decisions.",
-        tools: ["Location Database", "Survey Reporting", "Mapping", "Legal & Lease Compliance"],
+        tools: ["Location Database", "Survey Reports", "Excel Modeling"],
         image: ed.operationsOffice.src,
         imageFit: ed.operationsOffice.fit,
         imagePosition: ed.operationsOffice.position,
@@ -392,115 +612,27 @@ export const en: PortfolioDictionary = {
       },
     ],
   },
-  skills: {
-    eyebrow: "04 / Skills & Expertise",
-    heading: "Capabilities Grounded in Practice",
-    subheading:
-      "Recognizable tools, systems, and operational capabilities organized by real work domain — with honest practice levels and zero arbitrary percentage bars.",
-    allFilterLabel: "All Domains",
-    levelLegend: {
-      practiced: "Experienced in practice",
-      familiar: "Familiar with",
-      developing: "Currently developing",
-    },
-    groups: [
-      {
-        id: "hr-admin",
-        code: "01",
-        title: "Human Resources & HRIS",
-        subtitle: "Employee records, HRMS/HRIS workflows, onboarding documentation, and compliance.",
-        skills: [
-          { name: "HR Administration", level: "practiced", iconKey: "hradmin" },
-          { name: "HRMS / HRIS Operations", level: "practiced", iconKey: "hrms" },
-          { name: "Digital Documentation & e-Filing", level: "practiced", iconKey: "efiling" },
-          { name: "Workflow Optimization", level: "practiced", iconKey: "workflow" },
-        ],
-      },
-      {
-        id: "it-support",
-        code: "02",
-        title: "IT Support & Operations",
-        subtitle: "Keeping internal workstations, HR software, inventory assets, and school systems reliable.",
-        skills: [
-          { name: "Hardware & Software Troubleshooting", level: "practiced", iconKey: "troubleshooting" },
-          { name: "System Maintenance", level: "practiced", iconKey: "maintenance" },
-          { name: "e-BMN & Asset Verification", level: "practiced", iconKey: "ebmn" },
-          { name: "IT Infrastructure Fundamentals", level: "familiar", iconKey: "infrastructure" },
-        ],
-      },
-      {
-        id: "data-analytics",
-        code: "03",
-        title: "Data & Visual Reporting",
-        subtitle: "Turning operational spreadsheets and field censuses into clean, decision-ready data.",
-        skills: [
-          { name: "Microsoft Excel", level: "practiced", iconKey: "excel" },
-          { name: "Google Sheets", level: "practiced", iconKey: "googlesheets" },
-          { name: "BPS FASIH & Field Verification", level: "practiced", iconKey: "fasih" },
-          { name: "Looker Studio", level: "familiar", iconKey: "looker" },
-          { name: "Power BI", level: "developing", iconKey: "powerbi" },
-        ],
-      },
-      {
-        id: "databases",
-        code: "04",
-        title: "Database Management",
-        subtitle: "Relational schema modeling, structured querying, and data integrity.",
-        skills: [
-          { name: "SQL", level: "familiar", iconKey: "sql" },
-          { name: "MySQL", level: "familiar", iconKey: "mysql" },
-          { name: "PostgreSQL", level: "developing", iconKey: "postgresql" },
-          { name: "SQL Server", level: "developing", iconKey: "sqlserver" },
-        ],
-      },
-      {
-        id: "system-analysis",
-        code: "05",
-        title: "System Analysis & Web Foundations",
-        subtitle: "Information Systems design diagrams and practical scripting/web fundamentals.",
-        skills: [
-          { name: "Flowcharts, ERD & Use Case UML", level: "practiced", iconKey: "uml" },
-          { name: "CRUD Web Development", level: "familiar", iconKey: "crud" },
-          { name: "HTML5 & CSS3", level: "familiar", iconKey: "htmlcss" },
-          { name: "Python (Foundations)", level: "developing", iconKey: "python" },
-        ],
-      },
-      {
-        id: "tools",
-        code: "06",
-        title: "Tools & Productivity",
-        subtitle: "Daily collaboration, documentation, interface prototyping, and version control.",
-        skills: [
-          { name: "Microsoft Office", level: "practiced", iconKey: "msoffice" },
-          { name: "Google Workspace", level: "practiced", iconKey: "googleworkspace" },
-          { name: "Notion", level: "practiced", iconKey: "notion" },
-          { name: "GitHub", level: "familiar", iconKey: "github" },
-          { name: "Figma", level: "familiar", iconKey: "figma" },
-        ],
-      },
-    ],
-  },
   education: {
-    eyebrow: "05 / Education & Leadership",
-    heading: "Academic Foundation & Organizational Roles",
+    eyebrow: "05 / Academic Background",
+    heading: "Education & Leadership",
     university: "UIN Raden Intan Lampung",
-    degree: "Bachelor's Degree in Information Systems (Sistem Informasi)",
+    degree: "Bachelor's Degree in Information Systems (S.Kom)",
     period: "2020 – 2025",
     location: "Bandar Lampung, Indonesia",
     narrative: [
       "Built a multidisciplinary foundation across systems analysis, database management, business processes, and information technology.",
-      "Through student organization leadership and community service coordination, strengthened practical skills in organizing people, coordinating events, communicating clearly, and delivering shared objectives.",
+      "Through student association secretariat & events roles and KKN 2022 community program coordination, strengthened practical skills in organizing teams, standardizing documentation, and delivering shared goals.",
     ],
     uinLogoAlt: "Official emblem of Universitas Islam Negeri Raden Intan Lampung",
-    uinCrestCaption: "Universitas Islam Negeri Raden Intan Lampung · S.Kom (2020–2025)",
+    uinCrestCaption: "UIN Raden Intan Lampung · S.Kom (2020–2025)",
     leadershipHeading: "Leadership & Organizations",
     leadership: [
       {
-        role: "Head of Events Division",
-        organization: "Student Association of Information Systems",
+        role: "Head of Events & Secretariat Staff",
+        organization: "Student Association of Information Systems (HMJ SI)",
         period: "Campus Organization",
         description:
-          "Planned and coordinated student association programs, cross-division schedules, and event execution.",
+          "Planned student programs, coordinated cross-division schedules, and digitized correspondence & cloud archiving workflows.",
       },
       {
         role: "Community Service Program Coordinator",
@@ -515,18 +647,42 @@ export const en: PortfolioDictionary = {
       { name: "Indonesian", proficiency: "Native" },
       { name: "English", proficiency: "Intermediate (EPT / TOEFL Equiv. 510)" },
     ],
-    credentialsEyebrow: "06 / Credentials",
-    certificationsHeading: "Professional Certifications",
-    certificationsSubheading:
-      "Verified certificate archive covering national internship completion, data science, AI, Python, financial literacy, English proficiency, workplace skills, and frontend fundamentals. Select any certificate to inspect the full document.",
-    additionalCredentialsHeading: "Additional Verified Records (Scan Not Attached Yet)",
-    scanNotAttachedLabel: "Document scan not yet uploaded",
-    viewCertificate: "Preview certificate",
-    verifyCredential: "Verify credential",
+  },
+  certifications: {
+    eyebrow: "06 / Verified Credentials",
+    heading: "Professional Certifications",
+    subheading:
+      "All twelve verified certificate documents — covering national internship completion, BPS Economic Census training, SQL, Data Science, Microsoft Fabric, Python, AI, English proficiency, workplace skills, and frontend fundamentals.",
+    filters: [
+      { id: "all", label: "All (12)" },
+      { id: "gov-internship", label: "Government & Internship" },
+      { id: "data-sql", label: "Data & SQL" },
+      { id: "ai-python", label: "AI & Python" },
+      { id: "workplace-lang", label: "Workplace & Language" },
+    ],
+    viewCertificate: "Preview",
+    verifyCredential: "Verify",
     credentialIdLabel: "Credential ID",
     issuedLabel: "Issued",
-    certModalClose: "Close certificate preview",
-    certifications: [
+    modalClose: "Close certificate preview",
+    items: [
+      {
+        id: "cert-bps-se2026",
+        title: "MOOC Pelatihan Petugas SE2026",
+        issuer: "Badan Pusat Statistik (Pusdiklat BPS)",
+        year: "2026",
+        dateLabel: "Jun 1, 2026",
+        category: "Census & Data Operations",
+        filterGroup: "gov-internship",
+        summary:
+          "Official 21-hour online BPS training certification covering Economic Census 2026 methodology, interviewing standards, and FASIH digital data collection (NIK redacted for public privacy).",
+        image: certs.bpsMoocSe2026.src,
+        imageWidth: certs.bpsMoocSe2026.width,
+        imageHeight: certs.bpsMoocSe2026.height,
+        imageAlt:
+          "Official Badan Pusat Statistik certificate for MOOC Pelatihan Petugas SE2026 awarded to Sabrian Eka Putra",
+        credentialId: "41237/BANGKOM/18380/BPS/A/2026",
+      },
       {
         id: "cert-maganghub-bps-2026",
         title: "National Graduate Internship — Administrative & Internal Services Analyst",
@@ -534,6 +690,7 @@ export const en: PortfolioDictionary = {
         year: "2026",
         dateLabel: "May 26, 2026",
         category: "National Internship",
+        filterGroup: "gov-internship",
         summary:
           "Completed the 6-month Program Pemagangan Lulusan Perguruan Tinggi (24 Nov 2025 – 23 May 2026) at BPS Provinsi Lampung as Analis Tata Usaha & Layanan Internal with a Good (BAIK) rating.",
         image: certs.maganghubBps.src,
@@ -550,6 +707,7 @@ export const en: PortfolioDictionary = {
         year: "2026",
         dateLabel: "Jan 3, 2026",
         category: "Data Science",
+        filterGroup: "data-sql",
         summary:
           "Applied data science workflows and cloud analytics foundations using Microsoft Fabric. Valid through January 3, 2029.",
         image: certs.dicodingFabric.src,
@@ -567,8 +725,9 @@ export const en: PortfolioDictionary = {
         year: "2026",
         dateLabel: "Jan 3, 2026",
         category: "Programming",
+        filterGroup: "ai-python",
         summary:
-          "Structured Python programming fundamentals for data handling and automation scripting. Valid through January 3, 2029.",
+          "Structured 60-hour Python programming fundamentals for data handling, OOP, and automation scripting. Valid through January 3, 2029.",
         image: certs.dicodingPython.src,
         imageWidth: certs.dicodingPython.width,
         imageHeight: certs.dicodingPython.height,
@@ -584,6 +743,7 @@ export const en: PortfolioDictionary = {
         year: "2026",
         dateLabel: "Feb 12, 2026",
         category: "Workplace Skills",
+        filterGroup: "workplace-lang",
         summary:
           "Pembekalan 12+ Essential Skills Program Magang Nasional — Adaptability module (Score: 100).",
         image: certs.essentialAdaptability.src,
@@ -599,6 +759,7 @@ export const en: PortfolioDictionary = {
         year: "2026",
         dateLabel: "Feb 7, 2026",
         category: "Workplace Skills",
+        filterGroup: "workplace-lang",
         summary:
           "Pembekalan 12+ Essential Skills Program Magang Nasional — Design Thinking module (Score: 95).",
         image: certs.essentialDesignThinking.src,
@@ -608,12 +769,31 @@ export const en: PortfolioDictionary = {
           "GNIK and Kemnaker RI Essential Skills Design Thinking certificate awarded to Sabrian Eka Putra",
       },
       {
+        id: "cert-dicoding-sql",
+        title: "Belajar Dasar Structured Query Language (SQL)",
+        issuer: "Dicoding Indonesia",
+        year: "2025",
+        dateLabel: "Nov 4, 2025",
+        category: "Databases",
+        filterGroup: "data-sql",
+        summary:
+          "Relational database fundamentals, querying, filtering, and structured data management with SQL. Valid through November 4, 2028.",
+        image: certs.dicodingSql.src,
+        imageWidth: certs.dicodingSql.width,
+        imageHeight: certs.dicodingSql.height,
+        imageAlt:
+          "Dicoding certificate for Belajar Dasar Structured Query Language (SQL) awarded to Sabrian Eka Putra",
+        credentialId: "2VX350M6JPYQ",
+        verifyUrl: "https://www.dicoding.com/certificates/2VX350M6JPYQ",
+      },
+      {
         id: "cert-dicoding-ds",
         title: "Belajar Dasar Data Science",
         issuer: "Dicoding Indonesia",
         year: "2025",
         dateLabel: "Oct 31, 2025",
         category: "Data Science",
+        filterGroup: "data-sql",
         summary:
           "Foundational data science workflows, analysis, and data-driven problem solving. Valid through October 31, 2028.",
         image: certs.dicodingDataScience.src,
@@ -631,8 +811,9 @@ export const en: PortfolioDictionary = {
         year: "2025",
         dateLabel: "Oct 31, 2025",
         category: "Professional Literacy",
+        filterGroup: "workplace-lang",
         summary:
-          "Core personal and workplace financial literacy principles. Valid through October 31, 2028.",
+          "Core personal and workplace financial literacy principles (Coding Camp powered by DBS Foundation). Valid through October 31, 2028.",
         image: certs.dicodingFinancialLiteracy.src,
         imageWidth: certs.dicodingFinancialLiteracy.width,
         imageHeight: certs.dicodingFinancialLiteracy.height,
@@ -648,6 +829,7 @@ export const en: PortfolioDictionary = {
         year: "2025",
         dateLabel: "Oct 27, 2025",
         category: "Artificial Intelligence",
+        filterGroup: "ai-python",
         summary:
           "Core principles of artificial intelligence, machine learning concepts, and responsible application. Valid through October 27, 2028.",
         image: certs.dicodingAi.src,
@@ -664,6 +846,7 @@ export const en: PortfolioDictionary = {
         year: "2025",
         dateLabel: "Feb 3, 2025",
         category: "Language Proficiency",
+        filterGroup: "workplace-lang",
         summary:
           "Verified English Proficiency Test achieving an Equivalent TOEFL score of 510 (Listening 39, Structure 53, Reading 61). Valid for 2 years.",
         image: certs.uinEpt510.src,
@@ -680,6 +863,7 @@ export const en: PortfolioDictionary = {
         year: "2023",
         dateLabel: "Mar 18, 2023",
         category: "Web Fundamentals",
+        filterGroup: "ai-python",
         summary:
           "Completed MySkill.id Software Engineering short class covering HTML, CSS, and frontend interface structure.",
         image: certs.myskillFrontend.src,
@@ -689,72 +873,83 @@ export const en: PortfolioDictionary = {
           "MySkill Short Class certificate for Introduction to Frontend awarded to Sabrian Eka Putra",
         credentialId: "26585/WEB/LM/03/2023",
       },
+    ],
+  },
+  awards: {
+    eyebrow: "07 / Awards & Recognition",
+    heading: "Awards & Recognition",
+    subheading:
+      "Official provincial competition honors and public recognitions — distinct from course and training certifications.",
+    viewAward: "Inspect Award Document",
+    issuerLabel: "Organizer",
+    dateLabel: "Awarded",
+    charterNumberLabel: "Charter No.",
+    modalClose: "Close award preview",
+    items: [
       {
-        id: "cert-bps-se2026",
-        title: "MOOC Pelatihan Petugas SE2026",
-        issuer: "Badan Pusat Statistik",
+        id: "award-bps-se2026-juara-1",
+        rank: "1st Place · Juara 1",
+        title: "Economic Census 2026 Socialization Video Challenge",
+        issuer: "Badan Pusat Statistik (BPS) Provinsi Lampung",
+        dateLabel: "January 6, 2026",
         year: "2026",
-        dateLabel: "2026",
-        category: "Census & Data Operations",
-        summary:
-          "Official Badan Pusat Statistik training covering Economic Census 2026 methodology, interviewing standards, and FASIH digital data collection.",
+        eventContext:
+          "“Sensus Ekonomi 2026: Mendata Pelaku Usaha Untuk Lampung Maju Menuju Indonesia Emas”",
+        description:
+          "Awarded 1st Place by the Head of BPS Provinsi Lampung for creating an engaging public communication video supporting the Economic Census 2026 socialization campaign.",
+        credentialId: "B-1/18000/KP.390/2026",
+        image: awards.bpsVideoJuara1.src,
+        imageWidth: awards.bpsVideoJuara1.width,
+        imageHeight: awards.bpsVideoJuara1.height,
+        imageAlt:
+          "Official BPS Provinsi Lampung 1st Place award certificate (Juara 1) for Economic Census 2026 Video Challenge awarded to Sabrian Eka Putra",
       },
       {
-        id: "cert-dicoding-sql",
-        title: "Belajar Dasar Structured Query Language (SQL)",
-        issuer: "Dicoding Indonesia",
+        id: "award-bmbk-lampung-favorit",
+        rank: "Favorite Winner · Juara Favorit",
+        title: "Creative Video Competition “Rekam Jejak Infrastruktur”",
+        issuer: "Dinas Bina Marga dan Bina Konstruksi (BMBK) Provinsi Lampung",
+        dateLabel: "April 2026",
         year: "2026",
-        dateLabel: "2026",
-        category: "Databases",
-        summary:
-          "Relational database fundamentals, querying, filtering, and structured data management with SQL.",
+        eventContext: "62nd Anniversary of Lampung Province (HUT ke-62 Provinsi Lampung)",
+        description:
+          "Recognized with trophy and official Piagam Penghargaan charter by Dinas BMBK Provinsi Lampung for creative visual storytelling highlighting regional infrastructure progress.",
+        image: awards.bmbkVideoFavorit.src,
+        imageWidth: awards.bmbkVideoFavorit.width,
+        imageHeight: awards.bmbkVideoFavorit.height,
+        imageAlt:
+          "Photo of Sabrian Eka Putra's Juara Favorit trophy and official Piagam Penghargaan from Dinas BMBK Provinsi Lampung",
       },
     ],
   },
   contact: {
-    eyebrow: "07 / Contact",
-    heading: "Let's Connect",
+    eyebrow: "08 / Contact",
+    heading: "Let's Work Together",
     subheading:
-      "Open to conversations around HR Administration, HRIS/HRMS operations, IT Support, and data-driven administrative process improvement.",
-    directChannelHeading: "Primary Professional Channel",
-    linkedInCta: "Visit LinkedIn Profile",
-    linkedInSub: "linkedin.com/in/sabrianeka",
+      "Open to conversations around HR Administration, HRIS/HRMS operations, IT Support, and data-driven operational workflow improvement.",
+    emailLabel: "Direct Email",
+    emailMeCta: "Email Me",
+    copyEmailCta: "Copy Email",
+    copiedFeedback: "Email Copied",
+    linkedInLabel: "Professional Network",
+    linkedInCta: "Connect on LinkedIn",
+    cvLabel: "Curriculum Vitae",
+    cvCta: "Download CV (PDF)",
     locationLabel: "Based in",
     locationValue: "Bandar Lampung, Lampung, Indonesia",
-    availabilityLabel: "Focus",
-    availabilityValue: "HR Administration · HRIS/HRMS · IT Support · Data Operations",
-    formHeading: "Compose an Inquiry Brief",
-    formHonestNote:
-      "This is a static portfolio without a backend server. Submitting validates and prepares your formatted message so you can copy it directly into LinkedIn — it does not transmit data to any third-party server.",
-    fields: {
-      name: "Your Name",
-      namePlaceholder: "e.g., Nadia Pratama",
-      email: "Your Email",
-      emailPlaceholder: "e.g., nadia@company.com",
-      subject: "Topic / Role",
-      subjectPlaceholder: "e.g., HRIS & HR Administration Opportunity",
-      message: "Message",
-      messagePlaceholder: "Share a brief overview of the role, team, or collaboration topic...",
-    },
-    errors: {
-      nameRequired: "Please enter your name (at least 2 characters).",
-      emailInvalid: "Please enter a valid email address.",
-      subjectRequired: "Please enter a brief topic or subject.",
-      messageTooShort: "Please write at least 15 characters so your inquiry is clear.",
-    },
-    submitButton: "Prepare Inquiry Brief",
-    briefReadyHeading: "Your inquiry brief is ready to send",
-    briefHonestExplanation:
-      "No message has been sent automatically. Copy the formatted brief below and paste it into a LinkedIn message to Sabrian.",
-    copyMessageButton: "Copy Brief",
-    copiedFeedback: "Copied to clipboard",
-    openLinkedInWithBrief: "Open LinkedIn",
-    openEmailClient: "Open Email Draft",
-    resetForm: "Edit Message",
+    focusLabel: "Open to Roles In",
+    focusValue: "HR Administration · HRIS/HRMS · IT Support · Data Operations",
   },
   footer: {
+    summary:
+      "Information Systems graduate focused on HR administration, HRIS/HRMS workflows, IT support, and reliable operational data systems.",
+    emailMeCta: "Email Me",
+    exploreHeading: "Explore",
+    connectHeading: "Connect",
+    resourcesHeading: "Resources",
+    downloadCv: "Download CV",
+    contactViaEmail: "Contact via Email",
+    backToTop: "Back to Top",
     rights: "All rights reserved.",
-    backToTop: "Back to top",
-    tagline: "Your expectations are my daily side quests.",
   },
 };

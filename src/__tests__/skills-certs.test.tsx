@@ -3,47 +3,66 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import { profileConfig } from "@/data/profileConfig";
 import App from "@/App";
 
-describe("Visual Overhaul: Hero Portrait, Skills Logos & Certificate Gallery", () => {
+describe("Blue Redesign: Brand Logo, Portrait, Skills & AI Tools, 12 Certifications, and 2 Awards", () => {
   beforeEach(() => {
     window.localStorage.clear();
     document.documentElement.lang = "en";
     document.documentElement.dataset.theme = "light";
   });
 
-  it("renders Sabrian's real studio portrait (not placeholder)", () => {
+  it("renders custom SEP SVG monogram, Download CV CTA, and Sabrian's real studio portrait", () => {
     expect(profileConfig.portrait.isPlaceholder).toBe(false);
     render(<App />);
+
+    expect(screen.getAllByTestId("brand-monogram").length).toBeGreaterThanOrEqual(2);
+
+    const heroCv = screen.getByTestId("hero-download-cv");
+    expect(heroCv.getAttribute("href")).toBe("/assets/documents/cv-sabrian-eka-putra.pdf");
+
     const portrait = screen.getByAltText(/Formal studio portrait of Sabrian Eka Putra/i);
     expect(portrait).toBeInTheDocument();
     expect(portrait.getAttribute("src")).toContain("1000001407.png");
   });
 
-  it("renders authentic SVG icons in Skills and filters domains interactively", () => {
+  it("renders 5 interactive skill domains including AI Tools & Workflows (Claude, Gemini, Antigravity, Muse AI)", () => {
     render(<App />);
-    const excelGroup = screen.getByTestId("skill-group-data-analytics");
-    expect(excelGroup.querySelectorAll("svg").length).toBeGreaterThanOrEqual(5);
 
-    fireEvent.click(screen.getByTestId("skill-filter-databases"));
-    expect(screen.getByTestId("skill-group-databases")).toBeInTheDocument();
-    expect(screen.queryByTestId("skill-group-hr-admin")).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByTestId("skill-filter-all"));
-    expect(screen.getByTestId("skill-group-hr-admin")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("skill-tab-ai-workflows"));
+    const aiStage = screen.getByTestId("skill-stage-ai-workflows");
+    expect(aiStage).toBeInTheDocument();
+    expect(within(aiStage).getByText("Claude")).toBeInTheDocument();
+    expect(within(aiStage).getByText("Google Gemini")).toBeInTheDocument();
+    expect(within(aiStage).getByText("Antigravity")).toBeInTheDocument();
+    expect(within(aiStage).getByText("Muse AI")).toBeInTheDocument();
+    expect(aiStage.querySelectorAll("svg").length).toBeGreaterThanOrEqual(4);
   });
 
-  it("renders 10 visual certificate cards, 2 clearly labeled text-only records, and opens full certificate modal", () => {
+  it("renders all 12 visual certificates (including recovered BPS MOOC & Dicoding SQL) and opens full modal", () => {
     render(<App />);
-    const gallery = screen.getByTestId("certificate-gallery");
-    const galleryImgs = gallery.querySelectorAll("img");
-    expect(galleryImgs.length).toBe(10);
 
-    const textOnlyList = screen.getByTestId("certificate-text-only-list");
-    expect(within(textOnlyList).getAllByText(/Document scan not yet uploaded/i)).toHaveLength(2);
+    const certsGrid = screen.getByTestId("certifications-grid");
+    expect(certsGrid.querySelectorAll("img").length).toBe(12);
 
-    fireEvent.click(screen.getByTestId("cert-item-cert-dicoding-fabric"));
+    fireEvent.click(screen.getByTestId("open-cert-cert-dicoding-sql"));
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getByText(/KEXL2D5Q0ZG2/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/2VX350M6JPYQ/i)).toBeInTheDocument();
+    expect(dialog.querySelector("img")).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("renders dedicated Awards & Recognition section with 2 verified 2026 awards and preview modal", () => {
+    render(<App />);
+
+    const awardsGrid = screen.getByTestId("awards-grid");
+    expect(awardsGrid.querySelectorAll("img").length).toBe(2);
+
+    fireEvent.click(screen.getByTestId("open-award-award-bps-se2026-juara-1"));
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(within(dialog).getByText(/B-1\/18000\/KP\.390\/2026/i)).toBeInTheDocument();
     expect(dialog.querySelector("img")).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: "Escape" });

@@ -16,25 +16,27 @@ describe("Bilingual i18n (EN & ID)", () => {
     expect(dictionaries.id.about.metrics).toHaveLength(4);
     expect(dictionaries.en.projects.items).toHaveLength(5);
     expect(dictionaries.id.projects.items).toHaveLength(5);
-    expect(dictionaries.en.skills.groups).toHaveLength(6);
-    expect(dictionaries.id.skills.groups).toHaveLength(6);
-    expect(dictionaries.en.education.certifications).toHaveLength(12);
-    expect(dictionaries.id.education.certifications).toHaveLength(12);
+    expect(dictionaries.en.skills.groups).toHaveLength(5);
+    expect(dictionaries.id.skills.groups).toHaveLength(5);
+    expect(dictionaries.en.certifications.items).toHaveLength(12);
+    expect(dictionaries.id.certifications.items).toHaveLength(12);
+    expect(dictionaries.en.awards.items).toHaveLength(2);
+    expect(dictionaries.id.awards.items).toHaveLength(2);
   });
 
   it("switches between English and Bahasa Indonesia and persists to localStorage", () => {
     render(<App />);
     expect(document.documentElement.lang).toBe("en");
-    expect(screen.getByRole("heading", { name: "Career Journey" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Work Experience" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("lang-btn-id"));
     expect(document.documentElement.lang).toBe("id");
     expect(window.localStorage.getItem("sabrian-lang")).toBe("id");
-    expect(screen.getByRole("heading", { name: "Perjalanan Karier" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Pengalaman Kerja" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("lang-btn-en"));
     expect(document.documentElement.lang).toBe("en");
     expect(window.localStorage.getItem("sabrian-lang")).toBe("en");
-    expect(screen.getByRole("heading", { name: "Career Journey" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Work Experience" })).toBeInTheDocument();
   });
 });

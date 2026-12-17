@@ -9,9 +9,10 @@ test.beforeAll(() => {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 });
 
-test.describe("Sabrian Portfolio — Overhaul E2E, Responsive, Visual & WCAG 2.2 AA", () => {
-  test("loads cleanly with zero console/page errors, all 17 real images decoded, and balanced Hero", async ({
+test.describe("Sabrian Portfolio — Blue Redesign E2E, Responsive, Visual & WCAG 2.2 AA", () => {
+  test("loads cleanly with zero errors, serves CV PDF, decodes all 21+ real images, and frames Hero cleanly", async ({
     page,
+    request,
   }) => {
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
@@ -21,25 +22,42 @@ test.describe("Sabrian Portfolio — Overhaul E2E, Responsive, Visual & WCAG 2.2
       if (msg.type() === "error") consoleErrors.push(msg.text());
     });
     page.on("pageerror", (err) => pageErrors.push(err.message));
-    page.on("requestfailed", (req) => failedRequests.push(`${req.url()} (${req.failure()?.errorText})`));
+    page.on("requestfailed", (req) =>
+      failedRequests.push(`${req.url()} (${req.failure()?.errorText})`)
+    );
+
+    // Verify public CV PDF endpoint returns HTTP 200 application/pdf
+    const cvResponse = await request.get("/assets/documents/cv-sabrian-eka-putra.pdf");
+    expect(cvResponse.status()).toBe(200);
+    expect(cvResponse.headers()["content-type"]).toContain("application/pdf");
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // Verify Hero starts cleanly near top without excessive dead space
+    // Verify custom SEP monogram & Hero starts cleanly near top without dead space
+    await expect(page.getByTestId("brand-monogram").first()).toBeVisible();
     const heroBox = await page.locator("#home h1").boundingBox();
     expect(heroBox).not.toBeNull();
     expect(heroBox!.y).toBeLessThan(260);
 
+    // Verify zero legacy Inquiry Brief form & direct email contact
+    await expect(page.getByText(/Compose an Inquiry Brief/i)).toHaveCount(0);
+    await expect(page.getByTestId("contact-email-link")).toHaveAttribute(
+      "href",
+      "mailto:sabrian1209@gmail.com?subject=Portfolio%20Inquiry%20-%20Sabrian%20Eka%20Putra"
+    );
+
     // Scroll every image into view so native loading="lazy" images load & decode
     const imgCount = await page.locator("img").count();
-    expect(imgCount).toBeGreaterThanOrEqual(17);
+    expect(imgCount).toBeGreaterThanOrEqual(21);
     for (let i = 0; i < imgCount; i++) {
       await page.locator("img").nth(i).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(90);
+      await page.waitForTimeout(80);
     }
     await page.waitForFunction(() =>
-      Array.from(document.querySelectorAll("img")).every((img) => img.complete && img.naturalWidth > 0)
+      Array.from(document.querySelectorAll("img")).every(
+        (img) => img.complete && img.naturalWidth > 0
+      )
     );
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(200);
@@ -55,28 +73,70 @@ test.describe("Sabrian Portfolio — Overhaul E2E, Responsive, Visual & WCAG 2.2
     expect(failedRequests).toEqual([]);
     expect(brokenImages).toEqual([]);
 
-    // Fresh desktop Light Mode Hero screenshot
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "light-desktop-1440.png"), fullPage: false });
+    // Capture fresh desktop Light Mode screenshots
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "light-desktop-1440.png"),
+      fullPage: false,
+    });
 
-    // Fresh Skills & Credentials screenshots
+    // Skills & AI Tools tab screenshot
     await page.locator("#skills").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(250);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "skills-desktop-1440.png"), fullPage: false });
-
-    await page.locator("#credentials").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(250);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "certs-gallery-1440.png"), fullPage: false });
-
-    // Open certificate lightbox modal and capture screenshot
-    await page.getByTestId("cert-item-cert-maganghub-bps-2026").click();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.getByTestId("skill-tab-ai-workflows").click();
     await page.waitForTimeout(200);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "cert-modal-1440.png"), fullPage: false });
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "skills-ai-1440.png"),
+      fullPage: false,
+    });
+
+    // Folder Projects screenshot (scroll with top breathing room below sticky header)
+    await page.locator("#projects").evaluate((el) => {
+      const top = el.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo(0, top);
+    });
+    await page.waitForTimeout(250);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "projects-folder-1440.png"),
+      fullPage: false,
+    });
+
+    // 12 Certifications screenshot + modal check
+    await page.locator("#credentials").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "certs-12-1440.png"),
+      fullPage: false,
+    });
+
+    await page.getByTestId("open-cert-cert-bps-se2026").click();
+    await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
+    // 2 Awards screenshot + modal check
+    await page.locator("#awards").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "awards-1440.png"),
+      fullPage: false,
+    });
+
+    await page.getByTestId("open-award-award-bps-se2026-juara-1").click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    // Contact & Inverted Footer screenshot (scroll to bottom so footer is fully visible)
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(250);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "contact-footer-1440.png"),
+      fullPage: false,
+    });
+
     // Nested SPA route refresh fallback check
-    const nestedResp = await page.goto("/projects/bps-efiling-ppid", { waitUntil: "networkidle" });
+    const nestedResp = await page.goto("/projects/bps-efiling-ppid", {
+      waitUntil: "networkidle",
+    });
     expect(nestedResp?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const reloadResp = await page.reload({ waitUntil: "networkidle" });
@@ -96,17 +156,14 @@ test.describe("Sabrian Portfolio — Overhaul E2E, Responsive, Visual & WCAG 2.2
       .analyze();
     expect(lightAxe.violations).toEqual([]);
 
-    // Switch to Bahasa Indonesia and capture screenshot
-    await page.getByTestId("lang-btn-id").click();
-    await expect(page.locator("html")).toHaveAttribute("lang", "id");
-    await expect(page.getByRole("heading", { name: "Perjalanan Karier" })).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "id-light-desktop.png"), fullPage: false });
-
-    // Switch to Dark Mode and capture screenshot
+    // Switch to Dark Mode (EN) and capture screenshot
     await page.getByTestId("theme-toggle").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.waitForTimeout(250);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "dark-desktop-1440.png"), fullPage: false });
+    await page.waitForTimeout(200);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "dark-desktop-1440.png"),
+      fullPage: false,
+    });
 
     // Dark Mode WCAG 2.2 AA audit
     const darkAxe = await new AxeBuilder({ page })
@@ -114,48 +171,20 @@ test.describe("Sabrian Portfolio — Overhaul E2E, Responsive, Visual & WCAG 2.2
       .analyze();
     expect(darkAxe.violations).toEqual([]);
 
+    // Switch to Bahasa Indonesia (Dark) and capture screenshot
+    await page.getByTestId("lang-btn-id").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "id");
+    await expect(page.getByRole("heading", { name: "Pengalaman Kerja" })).toBeVisible();
+    await page.waitForTimeout(150);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "id-dark-desktop-1440.png"),
+      fullPage: false,
+    });
+
     // Reload and verify persistence
     await page.reload({ waitUntil: "networkidle" });
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.locator("html")).toHaveAttribute("lang", "id");
-  });
-
-  test("interactive modals, skill filters, and honest contact form work properly", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/", { waitUntil: "networkidle" });
-
-    // Project modal
-    await page.getByTestId("open-project-bps-efiling-ppid").click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-
-    // Skills filter
-    await page.getByTestId("skill-filter-data-analytics").click();
-    await expect(page.getByTestId("skill-group-data-analytics")).toBeVisible();
-    await expect(page.getByTestId("skill-group-hr-admin")).toHaveCount(0);
-    await page.getByTestId("skill-filter-all").click();
-    await expect(page.getByTestId("skill-group-hr-admin")).toBeVisible();
-
-    // Certification modal with full image
-    await page.getByTestId("cert-item-cert-uin-ept-510").click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(page.getByRole("dialog").locator("img")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-
-    // Contact validation & honest brief
-    await page.getByTestId("contact-submit").click();
-    await expect(page.getByRole("alert").first()).toBeVisible();
-
-    await page.getByLabel("Your Name").fill("Budi Santoso");
-    await page.getByLabel("Your Email").fill("budi@company.id");
-    await page.getByLabel("Topic / Role").fill("HR Administration Role");
-    await page
-      .getByLabel("Message")
-      .fill("Hi Sabrian, we are interested in discussing an HRIS administration opportunity.");
-    await page.getByTestId("contact-submit").click();
-    await expect(page.getByTestId("contact-brief-ready")).toBeVisible();
   });
 
   test("responsive viewports have zero horizontal overflow in EN and ID", async ({ page }) => {
@@ -179,11 +208,11 @@ test.describe("Sabrian Portfolio — Overhaul E2E, Responsive, Visual & WCAG 2.2
       );
       expect(overflowEn, `Horizontal overflow in EN at ${vp.name}`).toBe(false);
 
-      if (vp.name === "tablet-768") {
-        await page.screenshot({ path: path.join(SCREENSHOT_DIR, "tablet-768-light.png"), fullPage: false });
-      }
       if (vp.name === "mobile-390") {
-        await page.screenshot({ path: path.join(SCREENSHOT_DIR, "light-mobile-390.png"), fullPage: false });
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "light-mobile-390.png"),
+          fullPage: false,
+        });
         await page.getByTestId("mobile-menu-toggle").click();
         await expect(page.getByTestId("mobile-nav-drawer")).toBeVisible();
         await page.getByTestId("mobile-menu-toggle").click();
@@ -196,7 +225,10 @@ test.describe("Sabrian Portfolio — Overhaul E2E, Responsive, Visual & WCAG 2.2
     await page.getByTestId("theme-toggle").click();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(150);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "dark-mobile-390.png"), fullPage: false });
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "dark-mobile-390.png"),
+      fullPage: false,
+    });
 
     const overflowId390 = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth

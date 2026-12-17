@@ -1,157 +1,152 @@
-import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Download, MapPin } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileConfig } from "@/data/profileConfig";
-import { SafeExternalLink } from "@/components/ui/SafeExternalLink";
 
 export function HeroSection() {
   const { t } = useLanguage();
-  const { portrait } = profileConfig;
-
-  const portraitAlt = portrait.isPlaceholder
-    ? t.hero.portraitAltPlaceholder
-    : t.hero.portraitAltReal;
-  const portraitCaption = portrait.isPlaceholder
-    ? t.hero.portraitCaptionPlaceholder
-    : t.hero.portraitCaptionReal;
+  const portrait = profileConfig.portrait;
 
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+      className="hero-spotlight-bg relative overflow-x-clip border-b border-[var(--border-subtle)]"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pt-10 lg:pb-16">
-        {/* Left Identity & Editorial Copy Column */}
-        <div className="lg:col-span-7">
-          {/* Compact Top Status & Location Bar */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium tracking-wide text-[var(--text-secondary)] shadow-[var(--shadow-sm)]">
-              <span
-                className="h-2 w-2 rounded-full bg-[var(--accent-solid)]"
-                aria-hidden="true"
-              />
-              <span>{t.hero.currentRoleBadge}</span>
-            </div>
+      {/* Subtle overhead sapphire light beam */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-40 max-w-3xl bg-gradient-to-b from-[var(--accent-soft)] via-transparent to-transparent opacity-80 blur-2xl"
+      />
 
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
-              <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-              <span>{t.hero.location}</span>
-            </span>
+      <div className="relative mx-auto max-w-6xl px-4 pt-5 pb-12 sm:px-6 sm:pt-7 lg:px-8 lg:pt-8 lg:pb-14">
+        {/* Top Meta Bar: Role Badge & Location */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs">
+            <span
+              className="h-2 w-2 rounded-full bg-[var(--accent-vivid)]"
+              aria-hidden="true"
+            />
+            <span>{t.hero.currentRoleBadge}</span>
           </div>
 
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] sm:text-sm">
-            {t.hero.eyebrow}
-          </p>
-
-          <h1
-            id="hero-heading"
-            className="mt-2 font-display text-4xl font-bold leading-[1.03] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.85rem]"
-          >
-            <span className="block text-lg font-medium tracking-normal text-[var(--text-muted)] sm:text-xl">
-              {t.hero.greeting}
-            </span>
-            <span className="mt-0.5 block">
-              {t.hero.headlineLine1}{" "}
-              <span className="text-[var(--accent)]">{t.hero.headlineLine2}</span>
-            </span>
-          </h1>
-
-          {/* Four Editorial Pillars */}
-          <ul
-            aria-label="Core pillars"
-            className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-y border-[var(--border-subtle)] py-2.5 text-xs font-semibold tracking-wide text-[var(--text-primary)] sm:text-sm"
-          >
-            {t.hero.pillars.map((pillar, idx) => (
-              <li key={pillar} className="inline-flex items-center gap-3">
-                <span>{pillar}</span>
-                {idx < t.hero.pillars.length - 1 && (
-                  <span className="text-[var(--border-strong)]" aria-hidden="true">
-                    /
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:text-[1.05rem]">
-            {t.hero.intro}
-          </p>
-
-          {/* Recurring Personal Tagline */}
-          <blockquote className="mt-4 border-l-2 border-[var(--accent)] pl-3.5">
-            <p className="font-serif-editorial text-xl italic text-[var(--text-primary)] sm:text-2xl">
-              &ldquo;{t.hero.tagline}&rdquo;
-            </p>
-          </blockquote>
-
-          {/* Primary & Secondary CTAs */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 text-sm font-semibold text-[var(--accent-contrast)] shadow-[var(--shadow-sm)] transition-colors hover:bg-[var(--accent-solid-hover)]"
-            >
-              <span>{t.hero.primaryCta}</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <a
-              href="#experience"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
-            >
-              <span>{t.hero.secondaryCta}</span>
-            </a>
-
-            <SafeExternalLink
-              href={profileConfig.linkedInUrl}
-              className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-transparent px-4 text-sm font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              <span>{t.hero.linkedInCta}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </SafeExternalLink>
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
+            <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <span>{t.hero.location}</span>
           </div>
         </div>
 
-        {/* Right Editorial Studio Portrait Column */}
-        <div className="lg:col-span-5">
-          <figure className="mx-auto max-w-[340px] sm:max-w-[380px] lg:ml-auto lg:mr-0 lg:max-w-[400px]">
-            <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-[var(--shadow-md)]">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--bg-subtle)]">
+        {/* Monumental Editorial Display Headline */}
+        <div className="mt-5 text-center sm:mt-6">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+            {t.hero.eyebrow}
+          </p>
+          <h1
+            id="hero-heading"
+            className="mt-2 font-display text-[clamp(2.25rem,7.2vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.04em] text-[var(--text-primary)]"
+          >
+            {t.hero.headlineLine1}{" "}
+            <span className="text-[var(--accent)]">{t.hero.headlineLine2}</span>
+          </h1>
+        </div>
+
+        {/* Latasya-Inspired 3-Column Editorial Spread */}
+        <div className="mt-7 grid grid-cols-1 items-center gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-7">
+          {/* Left Column: Greeting, Positioning & Personal Tagline */}
+          <div className="order-2 flex flex-col justify-between gap-5 lg:order-1 lg:col-span-4">
+            <div>
+              <p className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-xl">
+                {t.hero.greeting}{" "}
+                <span className="text-[var(--accent)]">{t.hero.introNameHighlight}</span>
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.95rem]">
+                {t.hero.introLeft}
+              </p>
+            </div>
+
+            <blockquote className="border-l-2 border-[var(--accent)] pl-4 font-serif-editorial text-lg italic leading-snug text-[var(--text-primary)] sm:text-xl">
+              “{t.hero.tagline}”
+            </blockquote>
+
+            <ul
+              aria-label="Core professional pillars"
+              className="flex flex-wrap gap-2"
+            >
+              {t.hero.pillars.map((pillar) => (
+                <li
+                  key={pillar}
+                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--text-secondary)]"
+                >
+                  {pillar}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Center Column: Real Studio Portrait (Full Headroom + Hands Preserved) */}
+          <div className="order-1 mx-auto w-full max-w-[300px] sm:max-w-[330px] lg:order-2 lg:col-span-4 lg:max-w-none">
+            <figure className="relative overflow-hidden rounded-[2rem] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2 shadow-[var(--shadow-card)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-[var(--bg-subtle)]">
                 <picture>
-                  {portrait.webpSrc && (
-                    <source srcSet={portrait.webpSrc} type="image/webp" />
-                  )}
+                  <source srcSet={portrait.webpSrc} type="image/webp" />
                   <img
                     src={portrait.src}
-                    alt={portraitAlt}
+                    alt={t.hero.portraitAltReal}
                     width={portrait.width}
                     height={portrait.height}
+                    fetchPriority="high"
                     loading="eager"
                     decoding="async"
-                    fetchPriority="high"
                     className="h-full w-full object-cover object-[50%_24%]"
                   />
                 </picture>
               </div>
-
-              <div className="mt-2.5 flex items-center justify-between gap-2 px-1.5 pb-1">
-                <div>
-                  <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
-                    {profileConfig.fullName}
-                  </p>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    {profileConfig.preferredName} · {profileConfig.pronouns}
-                  </p>
-                </div>
-                <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[var(--accent)]">
-                  S.Kom · IS
+              <figcaption className="flex items-center justify-between gap-2 px-2.5 pt-2.5 pb-1 text-[11px] font-medium text-[var(--text-secondary)]">
+                <span className="min-w-0 truncate">{t.hero.portraitCaptionReal}</span>
+                <span className="shrink-0 whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+                  B.Sc. IS
                 </span>
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Right Column: Operational Focus & Primary CTAs */}
+          <div className="order-3 flex flex-col justify-between gap-6 lg:col-span-4">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.95rem]">
+              {t.hero.introRight}
+            </p>
+
+            <div className="flex flex-col gap-3">
+              <a
+                href={profileConfig.cv.src}
+                download={profileConfig.cv.downloadName}
+                data-testid="hero-download-cv"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-solid)] px-6 text-sm font-semibold text-[var(--accent-contrast)] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-deep)]"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>{t.hero.downloadCvCta}</span>
+              </a>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <a
+                  href="#experience"
+                  data-testid="hero-view-experience"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                >
+                  <span>{t.hero.viewExperienceCta}</span>
+                  <ArrowDownRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+
+                <a
+                  href="#projects"
+                  data-testid="hero-explore-projects"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  <span>{t.hero.exploreProjectsCta}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
               </div>
             </div>
-
-            <figcaption className="mt-2.5 text-center text-xs text-[var(--text-muted)] lg:text-left">
-              {portraitCaption}
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </div>
     </section>

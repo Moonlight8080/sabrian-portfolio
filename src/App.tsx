@@ -4,11 +4,14 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 import { Header, NAV_SECTION_IDS } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/sections/HeroSection";
+import { TechMarqueeSection } from "@/sections/TechMarqueeSection";
 import { AboutSection } from "@/sections/AboutSection";
 import { ExperienceSection } from "@/sections/ExperienceSection";
-import { ProjectsSection } from "@/sections/ProjectsSection";
 import { SkillsSection } from "@/sections/SkillsSection";
+import { ProjectsSection } from "@/sections/ProjectsSection";
 import { EducationSection } from "@/sections/EducationSection";
+import { CertificationsSection } from "@/sections/CertificationsSection";
+import { AwardsSection } from "@/sections/AwardsSection";
 import { ContactSection } from "@/sections/ContactSection";
 
 function PortfolioShell() {
@@ -28,11 +31,14 @@ function PortfolioShell() {
 
       <main id="main-content">
         <HeroSection />
+        <TechMarqueeSection />
         <AboutSection />
         <ExperienceSection />
-        <ProjectsSection />
         <SkillsSection />
+        <ProjectsSection />
         <EducationSection />
+        <CertificationsSection />
+        <AwardsSection />
         <ContactSection />
       </main>
 

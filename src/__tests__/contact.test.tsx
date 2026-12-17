@@ -1,39 +1,48 @@
-import { describe, expect, it, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { describe, expect, it, beforeEach, vi } from "vitest";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import App from "@/App";
 
-describe("Honest Contact Inquiry Composer", () => {
+describe("Direct Email Contact & CV Download", () => {
   beforeEach(() => {
     window.localStorage.clear();
     document.documentElement.lang = "en";
   });
 
-  it("validates empty fields and shows accessible errors", () => {
+  it("renders direct mailto link to sabrian1209@gmail.com and omits legacy inquiry brief form", () => {
     render(<App />);
-    fireEvent.click(screen.getByTestId("contact-submit"));
-    expect(screen.getAllByRole("alert").length).toBeGreaterThanOrEqual(4);
+
+    expect(screen.queryByText(/Compose an Inquiry Brief/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/static portfolio site/i)).not.toBeInTheDocument();
+
+    const emailLink = screen.getByTestId("contact-email-link");
+    expect(emailLink).toHaveTextContent("sabrian1209@gmail.com");
+    expect(emailLink.getAttribute("href")).toBe(
+      "mailto:sabrian1209@gmail.com?subject=Portfolio%20Inquiry%20-%20Sabrian%20Eka%20Putra"
+    );
+
+    const emailCta = screen.getByTestId("contact-email-cta");
+    expect(emailCta.getAttribute("href")).toBe(
+      "mailto:sabrian1209@gmail.com?subject=Portfolio%20Inquiry%20-%20Sabrian%20Eka%20Putra"
+    );
+
+    const cvLink = screen.getByTestId("contact-download-cv");
+    expect(cvLink.getAttribute("href")).toBe("/assets/documents/cv-sabrian-eka-putra.pdf");
+    expect(cvLink).toHaveAttribute("download", "CV-Sabrian-Eka-Putra.pdf");
   });
 
-  it("prepares a sanitized inquiry brief without faking server delivery", () => {
+  it("copies sabrian1209@gmail.com to clipboard with accessible feedback", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+
     render(<App />);
-    fireEvent.change(screen.getByLabelText("Your Name"), {
-      target: { value: "Nadia Pratama" },
-    });
-    fireEvent.change(screen.getByLabelText("Your Email"), {
-      target: { value: "nadia@example.com" },
-    });
-    fireEvent.change(screen.getByLabelText("Topic / Role"), {
-      target: { value: "HRIS Specialist <script>" },
-    });
-    fireEvent.change(screen.getByLabelText("Message"), {
-      target: { value: "Hello Sabrian, we would love to discuss an HRIS and IT Support role." },
-    });
+    fireEvent.click(screen.getByTestId("contact-copy-email"));
 
-    fireEvent.click(screen.getByTestId("contact-submit"));
-
-    const briefBox = screen.getByTestId("contact-brief-ready");
-    expect(briefBox).toBeInTheDocument();
-    expect(briefBox.textContent).toContain("No message has been sent automatically");
-    expect(briefBox.textContent).not.toContain("<script>");
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith("sabrian1209@gmail.com");
+      expect(screen.getByTestId("contact-copy-email")).toHaveTextContent(/Copied/i);
+    });
   });
 });

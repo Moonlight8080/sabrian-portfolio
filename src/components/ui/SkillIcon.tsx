@@ -23,7 +23,8 @@ interface SkillIconProps {
 
 /**
  * Authentic brand SVG marks for recognizable tools & technologies, paired with
- * uniform Lucide icons for operational/domain capabilities (zero emojis).
+ * uniform Lucide icons for operational/domain capabilities and neutral typographic
+ * marks where no official public logo exists (zero emojis, zero invented logos).
  */
 export function SkillIcon({ iconKey, className = "h-5 w-5" }: SkillIconProps) {
   switch (iconKey) {
@@ -60,6 +61,14 @@ export function SkillIcon({ iconKey, className = "h-5 w-5" }: SkillIconProps) {
           <rect x="4" y="13" width="4" height="8" rx="1.2" fill="#D97706" />
           <rect x="10" y="9" width="4" height="12" rx="1.2" fill="#F59E0B" />
           <rect x="16" y="4" width="4" height="17" rx="1.2" fill="#FBBF24" />
+        </svg>
+      );
+    case "fabric":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+          <path d="M4.5 16.5C4.5 10.5 8.5 5 15.5 4.5L19.5 6.5C15 7.5 12 10.5 11.5 15L4.5 16.5Z" fill="#117865" />
+          <path d="M6 19.5C6 14.5 9.5 11 16.5 10.5L19 12.2C14.5 13 12.2 15.2 11.5 19.5H6Z" fill="#2DD4BF" />
+          <circle cx="7.5" cy="18.2" r="2.2" fill="#0F766E" />
         </svg>
       );
     case "mysql":
@@ -124,6 +133,12 @@ export function SkillIcon({ iconKey, className = "h-5 w-5" }: SkillIconProps) {
           />
         </svg>
       );
+    case "vercel":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+          <path d="M12 4 22 20H2L12 4Z" />
+        </svg>
+      );
     case "googleworkspace":
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
@@ -159,6 +174,66 @@ export function SkillIcon({ iconKey, className = "h-5 w-5" }: SkillIconProps) {
           <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="1.2" fill="#FFB900" />
         </svg>
       );
+    case "windows":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+          <rect x="3" y="3" width="8.5" height="8.5" rx="1" fill="#0078D4" />
+          <rect x="12.5" y="3" width="8.5" height="8.5" rx="1" fill="#0078D4" />
+          <rect x="3" y="12.5" width="8.5" height="8.5" rx="1" fill="#0078D4" />
+          <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="1" fill="#0078D4" />
+        </svg>
+      );
+    case "claude":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+          <path
+            d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"
+            stroke="#D97757"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <circle cx="12" cy="12" r="2.6" fill="#D97757" />
+        </svg>
+      );
+    case "gemini":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+          <path
+            d="M12 2.5C12.9 7.8 16.2 11.1 21.5 12C16.2 12.9 12.9 16.2 12 21.5C11.1 16.2 7.8 12.9 2.5 12C7.8 11.1 11.1 7.8 12 2.5Z"
+            fill="url(#gemini-grad)"
+          />
+          <defs>
+            <linearGradient id="gemini-grad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#4285F4" />
+              <stop offset="0.55" stopColor="#7C5CFF" />
+              <stop offset="1" stopColor="#38BDF8" />
+            </linearGradient>
+          </defs>
+        </svg>
+      );
+    case "antigravity":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+          <path
+            d="M12 3.5L19.5 19.5H15.8L12 11.1L8.2 19.5H4.5L12 3.5Z"
+            fill="#2563EB"
+          />
+          <path d="M8.5 16.2H15.5" stroke="#38BDF8" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      );
+    case "museai":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="4.5" stroke="currentColor" strokeWidth="1.8" />
+          <path
+            d="M7.5 16V8.5L12 13.5L16.5 8.5V16"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
     case "sql":
       return <Database className={className} aria-hidden="true" />;
     case "hradmin":
@@ -178,6 +253,7 @@ export function SkillIcon({ iconKey, className = "h-5 w-5" }: SkillIconProps) {
     case "maintenance":
       return <Settings2 className={className} aria-hidden="true" />;
     case "infrastructure":
+    case "networking":
       return <Network className={className} aria-hidden="true" />;
     case "uml":
       return <GitBranch className={className} aria-hidden="true" />;

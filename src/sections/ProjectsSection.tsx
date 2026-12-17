@@ -1,81 +1,85 @@
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import type { ProjectCategory, ProjectItem } from "@/i18n/types";
-import { Modal } from "@/components/ui/Modal";
+import { profileConfig } from "@/data/profileConfig";
 import { Reveal } from "@/components/ui/Reveal";
+import { Modal } from "@/components/ui/Modal";
 import { cn } from "@/lib/utils";
+import type { ProjectCategory, ProjectItem } from "@/i18n/types";
 
-function ProjectMedia({
-  project,
-  hoverScale = false,
-}: {
-  project: ProjectItem;
-  hoverScale?: boolean;
-}) {
-  const isContain = project.imageFit === "contain";
-  const imgClass = cn(
-    "h-full w-full transition-transform duration-500",
-    isContain
-      ? "object-contain p-1.5"
-      : cn("object-cover", project.imagePosition || "object-center"),
-    hoverScale && !isContain ? "group-hover:scale-[1.03]" : ""
-  );
-
-  return (
-    <div
-      className={cn(
-        "aspect-[16/9] w-full overflow-hidden",
-        isContain ? "bg-[#f8fafc]" : "bg-[var(--bg-subtle)]"
-      )}
-    >
-      <picture>
-        {project.webpImage && <source srcSet={project.webpImage} type="image/webp" />}
-        <img
-          src={project.image}
-          alt={project.imageAlt}
-          width={960}
-          height={540}
-          loading="lazy"
-          decoding="async"
-          className={imgClass}
-        />
-      </picture>
-    </div>
-  );
-}
+const FOLDER_TONE_STYLES: Record<
+  ProjectItem["folderTone"],
+  { tab: string; pocket: string; badge: string }
+> = {
+  cobalt: {
+    tab: "bg-[#1D4ED8] text-white",
+    pocket: "from-[#1D4ED8] to-[#1E3A8A]",
+    badge: "bg-white/15 text-white",
+  },
+  cyan: {
+    tab: "bg-[#0369A1] text-white",
+    pocket: "from-[#0369A1] to-[#0C4A6E]",
+    badge: "bg-white/15 text-white",
+  },
+  indigo: {
+    tab: "bg-[#3730A3] text-white",
+    pocket: "from-[#3730A3] to-[#1E1B4B]",
+    badge: "bg-white/15 text-white",
+  },
+  slate: {
+    tab: "bg-[#1E293B] text-white",
+    pocket: "from-[#1E293B] to-[#0F172A]",
+    badge: "bg-white/15 text-white",
+  },
+  ocean: {
+    tab: "bg-[#0369A1] text-white",
+    pocket: "from-[#0369A1] to-[#1E3A8A]",
+    badge: "bg-white/15 text-white",
+  },
+};
 
 export function ProjectsSection() {
   const { t } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("all");
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const visibleProjects =
-    selectedCategory === "all"
+    activeCategory === "all"
       ? t.projects.items
-      : t.projects.items.filter((item) => item.category === selectedCategory);
+      : t.projects.items.filter((project) => project.category === activeCategory);
 
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Header Row */}
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-            {t.projects.eyebrow}
-          </p>
-          <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <h2
-              id="projects-heading"
-              className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]"
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                {t.projects.eyebrow}
+              </p>
+              <h2
+                id="projects-heading"
+                className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+              >
+                {t.projects.heading}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+                {t.projects.subheading}
+              </p>
+            </div>
+
+            <a
+              href={profileConfig.mailtoUrl}
+              className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
             >
-              {t.projects.heading}
-            </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              {t.projects.subheading}
-            </p>
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>{t.projects.emailMeCta}</span>
+            </a>
           </div>
         </Reveal>
 
@@ -83,21 +87,21 @@ export function ProjectsSection() {
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="mt-8 flex flex-wrap gap-2"
+          className="mt-8 flex flex-wrap items-center gap-2"
         >
           {t.projects.filters.map((filter) => {
-            const isSelected = selectedCategory === filter.id;
+            const isSelected = activeCategory === filter.id;
             return (
               <button
                 key={filter.id}
                 type="button"
-                onClick={() => setSelectedCategory(filter.id)}
                 aria-pressed={isSelected}
+                onClick={() => setActiveCategory(filter.id)}
                 className={cn(
-                  "min-h-[44px] rounded-full border px-4 text-sm font-medium transition-colors cursor-pointer",
+                  "min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer",
                   isSelected
-                    ? "border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    ? "bg-[var(--accent-solid)] text-[var(--accent-contrast)] shadow-xs"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                 )}
               >
                 {filter.label}
@@ -106,141 +110,217 @@ export function ProjectsSection() {
           })}
         </div>
 
-        {/* Projects Editorial Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {visibleProjects.map((project, idx) => (
-            <Reveal
-              key={project.id}
-              delayMs={idx * 40}
-              className={cn(idx === 0 && visibleProjects.length % 2 === 1 ? "md:col-span-2" : "")}
-            >
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] transition-colors hover:border-[var(--border-strong)]">
-                <ProjectMedia project={project} hoverScale />
-
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 font-semibold text-[var(--accent)]">
-                        {project.categoryLabel}
-                      </span>
-                      <span className="text-[var(--text-muted)]">{project.period}</span>
-                    </div>
-
-                    <h3 className="mt-4 font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
-                      {project.organization}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {project.tagline}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tools.slice(0, 3).map((tool) => (
-                        <span
-                          key={tool}
-                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(project)}
-                      data-testid={`open-project-${project.id}`}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] cursor-pointer"
+        {/* Tactile Die-Cut Folder Project Cards (3-column desktop grid) */}
+        <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {visibleProjects.map((project, idx) => {
+            const tone = FOLDER_TONE_STYLES[project.folderTone];
+            const isContain = project.imageFit === "contain";
+            return (
+              <Reveal key={project.id} delayMs={Math.min(idx * 55, 220)}>
+                <article
+                  data-testid={`project-card-${project.id}`}
+                  className="group flex h-full flex-col"
+                >
+                  {/* Folder Top Tab */}
+                  <div className="flex items-end justify-between gap-2 px-3">
+                    <span
+                      className={cn(
+                        "inline-flex max-w-[66%] items-center truncate whitespace-nowrap rounded-t-2xl px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider",
+                        tone.tab
+                      )}
                     >
-                      <span>{t.projects.openCaseStudy}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                      {project.folderTag}
+                    </span>
+                    <span className="shrink-0 whitespace-nowrap pb-1 font-mono text-[11px] font-medium text-[var(--text-muted)] tabular-nums">
+                      {project.period}
+                    </span>
                   </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+
+                  {/* Die-Cut Folder Body */}
+                  <div className="flex flex-1 flex-col overflow-hidden rounded-3xl rounded-tl-none border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-transform duration-300 group-hover:-translate-y-1">
+                    {/* Screenshot Preview Pocket */}
+                    <div
+                      className={cn(
+                        "relative bg-gradient-to-br p-3 pb-0",
+                        tone.pocket
+                      )}
+                    >
+                      <div
+                        className={cn(
+                          "aspect-[16/10] w-full overflow-hidden rounded-t-2xl border border-white/20 shadow-sm transition-transform duration-300 group-hover:-translate-y-1",
+                          isContain ? "bg-[#f8fafc] p-1.5" : "bg-slate-900"
+                        )}
+                      >
+                        <picture>
+                          {project.webpImage && (
+                            <source srcSet={project.webpImage} type="image/webp" />
+                          )}
+                          <img
+                            src={project.image}
+                            alt={project.imageAlt}
+                            loading="lazy"
+                            decoding="async"
+                            className={cn(
+                              "h-full w-full",
+                              isContain ? "object-contain" : "object-cover",
+                              project.imagePosition === "top"
+                                ? "object-top"
+                                : "object-center"
+                            )}
+                          />
+                        </picture>
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <p className="text-xs font-semibold text-[var(--accent)]">
+                          {project.organization}
+                        </p>
+                        <h3 className="mt-1 font-display text-lg font-bold leading-snug text-[var(--text-primary)]">
+                          {project.shortTitle}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                          {project.tagline}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 space-y-4">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tools.slice(0, 4).map((tool) => (
+                            <span
+                              key={tool}
+                              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+                            >
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          data-testid={`open-project-${project.id}`}
+                          className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)] cursor-pointer"
+                        >
+                          <span>{t.projects.openCaseStudy}</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
 
       {/* Case Study Modal */}
       <Modal
-        open={activeProject !== null}
-        onClose={() => setActiveProject(null)}
+        open={Boolean(selectedProject)}
+        onClose={() => setSelectedProject(null)}
         titleId="project-modal-title"
         closeLabel={t.projects.modalClose}
+        size="wide"
       >
-        {activeProject && (
-          <div className="pr-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-              {activeProject.categoryLabel} · {activeProject.period}
-            </p>
-            <h3
-              id="project-modal-title"
-              className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl"
-            >
-              {activeProject.title}
-            </h3>
-            <p className="mt-1 text-sm font-medium text-[var(--text-muted)]">
-              {activeProject.organization}
-            </p>
-
-            <div className="mt-6 overflow-hidden rounded-xl border border-[var(--border-subtle)]">
-              <ProjectMedia project={activeProject} />
+        {selectedProject && (
+          <div className="space-y-6 pr-2">
+            <div>
+              <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
+                {selectedProject.categoryLabel} · {selectedProject.period}
+              </span>
+              <h3
+                id="project-modal-title"
+                className="mt-3 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+              >
+                {selectedProject.title}
+              </h3>
+              <p className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">
+                {selectedProject.organization}
+              </p>
             </div>
 
-            <dl className="mt-6 space-y-5 text-sm leading-relaxed">
-              <div>
-                <dt className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+            <div
+              className={cn(
+                "overflow-hidden rounded-2xl border border-[var(--border-subtle)]",
+                selectedProject.imageFit === "contain"
+                  ? "bg-[#f8fafc] p-2"
+                  : "bg-[var(--bg-subtle)]"
+              )}
+            >
+              <img
+                src={selectedProject.image}
+                alt={selectedProject.imageAlt}
+                className={cn(
+                  "mx-auto max-h-[50vh] w-full",
+                  selectedProject.imageFit === "contain"
+                    ? "object-contain"
+                    : "object-cover"
+                )}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
                   {t.projects.labels.context}
-                </dt>
-                <dd className="mt-1 text-[var(--text-secondary)]">{activeProject.context}</dd>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {selectedProject.context}
+                </p>
               </div>
-              <div>
-                <dt className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
                   {t.projects.labels.problem}
-                </dt>
-                <dd className="mt-1 text-[var(--text-secondary)]">{activeProject.problem}</dd>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {selectedProject.problem}
+                </p>
               </div>
-              <div>
-                <dt className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
                   {t.projects.labels.role}
-                </dt>
-                <dd className="mt-1 text-[var(--text-secondary)]">{activeProject.role}</dd>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {selectedProject.role}
+                </p>
               </div>
-              <div>
-                <dt className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
                   {t.projects.labels.approach}
-                </dt>
-                <dd className="mt-1 text-[var(--text-secondary)]">{activeProject.approach}</dd>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {selectedProject.approach}
+                </p>
               </div>
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-                <dt className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-                  {t.projects.labels.outcome}
-                </dt>
-                <dd className="mt-1 font-medium text-[var(--text-primary)]">
-                  {activeProject.outcome}
-                </dd>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--accent-soft)] p-5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                {t.projects.labels.outcome}
+              </p>
+              <p className="mt-2 text-sm font-medium leading-relaxed text-[var(--text-primary)]">
+                {selectedProject.outcome}
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                {t.projects.labels.tools}
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {selectedProject.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[var(--text-primary)]"
+                  >
+                    {tool}
+                  </span>
+                ))}
               </div>
-              <div>
-                <dt className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                  {t.projects.labels.tools}
-                </dt>
-                <dd className="mt-2 flex flex-wrap gap-2">
-                  {activeProject.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            </dl>
+            </div>
           </div>
         )}
       </Modal>

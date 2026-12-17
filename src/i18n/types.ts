@@ -14,6 +14,7 @@ export type SkillIconKey =
   | "googlesheets"
   | "looker"
   | "powerbi"
+  | "fabric"
   | "mysql"
   | "postgresql"
   | "sqlserver"
@@ -21,10 +22,12 @@ export type SkillIconKey =
   | "python"
   | "htmlcss"
   | "github"
+  | "vercel"
   | "googleworkspace"
   | "notion"
   | "figma"
   | "msoffice"
+  | "windows"
   | "hrms"
   | "hradmin"
   | "efiling"
@@ -34,9 +37,19 @@ export type SkillIconKey =
   | "troubleshooting"
   | "maintenance"
   | "infrastructure"
+  | "networking"
   | "uml"
   | "crud"
-  | "data";
+  | "data"
+  | "claude"
+  | "gemini"
+  | "antigravity"
+  | "museai";
+
+export interface MarqueeToolItem {
+  name: string;
+  iconKey: SkillIconKey;
+}
 
 export interface MetricItem {
   id: string;
@@ -47,6 +60,7 @@ export interface MetricItem {
 
 export interface ExperienceItem {
   id: string;
+  domainTag: string;
   role: string;
   organization: string;
   type: string;
@@ -62,6 +76,9 @@ export interface ExperienceItem {
 
 export interface ProjectItem {
   id: string;
+  shortTitle: string;
+  folderTag: string;
+  folderTone: "cobalt" | "cyan" | "indigo" | "slate" | "ocean";
   title: string;
   organization: string;
   period: string;
@@ -86,10 +103,16 @@ export interface SkillGroup {
   code: string;
   title: string;
   subtitle: string;
+  isAiGroup?: boolean;
   skills: {
     name: string;
+    context: string;
     level: SkillLevel;
     iconKey: SkillIconKey;
+  }[];
+  focusAreas: {
+    title: string;
+    description: string;
   }[];
 }
 
@@ -100,13 +123,30 @@ export interface CertificationItem {
   year: string;
   dateLabel: string;
   category: string;
+  filterGroup: "data-sql" | "ai-python" | "gov-internship" | "workplace-lang";
   summary: string;
-  image?: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  imageAlt?: string;
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
   credentialId?: string;
   verifyUrl?: string;
+}
+
+export interface AwardItem {
+  id: string;
+  rank: string;
+  title: string;
+  issuer: string;
+  dateLabel: string;
+  year: string;
+  eventContext: string;
+  description: string;
+  credentialId?: string;
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
 }
 
 export interface PortfolioDictionary {
@@ -119,10 +159,13 @@ export interface PortfolioDictionary {
     home: string;
     about: string;
     experience: string;
-    projects: string;
     skills: string;
+    projects: string;
     education: string;
+    credentials: string;
+    awards: string;
     contact: string;
+    downloadCv: string;
     openMenu: string;
     closeMenu: string;
     switchThemeToDark: string;
@@ -132,26 +175,30 @@ export interface PortfolioDictionary {
   hero: {
     eyebrow: string;
     greeting: string;
+    introNameHighlight: string;
     headlineLine1: string;
     headlineLine2: string;
     pillars: [string, string, string, string];
-    intro: string;
-    taglineLabel: string;
+    introLeft: string;
+    introRight: string;
     tagline: string;
     location: string;
-    primaryCta: string;
-    secondaryCta: string;
-    linkedInCta: string;
-    portraitCaptionPlaceholder: string;
+    downloadCvCta: string;
+    viewExperienceCta: string;
+    exploreProjectsCta: string;
     portraitCaptionReal: string;
-    portraitAltPlaceholder: string;
     portraitAltReal: string;
     currentRoleBadge: string;
   };
+  marquee: {
+    ariaLabel: string;
+    items: MarqueeToolItem[];
+  };
   about: {
     eyebrow: string;
+    manifestoLead: string;
+    manifestoAccent: string;
     heading: string;
-    pullQuote: string;
     paragraphs: string[];
     metricsHeading: string;
     metrics: MetricItem[];
@@ -162,16 +209,33 @@ export interface PortfolioDictionary {
     eyebrow: string;
     heading: string;
     subheading: string;
+    exploreSkillsCta: string;
     showDetails: string;
     hideDetails: string;
     responsibilitiesLabel: string;
     toolsLabel: string;
     items: ExperienceItem[];
   };
+  skills: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    downloadCvCta: string;
+    showAllLabel: string;
+    singleDomainLabel: string;
+    competencyStackLabel: string;
+    operationalFocusLabel: string;
+    prevDomainLabel: string;
+    nextDomainLabel: string;
+    levelLegend: Record<SkillLevel, string>;
+    groups: SkillGroup[];
+  };
   projects: {
     eyebrow: string;
     heading: string;
     subheading: string;
+    emailMeCta: string;
+    folderHint: string;
     filters: { id: ProjectCategory; label: string }[];
     openCaseStudy: string;
     modalClose: string;
@@ -184,14 +248,6 @@ export interface PortfolioDictionary {
       tools: string;
     };
     items: ProjectItem[];
-  };
-  skills: {
-    eyebrow: string;
-    heading: string;
-    subheading: string;
-    allFilterLabel: string;
-    levelLegend: Record<SkillLevel, string>;
-    groups: SkillGroup[];
   };
   education: {
     eyebrow: string;
@@ -215,59 +271,56 @@ export interface PortfolioDictionary {
       name: string;
       proficiency: string;
     }[];
-    credentialsEyebrow: string;
-    certificationsHeading: string;
-    certificationsSubheading: string;
-    additionalCredentialsHeading: string;
-    scanNotAttachedLabel: string;
+  };
+  certifications: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    filters: { id: "all" | CertificationItem["filterGroup"]; label: string }[];
     viewCertificate: string;
     verifyCredential: string;
     credentialIdLabel: string;
     issuedLabel: string;
-    certModalClose: string;
-    certifications: CertificationItem[];
+    modalClose: string;
+    items: CertificationItem[];
+  };
+  awards: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    viewAward: string;
+    issuerLabel: string;
+    dateLabel: string;
+    charterNumberLabel: string;
+    modalClose: string;
+    items: AwardItem[];
   };
   contact: {
     eyebrow: string;
     heading: string;
     subheading: string;
-    directChannelHeading: string;
+    emailLabel: string;
+    emailMeCta: string;
+    copyEmailCta: string;
+    copiedFeedback: string;
+    linkedInLabel: string;
     linkedInCta: string;
-    linkedInSub: string;
+    cvLabel: string;
+    cvCta: string;
     locationLabel: string;
     locationValue: string;
-    availabilityLabel: string;
-    availabilityValue: string;
-    formHeading: string;
-    formHonestNote: string;
-    fields: {
-      name: string;
-      namePlaceholder: string;
-      email: string;
-      emailPlaceholder: string;
-      subject: string;
-      subjectPlaceholder: string;
-      message: string;
-      messagePlaceholder: string;
-    };
-    errors: {
-      nameRequired: string;
-      emailInvalid: string;
-      subjectRequired: string;
-      messageTooShort: string;
-    };
-    submitButton: string;
-    briefReadyHeading: string;
-    briefHonestExplanation: string;
-    copyMessageButton: string;
-    copiedFeedback: string;
-    openLinkedInWithBrief: string;
-    openEmailClient: string;
-    resetForm: string;
+    focusLabel: string;
+    focusValue: string;
   };
   footer: {
-    rights: string;
+    summary: string;
+    emailMeCta: string;
+    exploreHeading: string;
+    connectHeading: string;
+    resourcesHeading: string;
+    downloadCv: string;
+    contactViaEmail: string;
     backToTop: string;
-    tagline: string;
+    rights: string;
   };
 }

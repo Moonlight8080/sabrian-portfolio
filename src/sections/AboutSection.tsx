@@ -1,3 +1,4 @@
+import { CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -8,91 +9,88 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
             {t.about.eyebrow}
           </p>
           <h2
             id="about-heading"
-            className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]"
+            className="mt-3 max-w-4xl font-display text-3xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]"
           >
-            {t.about.heading}
+            {t.about.manifestoLead}{" "}
+            <span className="text-[var(--accent)]">{t.about.manifestoAccent}</span>
           </h2>
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Editorial Narrative */}
-          <Reveal className="lg:col-span-7">
-            <blockquote className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 sm:p-8">
-              <p className="font-serif-editorial text-2xl italic leading-snug text-[var(--text-primary)] sm:text-3xl">
-                &ldquo;{t.about.pullQuote}&rdquo;
-              </p>
-            </blockquote>
-
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
-              {t.about.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-          </Reveal>
-
-          {/* Focus Areas Sidebar */}
-          <Reveal className="lg:col-span-5" delayMs={80}>
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 sm:p-8">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
-                {t.about.focusLabel}
+          {/* Editorial Story & Focus Areas */}
+          <div className="space-y-6 lg:col-span-7">
+            <Reveal delayMs={60}>
+              <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+                {t.about.heading}
               </h3>
-              <ul className="mt-5 divide-y divide-[var(--border-subtle)]">
-                {t.about.focusItems.map((item, idx) => (
-                  <li
-                    key={item}
-                    className="flex items-baseline gap-4 py-3.5 first:pt-0 last:pb-0"
-                  >
-                    <span
-                      className="font-display text-xs font-semibold text-[var(--accent)]"
-                      aria-hidden="true"
-                    >
-                      0{idx + 1}
-                    </span>
-                    <span className="text-sm font-medium text-[var(--text-primary)] sm:text-base">
-                      {item}
-                    </span>
-                  </li>
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
+                {t.about.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                 ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
+              </div>
+            </Reveal>
 
-        {/* Verified Operational Metrics */}
-        <Reveal className="mt-14 border-t border-[var(--border-subtle)] pt-12" delayMs={120}>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">
-            {t.about.metricsHeading}
-          </h3>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {t.about.metrics.map((metric) => (
-              <article
-                key={metric.id}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6"
-              >
-                <div>
-                  <p className="font-display text-4xl font-bold tracking-tight text-[var(--accent)] sm:text-[2.75rem]">
-                    {metric.value}
-                  </p>
-                  <h4 className="mt-2 font-display text-base font-semibold text-[var(--text-primary)]">
-                    {metric.label}
-                  </h4>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-                  {metric.context}
+            <Reveal delayMs={120}>
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5 sm:p-6">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                  {t.about.focusLabel}
                 </p>
-              </article>
-            ))}
+                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {t.about.focusItems.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm font-medium text-[var(--text-primary)]"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
+
+          {/* Verified Operational Outcomes */}
+          <div className="lg:col-span-5">
+            <Reveal delayMs={100}>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                {t.about.metricsHeading}
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                {t.about.metrics.map((metric) => (
+                  <div
+                    key={metric.id}
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5 transition-colors hover:border-[var(--border-strong)]"
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="font-display text-3xl font-bold tracking-tight text-[var(--accent)] tabular-nums">
+                        {metric.value}
+                      </span>
+                      <span className="text-right text-sm font-semibold text-[var(--text-primary)]">
+                        {metric.label}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {metric.context}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );

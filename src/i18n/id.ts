@@ -3,22 +3,26 @@ import type { PortfolioDictionary } from "./types";
 
 const ed = assetManifest.editorial;
 const certs = assetManifest.certificates;
+const awards = assetManifest.awards;
 
 export const id: PortfolioDictionary = {
   meta: {
     title: "Sabrian Eka Putra (Rian) — Administrasi HR, IT Support & Sistem Informasi",
     description:
-      "Portofolio pribadi Sabrian Eka Putra (Rian) — Human Resources Administrator & IT Support, lulusan Sistem Informasi UIN Raden Intan Lampung dengan fokus HRIS/HRMS, pengelolaan data, dan optimalisasi alur kerja operasional.",
+      "Portofolio pribadi Sabrian Eka Putra (Rian) — Human Resources Administrator & IT Support, lulusan Sistem Informasi UIN Raden Intan Lampung dengan fokus HRIS/HRMS, operasional data, dan sistem alur kerja.",
   },
   skipToContent: "Lewati ke konten utama",
   nav: {
     home: "Beranda",
     about: "Tentang",
     experience: "Pengalaman",
-    projects: "Proyek",
     skills: "Keahlian",
-    education: "Sertifikasi",
+    projects: "Proyek",
+    education: "Pendidikan",
+    credentials: "Sertifikasi",
+    awards: "Penghargaan",
     contact: "Kontak",
+    downloadCv: "Unduh CV",
     openMenu: "Buka menu navigasi",
     closeMenu: "Tutup menu navigasi",
     switchThemeToDark: "Ubah ke Mode Gelap",
@@ -26,35 +30,59 @@ export const id: PortfolioDictionary = {
     languageLabel: "Pilih bahasa",
   },
   hero: {
-    eyebrow: "Human Resources Administrator & IT Support",
-    greeting: "Halo, saya",
-    headlineLine1: "Sabrian Eka",
-    headlineLine2: "Putra.",
+    eyebrow: "Administrasi HR · IT Support · Sistem Informasi",
+    greeting: "Halo, saya Rian!",
+    introNameHighlight: "Sabrian Eka Putra",
+    headlineLine1: "SABRIAN EKA",
+    headlineLine2: "PUTRA.",
     pillars: ["Manusia", "Proses", "Data", "Teknologi"],
-    intro:
-      "Saya menghubungkan manusia, proses, data, dan teknologi agar operasional sehari-hari berjalan lebih rapi — memadukan fondasi administrasi HR, alur kerja HRIS/HRMS, IT support, serta latar belakang Sistem Informasi.",
-    taglineLabel: "Catatan Pribadi",
+    introLeft:
+      "Lulusan Sistem Informasi yang menghubungkan manusia, proses, data, dan teknologi agar operasional kerja sehari-hari berjalan lebih cepat, rapi, dan andal.",
+    introRight:
+      "Berpengalaman di administrasi HR & alur kerja HRMS layanan kesehatan, operasional data statistik BPS Provinsi Lampung, IT support, serta pelaporan digital terstruktur.",
     tagline: "Your expectations are my daily side quests.",
     location: "Bandar Lampung, Indonesia",
-    primaryCta: "Lihat Proyek",
-    secondaryCta: "Perjalanan Karier",
-    linkedInCta: "LinkedIn",
-    portraitCaptionPlaceholder: "Placeholder potret",
-    portraitCaptionReal: "Sabrian Eka Putra, S.Kom · Bandar Lampung, Indonesia",
-    portraitAltPlaceholder: "Placeholder potret",
+    downloadCvCta: "Unduh CV",
+    viewExperienceCta: "Lihat Pengalaman",
+    exploreProjectsCta: "Jelajahi Proyek",
+    portraitCaptionReal: "Sabrian Eka Putra, S.Kom · Bandar Lampung",
     portraitAltReal:
       "Foto potret studio formal Sabrian Eka Putra (Rian) mengenakan jas biru dongker dan dasi",
     currentRoleBadge: "HR Administrator · pramitalab.id",
   },
+  marquee: {
+    ariaLabel: "Perangkat dan teknologi terverifikasi",
+    items: [
+      { name: "Microsoft Excel", iconKey: "excel" },
+      { name: "HRMS / HRIS", iconKey: "hrms" },
+      { name: "Google Sheets", iconKey: "googlesheets" },
+      { name: "SQL", iconKey: "sql" },
+      { name: "MySQL", iconKey: "mysql" },
+      { name: "PostgreSQL", iconKey: "postgresql" },
+      { name: "SQL Server", iconKey: "sqlserver" },
+      { name: "Python", iconKey: "python" },
+      { name: "Microsoft Fabric", iconKey: "fabric" },
+      { name: "Looker Studio", iconKey: "looker" },
+      { name: "Power BI", iconKey: "powerbi" },
+      { name: "BPS FASIH", iconKey: "fasih" },
+      { name: "e-BMN", iconKey: "ebmn" },
+      { name: "HTML5 & CSS3", iconKey: "htmlcss" },
+      { name: "Git & GitHub", iconKey: "github" },
+      { name: "Vercel", iconKey: "vercel" },
+      { name: "Figma", iconKey: "figma" },
+      { name: "Notion", iconKey: "notion" },
+      { name: "Claude", iconKey: "claude" },
+      { name: "Google Gemini", iconKey: "gemini" },
+    ],
+  },
   about: {
     eyebrow: "01 / Tentang Saya",
+    manifestoLead: "Menghubungkan manusia, proses, data, dan teknologi dengan",
+    manifestoAccent: "kejelasan operasional.",
     heading: "Saat operasional SDM bertemu sistem yang andal.",
-    pullQuote:
-      "Saya menghubungkan manusia, proses, data, dan teknologi agar operasional sehari-hari berjalan lebih baik.",
     paragraphs: [
-      "Saya adalah lulusan S1 Sistem Informasi dari UIN Raden Intan Lampung dengan latar belakang multidisiplin di bidang administrasi sumber daya manusia (HR), IT support, operasional HRIS/HRMS, manajemen data, operasional pengembangan bisnis, dan perbaikan proses administrasi.",
-      "Perjalanan kerja saya mencakup layanan kesehatan, administrasi statistik pemerintahan, pendidikan, operasional ekspansi ritel, serta layanan pelanggan. Di setiap lingkungan tersebut, saya belajar bahwa operasional yang efektif bergantung pada data yang akurat, sistem yang tertata, komunikasi yang jelas, dan kesediaan untuk menyelesaikan hambatan kerja sehari-hari.",
-      "Saya menikmati proses memahami cara kerja sistem internal, menemukan celah efisiensi pada dokumentasi atau pengarsipan, serta menerapkan perangkat yang tepat — mulai dari HRMS dan platform e-filing hingga Excel, SQL, dan pelaporan visual — agar pekerjaan tim menjadi lebih akurat dan transparan.",
+      "Saya adalah lulusan S1 Sistem Informasi dari UIN Raden Intan Lampung (S.Kom) dengan pengalaman praktis di administrasi HR, IT support, operasional HRIS/HRMS, pendataan statistik, operasional pengembangan bisnis, dan pengarsipan digital.",
+      "Di berbagai sektor — layanan kesehatan, statistik nasional (BPS Provinsi Lampung), ekspansi ritel, administrasi bisnis, dan pendidikan — saya berfokus mengubah alur kerja manual menjadi sistem yang terstruktur, akurat, dan mudah dirawat.",
     ],
     metricsHeading: "Capaian Operasional Terverifikasi",
     metrics: [
@@ -62,29 +90,25 @@ export const id: PortfolioDictionary = {
         id: "se2026-entities",
         value: "600+",
         label: "Entitas Pra-Daftar Didigitalisasi",
-        context:
-          "Pengumpulan data lapangan Sensus Ekonomi 2026 (SE2026) menggunakan aplikasi resmi BPS FASIH.",
+        context: "Pendataan lapangan Sensus Ekonomi 2026 (SE2026) via aplikasi resmi BPS FASIH.",
       },
       {
         id: "bps-retention",
         value: "30%",
         label: "Peningkatan Akurasi Retensi Data",
-        context:
-          "Peningkatan akurasi retensi data administrasi melalui platform e-filing LPNK selama magang di BPS.",
+        context: "Platform e-filing digital LPNK selama program magang di BPS Provinsi Lampung.",
       },
       {
         id: "bjf-archive",
         value: "82%",
         label: "Peningkatan Akurasi Arsip",
-        context:
-          "Peningkatan akurasi arsip administrasi melalui pengelolaan data terstruktur di Excel & Google Sheets pada Berkah Jaya Furniture.",
+        context: "Pengelolaan data terstruktur Excel & Google Sheets di Berkah Jaya Furniture.",
       },
       {
         id: "bjf-efficiency",
         value: "30%",
         label: "Efisiensi Proses Dokumentasi",
-        context:
-          "Peningkatan efisiensi proses dokumentasi melalui standardisasi alur kerja digital di Berkah Jaya Furniture.",
+        context: "Standardisasi alur kerja dokumentasi digital di Berkah Jaya Furniture.",
       },
     ],
     focusLabel: "Fokus Utama",
@@ -97,10 +121,11 @@ export const id: PortfolioDictionary = {
     ],
   },
   experience: {
-    eyebrow: "02 / Pengalaman",
-    heading: "Perjalanan Karier",
+    eyebrow: "02 / Riwayat Karier & Magang",
+    heading: "Pengalaman Kerja",
     subheading:
-      "Tujuh pengalaman kerja terverifikasi di sektor layanan kesehatan, statistik nasional, ritel, administrasi bisnis, pendidikan, dan hiburan — disusun dari yang terbaru.",
+      "Tujuh peran terverifikasi di sektor layanan kesehatan, statistik nasional, ritel, administrasi bisnis, pendidikan, dan hiburan.",
+    exploreSkillsCta: "Lihat Keahlian",
     showDetails: "Lihat tanggung jawab",
     hideDetails: "Sembunyikan tanggung jawab",
     responsibilitiesLabel: "Tanggung Jawab & Hasil Utama",
@@ -108,6 +133,7 @@ export const id: PortfolioDictionary = {
     items: [
       {
         id: "pramita-hr",
+        domainTag: "TERBARU · HR LAYANAN KESEHATAN & SISTEM",
         role: "Human Resources Administrator",
         organization: "pramitalab.id",
         type: "Penuh Waktu",
@@ -115,14 +141,13 @@ export const id: PortfolioDictionary = {
         location: "Bandar Lampung, Indonesia",
         workMode: "On-site",
         summary:
-          "Menjalankan administrasi HR yang teliti, menjaga akurasi data karyawan, serta mengelola arsip digital pada layanan kesehatan sambil mendukung alur kerja HRMS dan troubleshooting teknis dasar.",
+          "Menjalankan administrasi HR yang teliti, menjaga akurasi data karyawan, serta mengelola arsip digital pada layanan kesehatan sambil mendukung alur kerja HRMS dan troubleshooting IT internal.",
         responsibilities: [
-          "Mengelola dokumentasi HR dan catatan kepegawaian karyawan secara menyeluruh.",
+          "Mengelola dokumentasi HR, administrasi kehadiran, dan catatan kepegawaian karyawan secara menyeluruh.",
           "Menjaga akurasi, kerahasiaan, dan kepatuhan data karyawan terhadap aturan organisasi.",
           "Memelihara basis data karyawan terpusat menggunakan HRMS dan Microsoft Excel.",
-          "Mengoptimalkan penataan dokumen serta alur kerja administrasi digital.",
-          "Mendukung dokumen onboarding, korespondensi resmi, dan layanan pertanyaan administratif karyawan.",
-          "Membantu pemeliharaan perangkat lunak HR dan troubleshooting teknis internal tingkat dasar.",
+          "Mengoptimalkan penataan dokumen, onboarding, serta korespondensi resmi karyawan.",
+          "Membantu pemeliharaan perangkat lunak HR dan troubleshooting teknis internal harian.",
         ],
         tools: ["HRMS / HRIS", "Microsoft Excel", "Arsip Digital", "IT Troubleshooting"],
         image: ed.workspaceMinimal.src,
@@ -130,8 +155,9 @@ export const id: PortfolioDictionary = {
       },
       {
         id: "bps-se2026",
+        domainTag: "STATISTIK NASIONAL · DATA LAPANGAN",
         role: "Petugas Sensus Ekonomi 2026 (SE2026)",
-        organization: "Badan Pusat Statistik",
+        organization: "Badan Pusat Statistik Provinsi Lampung",
         type: "Musiman",
         period: "Jun 2026 – Agu 2026",
         location: "Lampung, Indonesia",
@@ -142,8 +168,7 @@ export const id: PortfolioDictionary = {
           "Melaksanakan pendataan lapangan menyeluruh menggunakan aplikasi resmi BPS FASIH.",
           "Mencatat dan mendigitalisasi profil demografi serta usaha lebih dari 600 entitas pra-daftar.",
           "Melakukan pemeriksaan silang dan verifikasi lapangan guna menjaga integritas, akurasi, dan kelengkapan data.",
-          "Menerapkan keterampilan komunikasi dan wawancara terstruktur bersama rumah tangga dan pemilik usaha.",
-          "Mengelola jadwal lapangan dan dokumentasi secara mandiri sesuai tenggat sensus.",
+          "Menerapkan wawancara terstruktur dan mengelola jadwal lapangan secara mandiri sesuai tenggat sensus.",
         ],
         tools: ["BPS FASIH", "Verifikasi Lapangan", "Digitalisasi Data"],
         image: ed.bpsFasih.src,
@@ -151,8 +176,9 @@ export const id: PortfolioDictionary = {
       },
       {
         id: "bps-internship",
+        domainTag: "SISTEM PEMERINTAHAN · MAGANG NASIONAL",
         role: "Analysis of Administrative Support and Internal Systems",
-        organization: "Badan Pusat Statistik",
+        organization: "Badan Pusat Statistik Provinsi Lampung",
         type: "Magang",
         period: "Nov 2025 – Mei 2026",
         location: "Bandar Lampung, Indonesia",
@@ -162,8 +188,8 @@ export const id: PortfolioDictionary = {
         responsibilities: [
           "Mengembangkan dan menerapkan sistem e-filing digital dokumen administrasi LPNK yang meningkatkan akurasi retensi data sebesar 30%.",
           "Mengelola dan memverifikasi aset inventaris internal LPNK menggunakan Microsoft Excel dan e-BMN.",
-          "Menganalisis alur kerja surat-menyurat resmi serta merekomendasikan perbaikan prosedur untuk mempercepat respons administrasi.",
-          "Berkontribusi pada pengelolaan konten dan struktur portal internal PPID.",
+          "Menganalisis alur surat-menyurat resmi serta merekomendasikan perbaikan prosedur untuk mempercepat respons administrasi.",
+          "Berkontribusi pada struktur dan pembaruan portal internal PPID (selesai dengan predikat BAIK).",
         ],
         tools: ["Sistem e-Filing", "e-BMN", "Microsoft Excel", "Portal PPID"],
         image: ed.bpsPortal.src,
@@ -171,6 +197,7 @@ export const id: PortfolioDictionary = {
       },
       {
         id: "tomoro-bd",
+        domainTag: "EKSPANSI RITEL · OPERASIONAL",
         role: "Business Development Operations",
         organization: "TOMORO COFFEE",
         type: "Penuh Waktu",
@@ -180,18 +207,18 @@ export const id: PortfolioDictionary = {
         summary:
           "Menilai lokasi potensial ekspansi gerai di Lampung, mengelola survei lapangan, basis data lokasi strategis, negosiasi pemilik properti, serta kelengkapan dokumen sewa.",
         responsibilities: [
-          "Melakukan survei dan penilaian lokasi usaha potensial serta memverifikasi ukuran dan data lapangan.",
-          "Meneliti riwayat lokasi, status kepemilikan, dan potensi komersial setiap titik.",
-          "Menyusun laporan survei, peta lokasi, dan dokumen pendukung secara komprehensif.",
-          "Memelihara basis data terpusat untuk daftar lokasi strategis.",
-          "Berkomunikasi dan bernegosiasi dengan pemilik properti serta memastikan kelengkapan dokumen sewa, kepemilikan, pajak, dan serah terima.",
+          "Melakukan survei dan penilaian lokasi usaha potensial serta memverifikasi ukuran dan metrik demografi lapangan.",
+          "Menyusun laporan survei terstruktur, peta kompetitor, dan dokumen pendukung lokasi.",
+          "Memelihara basis data terpusat untuk daftar lokasi strategis ekspansi.",
+          "Berkoordinasi dengan pemilik properti dan memastikan kelengkapan dokumen sewa, kepemilikan, pajak, dan serah terima.",
         ],
-        tools: ["Pemetaan Survei", "Basis Data Lokasi", "Koordinasi Pemangku Kepentingan", "Dokumentasi Legal"],
+        tools: ["Pemetaan Survei", "Basis Data Lokasi", "Pemodelan Excel", "Dokumentasi Legal"],
         image: ed.operationsOffice.src,
         imageAlt: "Ruang operasional modern merepresentasikan penilaian lokasi pengembangan bisnis",
       },
       {
         id: "bjf-admin",
+        domainTag: "ADMINISTRASI · TRANSFORMASI ARSIP",
         role: "Administrative Support",
         organization: "Berkah Jaya Furniture",
         type: "Kontrak",
@@ -202,9 +229,9 @@ export const id: PortfolioDictionary = {
           "Menata ulang data administrasi dan pelaporan menggunakan Excel dan Google Sheets, meningkatkan akurasi arsip sebesar 82% dan efisiensi dokumentasi sebesar 30%.",
         responsibilities: [
           "Mengoptimalkan pengelolaan data administrasi pada Microsoft Excel dan Google Sheets.",
-          "Meningkatkan akurasi arsip sebesar 82% melalui standardisasi penamaan, indeksasi, dan validasi data.",
+          "Meningkatkan akurasi arsip sebesar 82% melalui standardisasi penamaan, indeksasi, dan aturan validasi.",
           "Meningkatkan efisiensi proses dokumentasi sebesar 30% melalui implementasi alur kerja digital.",
-          "Menyusun laporan berbasis analisis dan visualisasi data untuk meningkatkan transparansi operasional.",
+          "Menyusun laporan berbasis analisis dan visualisasi data untuk transparansi manajemen.",
         ],
         tools: ["Microsoft Excel", "Google Sheets", "Pelaporan Visual", "Alur Kerja Digital"],
         image: ed.bjfReporting.src,
@@ -212,6 +239,7 @@ export const id: PortfolioDictionary = {
       },
       {
         id: "al-azhar-it",
+        domainTag: "PENDIDIKAN · IT SUPPORT",
         role: "IT Support",
         organization: "Al Azhar Islamic School Indonesia",
         type: "Magang",
@@ -222,15 +250,16 @@ export const id: PortfolioDictionary = {
           "Mendukung operasional IT sekolah serta menerapkan sistem administrasi digital yang mempercepat input data akademik hingga 30%.",
         responsibilities: [
           "Menerapkan sistem administrasi digital yang mempercepat proses input data akademik hingga 30%.",
-          "Melaksanakan pemeliharaan data rutin dan troubleshooting teknis dasar.",
+          "Melaksanakan pemeliharaan data rutin, dukungan workstation Windows, dan troubleshooting teknis dasar.",
           "Menganalisis alur kerja operasional dan merekomendasikan perbaikan sistem untuk efisiensi staf.",
         ],
-        tools: ["IT Support", "Administrasi Digital", "Pemeliharaan Data", "Analisis Alur Kerja"],
+        tools: ["IT Support", "Windows", "Administrasi Digital", "Pemeliharaan Data"],
         image: ed.techInfrastructure.src,
         imageAlt: "Infrastruktur teknis merepresentasikan dukungan IT dan sistem sekolah",
       },
       {
         id: "trans-studio",
+        domainTag: "OPERASIONAL · FONDASI KARIER",
         role: "Frontliner & Data Entry",
         organization: "Trans Studio",
         type: "Paruh Waktu",
@@ -242,7 +271,7 @@ export const id: PortfolioDictionary = {
         responsibilities: [
           "Mengelola penjualan tiket dan top-up kartu secara akurat melalui sistem POS.",
           "Memantau tingkat penggunaan wahana dan jumlah pengunjung serta mencatat data operasional harian.",
-          "Berkolaborasi dengan tim operasional untuk menyajikan insight promosi berbasis data dan mendukung target peningkatan kepuasan pengunjung sebesar 15%.",
+          "Berkolaborasi dengan tim operasional untuk menyajikan insight promosi berbasis data (target +15% kepuasan pengunjung).",
         ],
         tools: ["Sistem POS", "Data Entry", "Pelaporan Operasional"],
         image: ed.operationsOffice.src,
@@ -250,11 +279,182 @@ export const id: PortfolioDictionary = {
       },
     ],
   },
-  projects: {
-    eyebrow: "03 / Proyek Terpilih",
-    heading: "Studi Kasus Sistem & Operasional",
+  skills: {
+    eyebrow: "03 / Kompetensi Inti & Kemampuan Teknis",
+    heading: "Keahlian & Kapabilitas",
     subheading:
-      "Inisiatif nyata dari pengalaman kerja terverifikasi — dilengkapi visual platform publik resmi tanpa membuka informasi internal yang bersifat rahasia.",
+      "Dikelompokkan berdasarkan bukti kerja nyata — memadukan logo teknologi autentik, sistem operasional kerja, dan perangkat AI produktivitas tanpa persentase buatan.",
+    downloadCvCta: "Unduh CV",
+    showAllLabel: "Lihat Semua 5 Domain",
+    singleDomainLabel: "Tampilan Fokus",
+    competencyStackLabel: "PERANGKAT & KAPABILITAS",
+    operationalFocusLabel: "FOKUS OPERASIONAL UTAMA",
+    prevDomainLabel: "Domain keahlian sebelumnya",
+    nextDomainLabel: "Domain keahlian berikutnya",
+    levelLegend: {
+      practiced: "Berpengalaman dalam praktik",
+      familiar: "Familier digunakan",
+      developing: "Sedang dikembangkan",
+    },
+    groups: [
+      {
+        id: "hr-hris",
+        code: "01",
+        title: "Human Resources & HRIS",
+        subtitle:
+          "Administrasi HR harian, akurasi data karyawan, pengelolaan absensi, dan pengarsipan digital terstruktur.",
+        skills: [
+          { name: "HR Administration", context: "Onboarding & kepatuhan", level: "practiced", iconKey: "hradmin" },
+          { name: "HRIS / HRMS", context: "Database karyawan terpusat", level: "practiced", iconKey: "hrms" },
+          { name: "Digital e-Filing", context: "Retensi dokumen", level: "practiced", iconKey: "efiling" },
+          { name: "Optimalisasi Alur Kerja", context: "SOP & kejelasan proses", level: "practiced", iconKey: "workflow" },
+        ],
+        focusAreas: [
+          {
+            title: "Akurasi Data Kepegawaian",
+            description: "Menjaga kerahasiaan dan kerapian data karyawan di HRMS dan spreadsheet.",
+          },
+          {
+            title: "Absensi & Onboarding",
+            description: "Mengelola dokumen onboarding, surat resmi, dan layanan administratif karyawan.",
+          },
+          {
+            title: "Sistem Arsip Digital",
+            description: "Menstandarkan penamaan file dan struktur e-filing agar mudah dicari.",
+          },
+        ],
+      },
+      {
+        id: "it-support",
+        code: "02",
+        title: "IT Support & Infrastruktur",
+        subtitle:
+          "Troubleshooting workstation praktis, dukungan Windows, verifikasi aset inventaris, dan dokumentasi teknis.",
+        skills: [
+          { name: "IT Troubleshooting", context: "Hardware & software", level: "practiced", iconKey: "troubleshooting" },
+          { name: "Dukungan Windows", context: "Operasional workstation", level: "practiced", iconKey: "windows" },
+          { name: "Pemeliharaan Sistem", context: "Software HR & sekolah", level: "practiced", iconKey: "maintenance" },
+          { name: "Audit Aset e-BMN", context: "Verifikasi inventaris", level: "practiced", iconKey: "ebmn" },
+          { name: "Dasar Jaringan", context: "Konektivitas & infra", level: "familiar", iconKey: "networking" },
+        ],
+        focusAreas: [
+          {
+            title: "Perawatan Perangkat",
+            description: "Menangani kendala harian workstation, printer, dan aplikasi HR internal.",
+          },
+          {
+            title: "Inventaris & e-BMN",
+            description: "Melakukan pencocokan dan verifikasi aset perangkat keras instansi.",
+          },
+          {
+            title: "Dokumentasi Teknis",
+            description: "Menyusun panduan operasional dan rekomendasi perbaikan alur kerja.",
+          },
+        ],
+      },
+      {
+        id: "data-databases",
+        code: "03",
+        title: "Data, BI & Basis Data",
+        subtitle:
+          "Mengubah data survei lapangan, spreadsheet, dan tabel relasional menjadi dataset bersih dan laporan visual.",
+        skills: [
+          { name: "Microsoft Excel", context: "Pelaporan & validasi", level: "practiced", iconKey: "excel" },
+          { name: "Google Sheets", context: "Pelacakan kolaboratif", level: "practiced", iconKey: "googlesheets" },
+          { name: "BPS FASIH", context: "600+ entitas sensus", level: "practiced", iconKey: "fasih" },
+          { name: "SQL", context: "Kueri data relasional", level: "familiar", iconKey: "sql" },
+          { name: "MySQL", context: "Database akademik & web", level: "familiar", iconKey: "mysql" },
+          { name: "Looker Studio", context: "Dashboard visual", level: "familiar", iconKey: "looker" },
+          { name: "Microsoft Fabric", context: "Alur kerja data science", level: "familiar", iconKey: "fabric" },
+          { name: "Power BI", context: "Business intelligence", level: "developing", iconKey: "powerbi" },
+          { name: "PostgreSQL", context: "Basis data relasional", level: "developing", iconKey: "postgresql" },
+          { name: "SQL Server", context: "Dasar DB enterprise", level: "developing", iconKey: "sqlserver" },
+        ],
+        focusAreas: [
+          {
+            title: "Integritas & Validasi Data",
+            description: "Menghilangkan duplikasi data dan menerapkan aturan format konsisten.",
+          },
+          {
+            title: "Pelaporan Visual",
+            description: "Menyajikan tabel operasional menjadi grafik ringkas yang mudah dipahami.",
+          },
+          {
+            title: "Pemodelan Relasional",
+            description: "Merancang struktur tabel dan kueri SQL untuk pencarian data yang cepat.",
+          },
+        ],
+      },
+      {
+        id: "web-tools",
+        code: "04",
+        title: "Web, Sistem & Produktivitas",
+        subtitle:
+          "Diagram analisis Sistem Informasi, fondasi teknologi web, kontrol versi, dan perangkat kolaborasi harian.",
+        skills: [
+          { name: "Flowchart, ERD & UML", context: "Analisis sistem", level: "practiced", iconKey: "uml" },
+          { name: "Microsoft Office", context: "Dokumentasi harian", level: "practiced", iconKey: "msoffice" },
+          { name: "Google Workspace", context: "Kolaborasi cloud", level: "practiced", iconKey: "googleworkspace" },
+          { name: "Notion", context: "Basis pengetahuan & SOP", level: "practiced", iconKey: "notion" },
+          { name: "HTML5 & CSS3", context: "Dasar antarmuka web", level: "familiar", iconKey: "htmlcss" },
+          { name: "Aplikasi Web CRUD", context: "Akademik & internal", level: "familiar", iconKey: "crud" },
+          { name: "Git & GitHub", context: "Kontrol versi kode", level: "familiar", iconKey: "github" },
+          { name: "Vercel", context: "Deployment web statis", level: "familiar", iconKey: "vercel" },
+          { name: "Figma", context: "Wireframe antarmuka", level: "familiar", iconKey: "figma" },
+          { name: "Python", context: "Dasar skrip & data", level: "developing", iconKey: "python" },
+        ],
+        focusAreas: [
+          {
+            title: "Pemetaan Proses & Sistem",
+            description: "Menerjemahkan kebutuhan administrasi ke dalam flowchart, ERD, dan use case.",
+          },
+          {
+            title: "Standardisasi Workspace",
+            description: "Menata folder cloud bersama, Notion, dan templat dokumen yang rapi.",
+          },
+          {
+            title: "Pengelolaan Web Modern",
+            description: "Merawat antarmuka web dengan Git dan deployment statis yang cepat.",
+          },
+        ],
+      },
+      {
+        id: "ai-workflows",
+        code: "05",
+        title: "AI Tools & Workflows",
+        subtitle:
+          "Perangkat AI praktis yang digunakan sehari-hari untuk mempercepat riset, penyusunan dokumentasi terstruktur, analisis alur kerja, dan produktivitas pengembangan.",
+        isAiGroup: true,
+        skills: [
+          { name: "Claude", context: "Analisis & dokumen terstruktur", level: "practiced", iconKey: "claude" },
+          { name: "Google Gemini", context: "Riset & tugas multimodal", level: "practiced", iconKey: "gemini" },
+          { name: "Antigravity", context: "Alur pengembangan berbantuan AI", level: "familiar", iconKey: "antigravity" },
+          { name: "Muse AI", context: "Dukungan kreatif & alur kerja", level: "familiar", iconKey: "museai" },
+        ],
+        focusAreas: [
+          {
+            title: "Riset & Sintesis",
+            description: "Merangkum SOP, dokumen regulasi, dan materi kerja secara cepat dan teliti.",
+          },
+          {
+            title: "Kecepatan Dokumentasi",
+            description: "Menyusun laporan terstruktur, checklist, dan komunikasi dwibahasa.",
+          },
+          {
+            title: "Prototipe Terverifikasi",
+            description: "Memanfaatkan alur kerja AI secara bertanggung jawab dengan verifikasi manual.",
+          },
+        ],
+      },
+    ],
+  },
+  projects: {
+    eyebrow: "04 / Karya & Studi Kasus Terpilih",
+    heading: "Proyek Unggulan",
+    subheading:
+      "Inisiatif sistem dan operasional nyata dari pengalaman kerja terverifikasi — dilengkapi visual platform publik resmi tanpa membuka data internal rahasia.",
+    emailMeCta: "Kirim Email",
+    folderHint: "ARAHKAN KURSOR · KLIK UNTUK MEMBUKA STUDI KASUS",
     filters: [
       { id: "all", label: "Semua" },
       { id: "systems", label: "Sistem & e-Filing" },
@@ -262,12 +462,12 @@ export const id: PortfolioDictionary = {
       { id: "hr-admin", label: "Administrasi & Laporan" },
       { id: "business-ops", label: "Operasional Bisnis" },
     ],
-    openCaseStudy: "Baca studi kasus",
-    modalClose: "Tutup pratinjau",
+    openCaseStudy: "Lihat Detail",
+    modalClose: "Tutup studi kasus",
     labels: {
       context: "Konteks",
       problem: "Kebutuhan Operasional",
-      role: "Peran Saya",
+      role: "Kontribusi Saya",
       approach: "Pendekatan & Eksekusi",
       outcome: "Hasil Terverifikasi",
       tools: "Perangkat & Sistem",
@@ -275,22 +475,26 @@ export const id: PortfolioDictionary = {
     items: [
       {
         id: "bps-efiling-ppid",
+        shortTitle: "e-Filing LPNK & PPID",
+        folderTag: "BPS Lampung · e-Filing & e-BMN",
+        folderTone: "cobalt",
         title: "Sistem e-Filing Digital LPNK & Dukungan Portal PPID",
         organization: "Badan Pusat Statistik Provinsi Lampung",
         period: "Nov 2025 – Mei 2026",
         category: "systems",
         categoryLabel: "Sistem & e-Filing",
-        tagline: "Pengarsipan elektronik terstruktur dan verifikasi aset inventaris untuk tata kelola administrasi instansi.",
+        tagline:
+          "Pengarsipan elektronik terstruktur, verifikasi aset inventaris, dan pembaruan portal PPID untuk tata kelola instansi.",
         context:
           "Program Pemagangan Lulusan Perguruan Tinggi pada posisi Analis Tata Usaha & Layanan Internal di BPS Provinsi Lampung.",
         problem:
-          "Dokumen surat-menyurat, arsip administrasi, dan pencatatan inventaris internal membutuhkan ketertelusuran digital yang lebih kuat serta pencarian yang lebih cepat.",
+          "Dokumen surat-menyurat, arsip administrasi, dan pencatatan inventaris internal membutuhkan ketertelusuran digital yang lebih kuat.",
         role: "Analis Tata Usaha & Layanan Internal (Magang Nasional)",
         approach:
-          "Merancang dan menerapkan struktur e-filing digital untuk dokumen LPNK, memverifikasi aset inventaris dengan Excel dan e-BMN, memetakan hambatan alur surat, serta berkontribusi pada portal internal PPID.",
+          "Merancang dan menerapkan struktur e-filing digital untuk dokumen LPNK, memverifikasi aset inventaris dengan Excel dan e-BMN, memetakan hambatan surat, serta berkontribusi pada portal internal PPID.",
         outcome:
-          "Meningkatkan akurasi retensi data administrasi sebesar 30% dan menuntaskan program pemagangan nasional 6 bulan dengan predikat BAIK.",
-        tools: ["e-Filing Digital", "e-BMN", "Microsoft Excel", "Portal PPID", "Analisis Alur Kerja"],
+          "Meningkatkan akurasi retensi data administrasi sebesar 30% dan menyelesaikan magang nasional 6 bulan dengan predikat BAIK.",
+        tools: ["e-Filing", "e-BMN", "Microsoft Excel", "Portal PPID"],
         image: ed.bpsPortal.src,
         webpImage: ed.bpsPortal.webpSrc,
         imageFit: ed.bpsPortal.fit,
@@ -299,22 +503,26 @@ export const id: PortfolioDictionary = {
       },
       {
         id: "bps-se2026-field",
+        shortTitle: "Operasi FASIH SE2026",
+        folderTag: "BPS · 600+ Entitas Pra-Daftar",
+        folderTone: "cyan",
         title: "Digitalisasi Data Lapangan Sensus Ekonomi 2026 (SE2026)",
         organization: "Badan Pusat Statistik",
         period: "Jun 2026 – Agu 2026",
         category: "data-ops",
         categoryLabel: "Data & Sensus",
-        tagline: "Wawancara lapangan, verifikasi silang, dan digitalisasi akurat untuk lebih dari 600 entitas pra-daftar.",
+        tagline:
+          "Wawancara lapangan, verifikasi silang, dan digitalisasi akurat untuk lebih dari 600 entitas rumah tangga dan usaha.",
         context:
           "Operasi lapangan Sensus Ekonomi 2026 di Provinsi Lampung menggunakan aplikasi resmi BPS FASIH.",
         problem:
-          "Pendataan demografi dan profil usaha berskala besar membutuhkan verifikasi konsisten di lapangan agar bebas dari kekosongan atau ketidaksesuaian data dalam tenggat ketat.",
+          "Pendataan demografi dan profil usaha berskala besar membutuhkan verifikasi lapangan yang konsisten agar bebas dari ketidaksesuaian data.",
         role: "Petugas Sensus Ekonomi 2026",
         approach:
-          "Menyusun rute cakupan harian secara mandiri, melaksanakan wawancara terstruktur bersama rumah tangga dan pelaku usaha, serta memverifikasi setiap isian di aplikasi BPS FASIH sebelum sinkronisasi.",
+          "Menyusun rute cakupan harian secara mandiri, melaksanakan wawancara terstruktur bersama rumah tangga dan pelaku usaha, serta memverifikasi setiap isian di aplikasi BPS FASIH.",
         outcome:
-          "Berhasil mencatat, memverifikasi, dan mendigitalisasi lebih dari 600 entitas pra-daftar tepat waktu dengan integritas data yang terjaga.",
-        tools: ["BPS FASIH", "Verifikasi Data", "Operasi Lapangan", "Wawancara Terstruktur"],
+          "Berhasil mencatat, memverifikasi, dan mendigitalisasi lebih dari 600 entitas pra-daftar tepat waktu dengan integritas data terjaga.",
+        tools: ["BPS FASIH", "Verifikasi Data", "Operasi Lapangan"],
         image: ed.bpsFasih.src,
         webpImage: ed.bpsFasih.webpSrc,
         imageFit: ed.bpsFasih.fit,
@@ -323,22 +531,26 @@ export const id: PortfolioDictionary = {
       },
       {
         id: "bjf-archive-reporting",
+        shortTitle: "Arsip & Pelaporan",
+        folderTag: "Excel · Sheets · +82% Akurasi",
+        folderTone: "indigo",
         title: "Standardisasi Arsip & Pelaporan Visual Operasional",
         organization: "Berkah Jaya Furniture",
         period: "Nov 2023 – Sep 2024",
         category: "hr-admin",
         categoryLabel: "Administrasi & Laporan",
-        tagline: "Mengubah spreadsheet terpisah menjadi arsip akurat dan laporan visual yang transparan.",
+        tagline:
+          "Mengubah spreadsheet terpisah menjadi arsip akurat dan alur pelaporan visual yang transparan.",
         context:
           "Peran kontrak Administrative Support yang menangani pencatatan harian dan pelaporan operasional di Bandar Lampung Raya.",
         problem:
           "Pencatatan manual memicu arsip yang tidak seragam serta proses penyusunan dokumentasi yang lambat antar tim.",
         role: "Administrative Support",
         approach:
-          "Menata ulang templat Excel dan Google Sheets dengan aturan penamaan dan validasi seragam, menerapkan alur kerja dokumentasi digital, serta menyusun ringkasan laporan visual.",
+          "Menata ulang templat Excel dan Google Sheets dengan aturan penamaan dan validasi seragam, menerapkan alur dokumentasi digital, serta menyusun ringkasan laporan visual.",
         outcome:
           "Meningkatkan akurasi arsip sebesar 82% dan efisiensi proses dokumentasi sebesar 30%, mendorong transparansi operasional.",
-        tools: ["Microsoft Excel", "Google Sheets", "Visualisasi Data", "Alur Kerja Digital"],
+        tools: ["Microsoft Excel", "Google Sheets", "Pelaporan Visual"],
         image: ed.bjfReporting.src,
         imageFit: ed.bjfReporting.fit,
         imagePosition: ed.bjfReporting.position,
@@ -346,22 +558,26 @@ export const id: PortfolioDictionary = {
       },
       {
         id: "al-azhar-academic-admin",
+        shortTitle: "Alur IT Akademik",
+        folderTag: "Al Azhar · +30% Kecepatan Input",
+        folderTone: "ocean",
         title: "Alur Kerja Administrasi Digital Akademik",
         organization: "Al Azhar Islamic School Indonesia",
         period: "Agu 2023 – Okt 2023",
         category: "systems",
         categoryLabel: "Sistem & e-Filing",
-        tagline: "Mempercepat input data akademik dan pemeliharaan IT internal pada lingkungan sekolah.",
+        tagline:
+          "Mempercepat input data akademik dan pemeliharaan IT internal pada lingkungan sekolah.",
         context:
           "Magang on-site sebagai IT Support yang mendampingi staf administrasi akademik dan sistem harian sekolah.",
         problem:
           "Input data akademik yang masih berulang secara manual memperlambat pemrosesan dan menambah beban pemeliharaan data.",
         role: "IT Support (Magang)",
         approach:
-          "Memetakan proses input akademik yang berjalan, membantu implementasi sistem administrasi digital, menjalankan pemeliharaan data berkala, serta menyusun rekomendasi perbaikan sistem.",
+          "Memetakan proses input akademik yang berjalan, membantu implementasi sistem administrasi digital, menjalankan pemeliharaan data berkala, serta menyusun rekomendasi perbaikan.",
         outcome:
           "Mempercepat proses input data akademik hingga 30% dengan keandalan alur kerja harian yang lebih baik.",
-        tools: ["Administrasi Digital", "IT Support", "Pemeliharaan Data", "Pemetaan Proses"],
+        tools: ["IT Support", "Admin Digital", "Pemetaan Proses"],
         image: ed.techInfrastructure.src,
         imageFit: ed.techInfrastructure.fit,
         imagePosition: ed.techInfrastructure.position,
@@ -369,22 +585,26 @@ export const id: PortfolioDictionary = {
       },
       {
         id: "tomoro-location-db",
+        shortTitle: "Database Ekspansi",
+        folderTag: "TOMORO COFFEE · Lampung",
+        folderTone: "slate",
         title: "Survei Lokasi Strategis & Basis Data Ekspansi Gerai",
         organization: "TOMORO COFFEE",
         period: "Okt 2024 – Okt 2025",
         category: "business-ops",
         categoryLabel: "Operasional Bisnis",
-        tagline: "Penilaian titik lokasi menyeluruh, basis data lokasi strategis, dan verifikasi dokumen sewa.",
+        tagline:
+          "Penilaian titik lokasi menyeluruh, basis data kompetitor & lokasi strategis, serta verifikasi dokumen sewa.",
         context:
           "Peran penuh waktu Business Development Operations untuk mendukung ekspansi gerai ritel di Lampung.",
         problem:
-          "Keputusan pembukaan lokasi membutuhkan pengukuran fisik terverifikasi, riwayat kepemilikan, kelengkapan dokumen pajak/sewa, dan laporan survei yang mudah dibandingkan.",
+          "Keputusan pembukaan lokasi membutuhkan pengukuran fisik terverifikasi, riwayat kepemilikan, kelengkapan pajak/sewa, dan laporan survei terbanding.",
         role: "Business Development Operations",
         approach:
-          "Melaksanakan survei lapangan, menyusun peta dan laporan penilaian terstruktur, mengelola basis data lokasi potensial, serta mengoordinasikan dokumen sewa dan serah terima bersama pemilik properti.",
+          "Melaksanakan survei lapangan, menyusun peta dan laporan penilaian terstruktur, mengelola basis data lokasi potensial, serta mengoordinasikan dokumen sewa dan serah terima.",
         outcome:
           "Menyediakan data lokasi terverifikasi dan kelengkapan dokumen legal/serah terima guna mendukung keputusan ekspansi.",
-        tools: ["Basis Data Lokasi", "Laporan Survei", "Pemetaan", "Kepatuhan Dokumen Sewa"],
+        tools: ["Basis Data Lokasi", "Laporan Survei", "Pemodelan Excel"],
         image: ed.operationsOffice.src,
         imageFit: ed.operationsOffice.fit,
         imagePosition: ed.operationsOffice.position,
@@ -392,115 +612,27 @@ export const id: PortfolioDictionary = {
       },
     ],
   },
-  skills: {
-    eyebrow: "04 / Keahlian & Perangkat",
-    heading: "Kompetensi Berbasis Praktik Nyata",
-    subheading:
-      "Perangkat teknologi, sistem, dan kompetensi operasional yang terverifikasi di lapangan — dengan indikator praktik jujur tanpa persentase buatan.",
-    allFilterLabel: "Semua Domain",
-    levelLegend: {
-      practiced: "Berpengalaman dalam praktik",
-      familiar: "Familier digunakan",
-      developing: "Sedang dikembangkan",
-    },
-    groups: [
-      {
-        id: "hr-admin",
-        code: "01",
-        title: "Human Resources & HRIS",
-        subtitle: "Pengelolaan data karyawan, alur kerja HRMS/HRIS, onboarding, dan kepatuhan dokumen.",
-        skills: [
-          { name: "HR Administration", level: "practiced", iconKey: "hradmin" },
-          { name: "Operasional HRMS / HRIS", level: "practiced", iconKey: "hrms" },
-          { name: "Dokumentasi Digital & e-Filing", level: "practiced", iconKey: "efiling" },
-          { name: "Optimalisasi Alur Kerja", level: "practiced", iconKey: "workflow" },
-        ],
-      },
-      {
-        id: "it-support",
-        code: "02",
-        title: "IT Support & Operasional",
-        subtitle: "Menjaga keandalan workstation internal, perangkat lunak HR, aset inventaris, dan sistem sekolah.",
-        skills: [
-          { name: "Troubleshooting Hardware & Software", level: "practiced", iconKey: "troubleshooting" },
-          { name: "Pemeliharaan Sistem", level: "practiced", iconKey: "maintenance" },
-          { name: "e-BMN & Verifikasi Aset", level: "practiced", iconKey: "ebmn" },
-          { name: "Dasar Infrastruktur IT", level: "familiar", iconKey: "infrastructure" },
-        ],
-      },
-      {
-        id: "data-analytics",
-        code: "03",
-        title: "Data & Pelaporan Visual",
-        subtitle: "Mengolah spreadsheet operasional dan pendataan sensus menjadi laporan siap keputusan.",
-        skills: [
-          { name: "Microsoft Excel", level: "practiced", iconKey: "excel" },
-          { name: "Google Sheets", level: "practiced", iconKey: "googlesheets" },
-          { name: "BPS FASIH & Verifikasi Lapangan", level: "practiced", iconKey: "fasih" },
-          { name: "Looker Studio", level: "familiar", iconKey: "looker" },
-          { name: "Power BI", level: "developing", iconKey: "powerbi" },
-        ],
-      },
-      {
-        id: "databases",
-        code: "04",
-        title: "Manajemen Basis Data",
-        subtitle: "Pemodelan skema relasional, kueri terstruktur, dan integritas data.",
-        skills: [
-          { name: "SQL", level: "familiar", iconKey: "sql" },
-          { name: "MySQL", level: "familiar", iconKey: "mysql" },
-          { name: "PostgreSQL", level: "developing", iconKey: "postgresql" },
-          { name: "SQL Server", level: "developing", iconKey: "sqlserver" },
-        ],
-      },
-      {
-        id: "system-analysis",
-        code: "05",
-        title: "Analisis Sistem & Dasar Web",
-        subtitle: "Diagram perancangan Sistem Informasi serta fondasi pemrograman web dan skrip.",
-        skills: [
-          { name: "Flowchart, ERD & Use Case UML", level: "practiced", iconKey: "uml" },
-          { name: "Pengembangan Web CRUD", level: "familiar", iconKey: "crud" },
-          { name: "HTML5 & CSS3", level: "familiar", iconKey: "htmlcss" },
-          { name: "Python (Dasar)", level: "developing", iconKey: "python" },
-        ],
-      },
-      {
-        id: "tools",
-        code: "06",
-        title: "Perangkat & Produktivitas",
-        subtitle: "Kolaborasi harian, dokumentasi, prototipe antarmuka, dan kontrol versi.",
-        skills: [
-          { name: "Microsoft Office", level: "practiced", iconKey: "msoffice" },
-          { name: "Google Workspace", level: "practiced", iconKey: "googleworkspace" },
-          { name: "Notion", level: "practiced", iconKey: "notion" },
-          { name: "GitHub", level: "familiar", iconKey: "github" },
-          { name: "Figma", level: "familiar", iconKey: "figma" },
-        ],
-      },
-    ],
-  },
   education: {
-    eyebrow: "05 / Pendidikan & Kepemimpinan",
-    heading: "Latar Akademik & Peran Organisasi",
+    eyebrow: "05 / Latar Belakang Akademik",
+    heading: "Pendidikan & Kepemimpinan",
     university: "UIN Raden Intan Lampung",
-    degree: "Sarjana (S1) Sistem Informasi",
+    degree: "Sarjana (S1) Sistem Informasi (S.Kom)",
     period: "2020 – 2025",
     location: "Bandar Lampung, Indonesia",
     narrative: [
       "Membangun fondasi lintas disiplin dalam analisis sistem, basis data, proses bisnis, dan penerapan teknologi informasi.",
-      "Melalui organisasi kemahasiswaan dan koordinasi pengabdian masyarakat, mengasah kemampuan koordinasi tim, pengelolaan acara, komunikasi, serta kolaborasi menuju target bersama.",
+      "Melalui peran sekretariat & divisi acara himpunan serta koordinasi KKN 2022, mengasah kemampuan mengoordinasikan tim, menstandarkan arsip digital, dan menuntaskan target bersama.",
     ],
     uinLogoAlt: "Logo resmi Universitas Islam Negeri Raden Intan Lampung",
-    uinCrestCaption: "Universitas Islam Negeri Raden Intan Lampung · S.Kom (2020–2025)",
+    uinCrestCaption: "UIN Raden Intan Lampung · S.Kom (2020–2025)",
     leadershipHeading: "Kepemimpinan & Organisasi",
     leadership: [
       {
-        role: "Kepala Divisi Acara (Head of Events Division)",
-        organization: "Himpunan Mahasiswa Sistem Informasi",
+        role: "Kepala Divisi Acara & Staf Sekretariat",
+        organization: "Himpunan Mahasiswa Sistem Informasi (HMJ SI)",
         period: "Organisasi Kampus",
         description:
-          "Merencanakan dan mengoordinasikan rangkaian program kerja himpunan, jadwal lintas divisi, serta pelaksanaan kegiatan.",
+          "Merencanakan program kerja himpunan, mengoordinasikan jadwal lintas divisi, serta mendigitalisasi surat dan arsip cloud.",
       },
       {
         role: "Koordinator Program Pengabdian Masyarakat",
@@ -515,18 +647,42 @@ export const id: PortfolioDictionary = {
       { name: "Bahasa Indonesia", proficiency: "Penutur Asli (Native)" },
       { name: "Bahasa Inggris", proficiency: "Menengah (EPT / Setara TOEFL 510)" },
     ],
-    credentialsEyebrow: "06 / Kredensial",
-    certificationsHeading: "Sertifikasi Profesional",
-    certificationsSubheading:
-      "Arsip sertifikat terverifikasi mencakup pemagangan nasional, data science, AI, Python, literasi keuangan, kemampuan bahasa Inggris, kompetensi kerja, dan dasar frontend. Klik sertifikat untuk melihat pratinjau penuh.",
-    additionalCredentialsHeading: "Catatan Sertifikasi Tambahan (Pindaian Belum Dilampirkan)",
-    scanNotAttachedLabel: "Pindaian dokumen belum diunggah",
-    viewCertificate: "Pratinjau sertifikat",
-    verifyCredential: "Verifikasi kredensial",
+  },
+  certifications: {
+    eyebrow: "06 / Kredensial Terverifikasi",
+    heading: "Sertifikasi Profesional",
+    subheading:
+      "Seluruh dua belas dokumen sertifikat terverifikasi — mencakup pemagangan nasional, pelatihan Sensus Ekonomi BPS, SQL, Data Science, Microsoft Fabric, Python, AI, kemampuan bahasa Inggris, kompetensi kerja, dan dasar frontend.",
+    filters: [
+      { id: "all", label: "Semua (12)" },
+      { id: "gov-internship", label: "Instansi & Magang" },
+      { id: "data-sql", label: "Data & SQL" },
+      { id: "ai-python", label: "AI & Python" },
+      { id: "workplace-lang", label: "Kerja & Bahasa" },
+    ],
+    viewCertificate: "Pratinjau",
+    verifyCredential: "Verifikasi",
     credentialIdLabel: "ID Kredensial",
     issuedLabel: "Diterbitkan",
-    certModalClose: "Tutup pratinjau sertifikat",
-    certifications: [
+    modalClose: "Tutup pratinjau sertifikat",
+    items: [
+      {
+        id: "cert-bps-se2026",
+        title: "MOOC Pelatihan Petugas SE2026",
+        issuer: "Badan Pusat Statistik (Pusdiklat BPS)",
+        year: "2026",
+        dateLabel: "1 Juni 2026",
+        category: "Sensus & Operasi Data",
+        filterGroup: "gov-internship",
+        summary:
+          "Sertifikat pelatihan daring resmi BPS (21 Jam Pelajaran) mengenai metodologi Sensus Ekonomi 2026, standar wawancara, dan pendataan digital FASIH (NIK disamarkan demi privasi publik).",
+        image: certs.bpsMoocSe2026.src,
+        imageWidth: certs.bpsMoocSe2026.width,
+        imageHeight: certs.bpsMoocSe2026.height,
+        imageAlt:
+          "Sertifikat resmi Badan Pusat Statistik MOOC Pelatihan Petugas SE2026 atas nama Sabrian Eka Putra",
+        credentialId: "41237/BANGKOM/18380/BPS/A/2026",
+      },
       {
         id: "cert-maganghub-bps-2026",
         title: "Pemagangan Lulusan Perguruan Tinggi — Analis Tata Usaha & Layanan Internal",
@@ -534,6 +690,7 @@ export const id: PortfolioDictionary = {
         year: "2026",
         dateLabel: "26 Mei 2026",
         category: "Magang Nasional",
+        filterGroup: "gov-internship",
         summary:
           "Menyelesaikan Program Pemagangan Lulusan Perguruan Tinggi selama 6 bulan (24 Nov 2025 – 23 Mei 2026) di BPS Provinsi Lampung pada posisi Analis Tata Usaha & Layanan Internal dengan predikat BAIK.",
         image: certs.maganghubBps.src,
@@ -548,8 +705,9 @@ export const id: PortfolioDictionary = {
         title: "Belajar Penerapan Data Science dengan Microsoft Fabric",
         issuer: "Dicoding Indonesia",
         year: "2026",
-        dateLabel: "03 Januari 2026",
+        dateLabel: "3 Januari 2026",
         category: "Data Science",
+        filterGroup: "data-sql",
         summary:
           "Penerapan alur kerja data science dan dasar analitik menggunakan Microsoft Fabric. Berlaku hingga 03 Januari 2029.",
         image: certs.dicodingFabric.src,
@@ -565,10 +723,11 @@ export const id: PortfolioDictionary = {
         title: "Memulai Pemrograman dengan Python",
         issuer: "Dicoding Indonesia",
         year: "2026",
-        dateLabel: "03 Januari 2026",
+        dateLabel: "3 Januari 2026",
         category: "Pemrograman",
+        filterGroup: "ai-python",
         summary:
-          "Dasar pemrograman Python terstruktur untuk pengolahan data dan skrip otomatisasi. Berlaku hingga 03 Januari 2029.",
+          "Dasar pemrograman Python terstruktur (60 jam) untuk pengolahan data, OOP, dan skrip otomatisasi. Berlaku hingga 03 Januari 2029.",
         image: certs.dicodingPython.src,
         imageWidth: certs.dicodingPython.width,
         imageHeight: certs.dicodingPython.height,
@@ -584,6 +743,7 @@ export const id: PortfolioDictionary = {
         year: "2026",
         dateLabel: "12 Februari 2026",
         category: "Kompetensi Kerja",
+        filterGroup: "workplace-lang",
         summary:
           "Pembekalan 12+ Essential Skills Program Magang Nasional — modul Adaptability (Nilai: 100).",
         image: certs.essentialAdaptability.src,
@@ -597,8 +757,9 @@ export const id: PortfolioDictionary = {
         title: "Pembekalan 12+ Essential Skills: Design Thinking",
         issuer: "GNIK & Kemnaker RI",
         year: "2026",
-        dateLabel: "07 Februari 2026",
+        dateLabel: "7 Februari 2026",
         category: "Kompetensi Kerja",
+        filterGroup: "workplace-lang",
         summary:
           "Pembekalan 12+ Essential Skills Program Magang Nasional — modul Design Thinking (Nilai: 95).",
         image: certs.essentialDesignThinking.src,
@@ -608,12 +769,31 @@ export const id: PortfolioDictionary = {
           "Sertifikat GNIK dan Kemnaker RI Essential Skills Design Thinking atas nama Sabrian Eka Putra",
       },
       {
+        id: "cert-dicoding-sql",
+        title: "Belajar Dasar Structured Query Language (SQL)",
+        issuer: "Dicoding Indonesia",
+        year: "2025",
+        dateLabel: "4 November 2025",
+        category: "Basis Data",
+        filterGroup: "data-sql",
+        summary:
+          "Dasar basis data relasional, kueri, penyaringan, serta pengelolaan data terstruktur dengan SQL. Berlaku hingga 04 November 2028.",
+        image: certs.dicodingSql.src,
+        imageWidth: certs.dicodingSql.width,
+        imageHeight: certs.dicodingSql.height,
+        imageAlt:
+          "Sertifikat Dicoding Belajar Dasar Structured Query Language (SQL) atas nama Sabrian Eka Putra",
+        credentialId: "2VX350M6JPYQ",
+        verifyUrl: "https://www.dicoding.com/certificates/2VX350M6JPYQ",
+      },
+      {
         id: "cert-dicoding-ds",
         title: "Belajar Dasar Data Science",
         issuer: "Dicoding Indonesia",
         year: "2025",
         dateLabel: "31 Oktober 2025",
         category: "Data Science",
+        filterGroup: "data-sql",
         summary:
           "Konsep dasar data science, alur analisis, dan pemecahan masalah berbasis data. Berlaku hingga 31 Oktober 2028.",
         image: certs.dicodingDataScience.src,
@@ -631,8 +811,9 @@ export const id: PortfolioDictionary = {
         year: "2025",
         dateLabel: "31 Oktober 2025",
         category: "Literasi Profesional",
+        filterGroup: "workplace-lang",
         summary:
-          "Prinsip dasar literasi keuangan pribadi dan profesional. Berlaku hingga 31 Oktober 2028.",
+          "Prinsip dasar literasi keuangan pribadi dan profesional (Coding Camp powered by DBS Foundation). Berlaku hingga 31 Oktober 2028.",
         image: certs.dicodingFinancialLiteracy.src,
         imageWidth: certs.dicodingFinancialLiteracy.width,
         imageHeight: certs.dicodingFinancialLiteracy.height,
@@ -648,6 +829,7 @@ export const id: PortfolioDictionary = {
         year: "2025",
         dateLabel: "27 Oktober 2025",
         category: "Kecerdasan Buatan",
+        filterGroup: "ai-python",
         summary:
           "Prinsip inti kecerdasan buatan, konsep machine learning, dan penerapannya secara bertanggung jawab. Berlaku hingga 27 Oktober 2028.",
         image: certs.dicodingAi.src,
@@ -664,6 +846,7 @@ export const id: PortfolioDictionary = {
         year: "2025",
         dateLabel: "3 Februari 2025",
         category: "Kemampuan Bahasa",
+        filterGroup: "workplace-lang",
         summary:
           "Skor terverifikasi English Proficiency Test setara TOEFL 510 (Listening 39, Structure 53, Reading 61). Berlaku selama 2 tahun.",
         image: certs.uinEpt510.src,
@@ -680,6 +863,7 @@ export const id: PortfolioDictionary = {
         year: "2023",
         dateLabel: "18 Maret 2023",
         category: "Dasar Web",
+        filterGroup: "ai-python",
         summary:
           "Menyelesaikan short class Software Engineering MySkill.id meliputi HTML, CSS, dan struktur antarmuka frontend.",
         image: certs.myskillFrontend.src,
@@ -689,72 +873,83 @@ export const id: PortfolioDictionary = {
           "Sertifikat MySkill Short Class Introduction to Frontend atas nama Sabrian Eka Putra",
         credentialId: "26585/WEB/LM/03/2023",
       },
+    ],
+  },
+  awards: {
+    eyebrow: "07 / Penghargaan & Pengakuan",
+    heading: "Penghargaan & Prestasi",
+    subheading:
+      "Pengakuan resmi kompetisi tingkat provinsi dan prestasi publik — terpisah dari sertifikat pelatihan dan kursus.",
+    viewAward: "Lihat Dokumen Penghargaan",
+    issuerLabel: "Penyelenggara",
+    dateLabel: "Tanggal",
+    charterNumberLabel: "Nomor Piagam",
+    modalClose: "Tutup pratinjau penghargaan",
+    items: [
       {
-        id: "cert-bps-se2026",
-        title: "MOOC Pelatihan Petugas SE2026",
-        issuer: "Badan Pusat Statistik",
+        id: "award-bps-se2026-juara-1",
+        rank: "Juara 1 · 1st Place",
+        title: "Lomba Video Challenge Sosialisasi Sensus Ekonomi 2026",
+        issuer: "Badan Pusat Statistik (BPS) Provinsi Lampung",
+        dateLabel: "6 Januari 2026",
         year: "2026",
-        dateLabel: "2026",
-        category: "Sensus & Operasi Data",
-        summary:
-          "Pelatihan resmi Badan Pusat Statistik mengenai metodologi Sensus Ekonomi 2026, standar wawancara, dan pendataan digital FASIH.",
+        eventContext:
+          "“Sensus Ekonomi 2026: Mendata Pelaku Usaha Untuk Lampung Maju Menuju Indonesia Emas”",
+        description:
+          "Meraih Juara 1 dari Kepala BPS Provinsi Lampung atas karya video komunikasi publik yang mendukung kampanye sosialisasi Sensus Ekonomi 2026.",
+        credentialId: "B-1/18000/KP.390/2026",
+        image: awards.bpsVideoJuara1.src,
+        imageWidth: awards.bpsVideoJuara1.width,
+        imageHeight: awards.bpsVideoJuara1.height,
+        imageAlt:
+          "Sertifikat Penghargaan Juara 1 Lomba Video Challenge Sosialisasi Sensus Ekonomi 2026 BPS Provinsi Lampung atas nama Sabrian Eka Putra",
       },
       {
-        id: "cert-dicoding-sql",
-        title: "Belajar Dasar Structured Query Language (SQL)",
-        issuer: "Dicoding Indonesia",
+        id: "award-bmbk-lampung-favorit",
+        rank: "Juara Favorit · Favorite Winner",
+        title: "Lomba Video Kreatif “Rekam Jejak Infrastruktur”",
+        issuer: "Dinas Bina Marga dan Bina Konstruksi (BMBK) Provinsi Lampung",
+        dateLabel: "April 2026",
         year: "2026",
-        dateLabel: "2026",
-        category: "Basis Data",
-        summary:
-          "Dasar basis data relasional, kueri, penyaringan, serta pengelolaan data terstruktur dengan SQL.",
+        eventContext: "HUT ke-62 Provinsi Lampung",
+        description:
+          "Menerima piala dan Piagam Penghargaan resmi dari Dinas BMBK Provinsi Lampung atas karya video kreatif yang mendokumentasikan perkembangan infrastruktur daerah.",
+        image: awards.bmbkVideoFavorit.src,
+        imageWidth: awards.bmbkVideoFavorit.width,
+        imageHeight: awards.bmbkVideoFavorit.height,
+        imageAlt:
+          "Foto piala Juara Favorit dan Piagam Penghargaan resmi Dinas BMBK Provinsi Lampung atas nama Sabrian Eka Putra",
       },
     ],
   },
   contact: {
-    eyebrow: "07 / Kontak",
-    heading: "Mari Terhubung",
+    eyebrow: "08 / Kontak",
+    heading: "Mari Bekerja Sama",
     subheading:
-      "Terbuka untuk diskusi seputar Administrasi HR, operasional HRIS/HRMS, IT Support, dan perbaikan proses administrasi berbasis data.",
-    directChannelHeading: "Saluran Profesional Utama",
-    linkedInCta: "Kunjungi Profil LinkedIn",
-    linkedInSub: "linkedin.com/in/sabrianeka",
+      "Terbuka untuk diskusi seputar Administrasi HR, operasional HRIS/HRMS, IT Support, dan peningkatan alur kerja operasional berbasis data.",
+    emailLabel: "Email Langsung",
+    emailMeCta: "Kirim Email",
+    copyEmailCta: "Salin Email",
+    copiedFeedback: "Email Tersalin",
+    linkedInLabel: "Jejaring Profesional",
+    linkedInCta: "Terhubung di LinkedIn",
+    cvLabel: "Curriculum Vitae",
+    cvCta: "Unduh CV (PDF)",
     locationLabel: "Berdomisili di",
     locationValue: "Bandar Lampung, Lampung, Indonesia",
-    availabilityLabel: "Fokus",
-    availabilityValue: "Administrasi HR · HRIS/HRMS · IT Support · Operasional Data",
-    formHeading: "Susun Ringkasan Pesan",
-    formHonestNote:
-      "Portofolio ini bersifat statis tanpa server backend. Tombol kirim akan memvalidasi dan menyiapkan format pesan rapi agar Anda dapat menyalinnya langsung ke LinkedIn — tidak ada data yang dikirim ke server pihak ketiga.",
-    fields: {
-      name: "Nama Anda",
-      namePlaceholder: "mis. Nadia Pratama",
-      email: "Email Anda",
-      emailPlaceholder: "mis. nadia@perusahaan.com",
-      subject: "Topik / Posisi",
-      subjectPlaceholder: "mis. Peluang HRIS & Administrasi HR",
-      message: "Pesan",
-      messagePlaceholder: "Ceritakan singkat mengenai peran, tim, atau topik kolaborasi...",
-    },
-    errors: {
-      nameRequired: "Mohon masukkan nama Anda (minimal 2 karakter).",
-      emailInvalid: "Mohon masukkan alamat email yang valid.",
-      subjectRequired: "Mohon masukkan topik atau subjek singkat.",
-      messageTooShort: "Mohon tulis minimal 15 karakter agar pesan Anda jelas.",
-    },
-    submitButton: "Siapkan Ringkasan Pesan",
-    briefReadyHeading: "Ringkasan pesan siap dikirim",
-    briefHonestExplanation:
-      "Pesan belum dikirim otomatis. Salin ringkasan di bawah ini lalu tempelkan pada pesan LinkedIn untuk Sabrian.",
-    copyMessageButton: "Salin Pesan",
-    copiedFeedback: "Berhasil disalin",
-    openLinkedInWithBrief: "Buka LinkedIn",
-    openEmailClient: "Buka Draf Email",
-    resetForm: "Ubah Pesan",
+    focusLabel: "Terbuka Untuk Peran",
+    focusValue: "Administrasi HR · HRIS/HRMS · IT Support · Operasional Data",
   },
   footer: {
+    summary:
+      "Lulusan Sistem Informasi yang berfokus pada administrasi HR, alur kerja HRIS/HRMS, IT support, dan sistem data operasional yang andal.",
+    emailMeCta: "Kirim Email",
+    exploreHeading: "Jelajahi",
+    connectHeading: "Terhubung",
+    resourcesHeading: "Dokumen",
+    downloadCv: "Unduh CV",
+    contactViaEmail: "Hubungi via Email",
+    backToTop: "Kembali ke Atas",
     rights: "Hak cipta dilindungi.",
-    backToTop: "Kembali ke atas",
-    tagline: "Your expectations are my daily side quests.",
   },
 };

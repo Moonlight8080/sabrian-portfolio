@@ -1,15 +1,18 @@
 import { assetManifest } from "./assetManifest";
 
 /**
- * Central Profile Portrait & Asset Configuration
- * Points to Sabrian's real studio portrait (public/assets/profile/1000001407.png)
- * paired with an optimized WebP delivery variant.
+ * Central Profile, Contact & Public Document Configuration
  */
 export const profileConfig = {
   fullName: "Sabrian Eka Putra",
   preferredName: "Rian",
   pronouns: "He/Him",
   linkedInUrl: "https://www.linkedin.com/in/sabrianeka",
+  contactEmail: "sabrian1209@gmail.com",
+  emailSubject: "Portfolio Inquiry - Sabrian Eka Putra",
+  mailtoUrl:
+    "mailto:sabrian1209@gmail.com?subject=Portfolio%20Inquiry%20-%20Sabrian%20Eka%20Putra",
+  cv: assetManifest.documents.cv,
   portrait: assetManifest.portrait,
   editorialImages: {
     workspace: assetManifest.editorial.workspaceMinimal.src,
@@ -20,5 +23,4 @@ export const profileConfig = {
     operationsOffice: assetManifest.editorial.operationsOffice.src,
     uinLogo: assetManifest.editorial.uinLogo.src,
   },
-  contactEmail: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || "",
 } as const;

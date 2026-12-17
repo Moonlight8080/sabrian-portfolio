@@ -1,43 +1,157 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, Download, Mail } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileConfig } from "@/data/profileConfig";
-import { SafeExternalLink } from "@/components/ui/SafeExternalLink";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <div>
-          <p className="font-display text-base font-semibold text-[var(--text-primary)]">
-            {profileConfig.fullName} ({profileConfig.preferredName})
-          </p>
-          <p className="mt-1 font-serif-editorial text-lg italic text-[var(--text-muted)]">
-            &ldquo;{t.footer.tagline}&rdquo;
-          </p>
-          <p className="mt-2 text-xs text-[var(--text-muted)]">
-            &copy; {year} {profileConfig.fullName}. {t.footer.rights}
-          </p>
+    <footer className="relative mt-8 overflow-hidden rounded-t-[2.25rem] bg-[var(--footer-bg)] text-[var(--footer-text)] sm:rounded-t-[3rem]">
+      <div className="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 lg:px-8 lg:pt-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Column 1: Brand + Summary + Email Pill */}
+          <div className="space-y-4 lg:col-span-5">
+            <a
+              href="#home"
+              className="inline-flex items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-vivid)]"
+            >
+              <BrandLogo inverted />
+            </a>
+            <p className="max-w-sm text-sm leading-relaxed text-[var(--footer-muted)]">
+              {t.footer.summary}
+            </p>
+            <div className="pt-1">
+              <a
+                href={profileConfig.mailtoUrl}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 text-xs font-semibold text-white transition-opacity hover:opacity-95"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t.footer.emailMeCta}</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Column 2: Explore */}
+          <div className="lg:col-span-2">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--footer-accent)]">
+              {t.footer.exploreHeading}
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[var(--footer-muted)]">
+              <li>
+                <a href="#about" className="transition-colors hover:text-[var(--footer-text)]">
+                  {t.nav.about}
+                </a>
+              </li>
+              <li>
+                <a href="#experience" className="transition-colors hover:text-[var(--footer-text)]">
+                  {t.nav.experience}
+                </a>
+              </li>
+              <li>
+                <a href="#skills" className="transition-colors hover:text-[var(--footer-text)]">
+                  {t.nav.skills}
+                </a>
+              </li>
+              <li>
+                <a href="#projects" className="transition-colors hover:text-[var(--footer-text)]">
+                  {t.nav.projects}
+                </a>
+              </li>
+              <li>
+                <a href="#credentials" className="transition-colors hover:text-[var(--footer-text)]">
+                  {t.nav.credentials}
+                </a>
+              </li>
+              <li>
+                <a href="#awards" className="transition-colors hover:text-[var(--footer-text)]">
+                  {t.nav.awards}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Connect */}
+          <div className="lg:col-span-2">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--footer-accent)]">
+              {t.footer.connectHeading}
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[var(--footer-muted)]">
+              <li>
+                <a
+                  href={profileConfig.linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[var(--footer-text)]"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={profileConfig.mailtoUrl}
+                  className="transition-colors hover:text-[var(--footer-text)]"
+                >
+                  Email
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="transition-colors hover:text-[var(--footer-text)]">
+                  {t.nav.contact}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Resources */}
+          <div className="lg:col-span-3">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--footer-accent)]">
+              {t.footer.resourcesHeading}
+            </p>
+            <ul className="mt-4 space-y-3 text-sm text-[var(--footer-muted)]">
+              <li>
+                <a
+                  href={profileConfig.cv.src}
+                  download={profileConfig.cv.downloadName}
+                  data-testid="footer-download-cv"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[var(--footer-text)]"
+                >
+                  <Download className="h-4 w-4 text-[var(--footer-accent)]" aria-hidden="true" />
+                  <span>{t.footer.downloadCv}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={profileConfig.mailtoUrl}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[var(--footer-text)]"
+                >
+                  <Mail className="h-4 w-4 text-[var(--footer-accent)]" aria-hidden="true" />
+                  <span>{t.footer.contactViaEmail}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <SafeExternalLink
-            href={profileConfig.linkedInUrl}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
-          >
-            <span>LinkedIn</span>
-            <ArrowUpRight className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-          </SafeExternalLink>
+        {/* Bottom Hairline Bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--footer-border)] pt-6 text-xs text-[var(--footer-muted)] sm:flex-row">
+          <p>
+            © {year} Sabrian Eka Putra · {t.footer.rights}
+          </p>
 
-          <a
-            href="#home"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
-          >
-            <ArrowUp className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-            <span>{t.footer.backToTop}</span>
-          </a>
+          <div className="flex items-center gap-4">
+            <span aria-hidden="true" className="text-[var(--footer-accent)]">
+              ✦
+            </span>
+            <a
+              href="#home"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--footer-border)] px-3.5 py-1.5 text-xs font-medium text-[var(--footer-text)] transition-colors hover:border-[var(--footer-accent)] hover:text-[var(--footer-accent)]"
+            >
+              <span>{t.footer.backToTop}</span>
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
