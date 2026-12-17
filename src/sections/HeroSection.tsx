@@ -166,7 +166,7 @@ export function HeroSection() {
           <div
             ref={heroCardRef}
             data-testid="hero-portrait-frame"
-            className="card-3d-scene relative z-30 -mt-7 w-[184px] sm:-mt-12 sm:w-[224px] lg:-mt-16 lg:w-[238px]"
+            className="card-3d-scene relative z-30 -mt-4 w-[176px] sm:-mt-12 sm:w-[224px] lg:-mt-16 lg:w-[238px]"
           >
             <div className="overflow-hidden rounded-[22px] border border-[rgba(253,226,232,0.24)] bg-[rgba(35,18,24,0.88)] p-1.5 shadow-[0_24px_56px_rgba(0,0,0,0.72),0_0_32px_rgba(184,50,83,0.28)] backdrop-blur-md">
               <div className="aspect-[22/29] w-full overflow-hidden rounded-[17px] bg-[#1C0F13]">

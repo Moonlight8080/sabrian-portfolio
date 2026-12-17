@@ -1,0 +1,33 @@
+{
+  "url": "https://sabrian-portfolio.vercel.app/",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "viewports": {
+    "390": {
+      "status": 200,
+      "bg": "rgb(21, 11, 14)",
+      "drawerVisible": true,
+      "cvStatus": 200,
+      "overflow": false
+    },
+    "1440": {
+      "status": 200,
+      "bg": "rgb(21, 11, 14)",
+      "navState": "compact",
+      "aiStageOk": true,
+      "modalVisible": true,
+      "langId": "id",
+      "images": {
+        "total": 22,
+        "broken": 0
+      },
+      "cv": {
+        "status": 200,
+        "type": "application/pdf"
+      },
+      "spaNested": 200,
+      "overflow": false
+    }
+  }
+}
