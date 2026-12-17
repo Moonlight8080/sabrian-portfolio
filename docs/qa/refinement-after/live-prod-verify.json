@@ -1,0 +1,106 @@
+{
+  "url": "https://sabrian-portfolio.vercel.app",
+  "timestamp": "2026-12-17T09:34:09.828Z",
+  "httpChecks": {
+    "home": {
+      "status": 200,
+      "ok": true
+    },
+    "spaNested": {
+      "status": 200,
+      "ok": true
+    },
+    "cvPdf": {
+      "status": 200,
+      "contentType": "application/pdf",
+      "contentLength": 111333,
+      "ok": true
+    }
+  },
+  "desktop": {
+    "hero": {
+      "portraitImgCount": 1,
+      "portraitLoadingAttr": "eager",
+      "portraitDecoded": true,
+      "frameRect": {
+        "top": 393.1875,
+        "bottom": 704.283447265625,
+        "left": 602,
+        "right": 838.011962890625
+      },
+      "captionRect": {
+        "top": 748.265625,
+        "bottom": 800.1875
+      },
+      "captionClearancePx": 44,
+      "overflowX": false
+    },
+    "about": {
+      "portraitStillCount": 1,
+      "overlapsBioHeading": false,
+      "dockedDeltaPx": 0
+    },
+    "experienceDots": {
+      "start": [
+        "reached",
+        "reached",
+        "current",
+        "inactive",
+        "inactive",
+        "inactive",
+        "inactive"
+      ],
+      "mid": [
+        "reached",
+        "reached",
+        "reached",
+        "reached",
+        "current",
+        "inactive",
+        "inactive"
+      ]
+    },
+    "mediaAndLinks": {
+      "totalImages": 21,
+      "brokenImages": [],
+      "hasMailto": true,
+      "hasCvLink": true
+    },
+    "projectModal": {
+      "opened": true,
+      "closedOnEscape": true
+    },
+    "languagePersistence": {
+      "langAfterClick": "en",
+      "langAfterReload": "en"
+    },
+    "spaReload": {
+      "ok": true,
+      "title": "Sabrian Eka Putra (Rian) — Administrasi HR, IT Support & Sistem Informasi"
+    },
+    "externalFontRequests": []
+  },
+  "mobile": {
+    "360x800": {
+      "brandVsLang": false,
+      "menuVsLang": false,
+      "brandVsMenu": false,
+      "overflowX": false,
+      "drawerVisible": true,
+      "drawerClosed": true
+    },
+    "390x844": {
+      "brandVsLang": false,
+      "menuVsLang": false,
+      "brandVsMenu": false,
+      "overflowX": false,
+      "drawerVisible": true,
+      "drawerClosed": true
+    }
+  },
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  }
+}
