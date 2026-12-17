@@ -8,13 +8,13 @@ describe("Direct Email Contact & CV Download", () => {
     document.documentElement.lang = "en";
   });
 
-  it("renders direct mailto link to sabrian1209@gmail.com and omits legacy inquiry brief form", () => {
+  it("renders direct mailto link to sabrian1209@gmail.com and omits legacy inquiry brief form", async () => {
     render(<App />);
 
     expect(screen.queryByText(/Compose an Inquiry Brief/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/static portfolio site/i)).not.toBeInTheDocument();
 
-    const emailLink = screen.getByTestId("contact-email-link");
+    const emailLink = await screen.findByTestId("contact-email-link", {}, { timeout: 5000 });
     expect(emailLink).toHaveTextContent("sabrian1209@gmail.com");
     expect(emailLink.getAttribute("href")).toBe(
       "mailto:sabrian1209@gmail.com?subject=Portfolio%20Inquiry%20-%20Sabrian%20Eka%20Putra"
@@ -38,7 +38,7 @@ describe("Direct Email Contact & CV Download", () => {
     });
 
     render(<App />);
-    fireEvent.click(screen.getByTestId("contact-copy-email"));
+    fireEvent.click(await screen.findByTestId("contact-copy-email", {}, { timeout: 5000 }));
 
     await waitFor(() => {
       expect(writeText).toHaveBeenCalledWith("sabrian1209@gmail.com");

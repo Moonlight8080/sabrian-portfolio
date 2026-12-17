@@ -55,15 +55,18 @@ export function AwardsSection() {
                 className="relative block w-full overflow-hidden rounded-2xl border border-[rgba(253,226,232,0.14)] bg-[rgba(21,11,14,0.8)] p-3 text-left cursor-pointer"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
-                  <img
-                    src={award.image}
-                    alt={award.imageAlt}
-                    width={award.imageWidth}
-                    height={award.imageHeight}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
+                  <picture>
+                    <source srcSet={award.image.replace(/\.jpg$/i, ".webp")} type="image/webp" />
+                    <img
+                      src={award.image}
+                      alt={award.imageAlt}
+                      width={award.imageWidth}
+                      height={award.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </picture>
                 </div>
                 <span
                   aria-hidden="true"
@@ -131,13 +134,16 @@ export function AwardsSection() {
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-[rgba(253,226,232,0.18)] bg-white p-2 sm:p-3">
-              <img
-                src={selectedAward.image}
-                alt={selectedAward.imageAlt}
-                width={selectedAward.imageWidth}
-                height={selectedAward.imageHeight}
-                className="mx-auto max-h-[54vh] w-full object-contain"
-              />
+              <picture>
+                <source srcSet={selectedAward.image.replace(/\.jpg$/i, ".webp")} type="image/webp" />
+                <img
+                  src={selectedAward.image}
+                  alt={selectedAward.imageAlt}
+                  width={selectedAward.imageWidth}
+                  height={selectedAward.imageHeight}
+                  className="mx-auto max-h-[54vh] w-full object-contain"
+                />
+              </picture>
             </div>
 
             <p className="text-sm leading-relaxed text-[#EFE6E4]/90">

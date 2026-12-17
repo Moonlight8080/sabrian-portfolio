@@ -1,18 +1,40 @@
+import { lazy, Suspense } from "react";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { Header, NAV_SECTION_IDS } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/sections/HeroSection";
 import { ManifestoSection } from "@/sections/ManifestoSection";
 import { TechMarqueeSection } from "@/sections/TechMarqueeSection";
-import { ExperienceSection } from "@/sections/ExperienceSection";
-import { SkillsSection } from "@/sections/SkillsSection";
-import { ProjectsSection } from "@/sections/ProjectsSection";
-import { EducationSection } from "@/sections/EducationSection";
-import { CertificationsSection } from "@/sections/CertificationsSection";
-import { AwardsSection } from "@/sections/AwardsSection";
-import { ContactSection } from "@/sections/ContactSection";
+
+const ExperienceSection = lazy(() =>
+  import("@/sections/ExperienceSection").then((m) => ({ default: m.ExperienceSection }))
+);
+const SkillsSection = lazy(() =>
+  import("@/sections/SkillsSection").then((m) => ({ default: m.SkillsSection }))
+);
+const ProjectsSection = lazy(() =>
+  import("@/sections/ProjectsSection").then((m) => ({ default: m.ProjectsSection }))
+);
+const EducationSection = lazy(() =>
+  import("@/sections/EducationSection").then((m) => ({ default: m.EducationSection }))
+);
+const CertificationsSection = lazy(() =>
+  import("@/sections/CertificationsSection").then((m) => ({ default: m.CertificationsSection }))
+);
+const AwardsSection = lazy(() =>
+  import("@/sections/AwardsSection").then((m) => ({ default: m.AwardsSection }))
+);
+const ContactSection = lazy(() =>
+  import("@/sections/ContactSection").then((m) => ({ default: m.ContactSection }))
+);
+const Footer = lazy(() =>
+  import("@/components/layout/Footer").then((m) => ({ default: m.Footer }))
+);
+
+function SectionFallback() {
+  return <div className="min-h-[320px] bg-[var(--bg-canvas)]" aria-hidden="true" />;
+}
 
 function PortfolioShell() {
   const { t } = useLanguage();
@@ -33,16 +55,20 @@ function PortfolioShell() {
         <HeroSection />
         <ManifestoSection />
         <TechMarqueeSection />
-        <ExperienceSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <EducationSection />
-        <CertificationsSection />
-        <AwardsSection />
-        <ContactSection />
+        <Suspense fallback={<SectionFallback />}>
+          <ExperienceSection />
+          <SkillsSection />
+          <ProjectsSection />
+          <EducationSection />
+          <CertificationsSection />
+          <AwardsSection />
+          <ContactSection />
+        </Suspense>
       </main>
 
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }

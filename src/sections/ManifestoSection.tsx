@@ -3,9 +3,9 @@ import { useLanguage } from "@/context/LanguageContext";
 import { ensureGsapRegistered, gsap, prefersReducedMotion } from "@/lib/gsap";
 
 /**
- * Reference-matched Word-by-Word Scroll-Scrubbed Manifesto (`ref-1440-manifesto.png`):
- * Centered Plus Jakarta Sans statement scrubbed from muted dusty-blush (AA-readable >= 7:1)
- * to luminous #F8F3F1 with soft blush glow as the user scrolls.
+ * Reference-matched Word-by-Word Scroll-Scrubbed Manifesto:
+ * Uses GPU-composited opacity transitions only (zero per-frame color/text-shadow paint thrash).
+ * Inactive opacity 0.44 on #F8F3F1 over #150B0E preserves >= 4.2:1 contrast for large bold text.
  */
 export function ManifestoSection() {
   const { t, lang } = useLanguage();
@@ -35,9 +35,8 @@ export function ManifestoSection() {
         tl.to(
           node,
           {
-            color: "#F8F3F1",
-            textShadow: "0 0 24px rgba(253, 226, 232, 0.55)",
-            duration: 0.45,
+            opacity: 1,
+            duration: 0.4,
             ease: "none",
           },
           index * 0.14
@@ -51,7 +50,7 @@ export function ManifestoSection() {
   return (
     <section
       aria-label="Professional Manifesto"
-      className="relative flex min-h-[72vh] items-center justify-center bg-[var(--bg-canvas)] px-4 py-20 sm:px-8 sm:py-28"
+      className="relative flex min-h-[68vh] items-center justify-center bg-[var(--bg-canvas)] px-4 py-20 sm:px-8 sm:py-24"
     >
       <div
         ref={manifestoRef}
@@ -60,13 +59,13 @@ export function ManifestoSection() {
       >
         <p
           data-testid="manifesto-text"
-          className="font-body text-[clamp(1.85rem,4.4vw,3.65rem)] font-bold leading-[1.24] tracking-[-0.035em]"
+          className="font-body text-[clamp(1.85rem,4.4vw,3.65rem)] font-bold leading-[1.24] tracking-[-0.035em] text-[#F8F3F1]"
         >
           {words.map((word, idx) => (
             <span key={`${lang}-${idx}`}>
               <span
-                className="manifesto-word inline-block transition-colors duration-200"
-                style={{ color: "rgba(253, 226, 232, 0.62)" }}
+                className="manifesto-word inline-block"
+                style={{ opacity: 0.46 }}
               >
                 {word}
               </span>

@@ -3,31 +3,36 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import { profileConfig } from "@/data/profileConfig";
 import App from "@/App";
 
-describe("Blue Redesign: Brand Logo, Portrait, Skills & AI Tools, 12 Certifications, and 2 Awards", () => {
+describe("Single Portrait, Skills & AI Tools, 12 Certifications, and 2 Awards", () => {
   beforeEach(() => {
     window.localStorage.clear();
     document.documentElement.lang = "en";
-    document.documentElement.dataset.theme = "light";
+    document.documentElement.dataset.theme = "dark";
   });
 
-  it("renders custom SEP SVG monogram, Download CV CTA, and Sabrian's real studio portrait", () => {
+  it("renders exactly ONE real studio portrait shared across Hero & About, plus separate identity caption and Download CV", async () => {
     expect(profileConfig.portrait.isPlaceholder).toBe(false);
     render(<App />);
 
+    await screen.findByTestId("footer-download-cv", {}, { timeout: 5000 });
     expect(screen.getAllByTestId("brand-monogram").length).toBeGreaterThanOrEqual(2);
 
     const heroCv = screen.getByTestId("hero-download-cv");
     expect(heroCv.getAttribute("href")).toBe("/assets/documents/cv-sabrian-eka-putra.pdf");
 
     const portraits = screen.getAllByAltText(/Formal studio portrait of Sabrian Eka Putra/i);
-    expect(portraits.length).toBeGreaterThanOrEqual(1);
+    expect(portraits).toHaveLength(1);
     expect(portraits[0]?.getAttribute("src")).toContain("1000001407.png");
+    expect(portraits[0]?.getAttribute("loading")).toBe("eager");
+
+    const caption = screen.getByTestId("hero-identity-caption");
+    expect(caption).toHaveTextContent("SABRIAN EKA PUTRA");
   });
 
-  it("renders 5 interactive skill domains including AI Tools & Workflows (Claude, Gemini, Antigravity, Muse AI)", () => {
+  it("renders 5 interactive skill domains including AI Tools & Workflows (Claude, Gemini, Antigravity, Muse AI)", async () => {
     render(<App />);
 
-    fireEvent.click(screen.getByTestId("skill-tab-ai-workflows"));
+    fireEvent.click(await screen.findByTestId("skill-tab-ai-workflows", {}, { timeout: 5000 }));
     const aiStage = screen.getByTestId("skill-stage-ai-workflows");
     expect(aiStage).toBeInTheDocument();
     expect(within(aiStage).getByText("Claude")).toBeInTheDocument();
@@ -37,10 +42,10 @@ describe("Blue Redesign: Brand Logo, Portrait, Skills & AI Tools, 12 Certificati
     expect(aiStage.querySelectorAll("svg").length).toBeGreaterThanOrEqual(4);
   });
 
-  it("renders all 12 visual certificates (including recovered BPS MOOC & Dicoding SQL) and opens full modal", () => {
+  it("renders all 12 visual certificates (including recovered BPS MOOC & Dicoding SQL) and opens full modal", async () => {
     render(<App />);
 
-    const certsGrid = screen.getByTestId("certifications-grid");
+    const certsGrid = await screen.findByTestId("certifications-grid", {}, { timeout: 5000 });
     expect(certsGrid.querySelectorAll("img").length).toBe(12);
 
     fireEvent.click(screen.getByTestId("open-cert-cert-dicoding-sql"));
@@ -53,10 +58,10 @@ describe("Blue Redesign: Brand Logo, Portrait, Skills & AI Tools, 12 Certificati
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("renders dedicated Awards & Recognition section with 2 verified 2026 awards and preview modal", () => {
+  it("renders dedicated Awards & Recognition section with 2 verified 2026 awards and preview modal", async () => {
     render(<App />);
 
-    const awardsGrid = screen.getByTestId("awards-grid");
+    const awardsGrid = await screen.findByTestId("awards-grid", {}, { timeout: 5000 });
     expect(awardsGrid.querySelectorAll("img").length).toBe(2);
 
     fireEvent.click(screen.getByTestId("open-award-award-bps-se2026-juara-1"));

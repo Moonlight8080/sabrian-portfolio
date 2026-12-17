@@ -16,10 +16,10 @@ export function Footer() {
 
   return (
     <div className="relative bg-[var(--bg-canvas)] pt-24">
-      {/* Upward Crimson-Rose Horizon Glow */}
+      {/* Upward Crimson-Rose Horizon Glow (smooth gradient, zero expensive blur filter) */}
       <div
         aria-hidden="true"
-        className="footer-horizon-glow pointer-events-none absolute inset-x-0 top-2 h-[240px] blur-xl"
+        className="footer-horizon-glow pointer-events-none absolute inset-x-0 top-0 h-[240px]"
       />
 
       <footer className="footer-dome relative z-10 overflow-hidden bg-[var(--footer-bg)] text-[var(--footer-text)]">

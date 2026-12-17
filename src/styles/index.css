@@ -89,12 +89,11 @@
 
 .hero-spotlight-cone {
   clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
-  filter: blur(1.5px);
   background: linear-gradient(
     180deg,
-    rgba(255, 130, 165, 0.36) 0%,
-    rgba(184, 50, 83, 0.25) 36%,
-    rgba(62, 22, 34, 0.16) 72%,
+    rgba(255, 130, 165, 0.34) 0%,
+    rgba(184, 50, 83, 0.23) 36%,
+    rgba(62, 22, 34, 0.14) 72%,
     rgba(21, 11, 14, 0) 100%
   );
 }
@@ -171,6 +170,26 @@
 .animate-dot-pulse {
   display: inline-block;
   animation: dot-pulse 2.2s ease-in-out infinite;
+}
+
+/* Experience Timeline Active Dot Slow Halo Pulse (GPU transform + opacity only) */
+@keyframes timeline-halo-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.timeline-dot-halo {
+  animation: timeline-halo-pulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* 3D Continuous Portrait Card Perspective */
@@ -289,8 +308,13 @@
     scroll-behavior: auto;
   }
 
-  .animate-dot-pulse {
+  .animate-dot-pulse,
+  .timeline-dot-halo {
     animation: none;
+  }
+
+  .manifesto-word {
+    opacity: 1 !important;
   }
 
   .marquee-track {

@@ -1,0 +1,84 @@
+{
+  "mode": "after",
+  "timestamp": "2026-12-17T09:24:39.810Z",
+  "jsChunks": [
+    {
+      "file": "AwardsSection-DpkD5wGV.js",
+      "kb": 4.8
+    },
+    {
+      "file": "CertificationsSection-BnbBzzFP.js",
+      "kb": 6
+    },
+    {
+      "file": "ContactSection-DND7HhIz.js",
+      "kb": 4.6
+    },
+    {
+      "file": "EducationSection-BBiYlOA8.js",
+      "kb": 3.3
+    },
+    {
+      "file": "ExperienceSection-CNtCRa5p.js",
+      "kb": 6.1
+    },
+    {
+      "file": "Footer-BW78tWKB.js",
+      "kb": 5.5
+    },
+    {
+      "file": "index-F4kGwUuo.js",
+      "kb": 139
+    },
+    {
+      "file": "Modal-BOEXBvnq.js",
+      "kb": 1.9
+    },
+    {
+      "file": "ProjectsSection-B2XcrUWJ.js",
+      "kb": 9
+    },
+    {
+      "file": "rolldown-runtime-DN1TCW_I.js",
+      "kb": 0.1
+    },
+    {
+      "file": "SkillsSection-DXesueMP.js",
+      "kb": 6.6
+    },
+    {
+      "file": "vendor-gsap-CTQBqN-i.js",
+      "kb": 110.6
+    },
+    {
+      "file": "vendor-icons-vPwo5wD6.js",
+      "kb": 17.8
+    },
+    {
+      "file": "vendor-react-CqK-Wo2K.js",
+      "kb": 205.4
+    }
+  ],
+  "cssChunks": [
+    {
+      "file": "index-BAmb8-_6.css",
+      "kb": 61.1
+    }
+  ],
+  "initialRequests": 22,
+  "initialTransferKB": 740.1,
+  "externalFontRequests": [],
+  "domContentLoadedMs": 342,
+  "loadMs": 345,
+  "fcpMs": 4420,
+  "lcpMs": 4420,
+  "cls": 0,
+  "portraitImgCount": 1,
+  "renderBlockingStylesheets": 1,
+  "mobile360Overlap": {
+    "brandVsLang": false,
+    "menuVsLang": false,
+    "brandVsMenu": false,
+    "overflow": false
+  }
+}

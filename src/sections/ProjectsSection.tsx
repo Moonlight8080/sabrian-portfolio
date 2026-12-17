@@ -156,7 +156,7 @@ export function ProjectsSection() {
                     </div>
 
                     {/* Smoked Frosted-Glass Front Flap (~60% height matching Reference) */}
-                    <div className="gf-flap absolute inset-x-0 bottom-0 flex h-[142px] items-end justify-between rounded-[18px] border border-[rgba(253,226,232,0.22)] bg-gradient-to-b from-[rgba(38,20,27,0.52)] via-[rgba(24,12,17,0.78)] to-[rgba(18,9,13,0.92)] p-4 shadow-[inset_0_1px_0_rgba(253,226,232,0.28)] backdrop-blur-xl">
+                    <div className="gf-flap absolute inset-x-0 bottom-0 flex h-[142px] items-end justify-between rounded-[18px] border border-[rgba(253,226,232,0.22)] bg-gradient-to-b from-[rgba(38,20,27,0.56)] via-[rgba(24,12,17,0.82)] to-[rgba(18,9,13,0.94)] p-4 shadow-[inset_0_1px_0_rgba(253,226,232,0.28)] backdrop-blur-md">
                       <div className="min-w-0 pr-2">
                         <p className="truncate font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FDE2E8]/80">
                           {project.categoryLabel}

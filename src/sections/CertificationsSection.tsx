@@ -82,15 +82,18 @@ export function CertificationsSection() {
                 className="relative block w-full overflow-hidden rounded-2xl border border-[rgba(253,226,232,0.14)] bg-white p-2 text-left cursor-pointer"
               >
                 <div className="relative aspect-[1.42/1] w-full overflow-hidden rounded-lg">
-                  <img
-                    src={cert.image}
-                    alt={cert.imageAlt}
-                    width={cert.imageWidth}
-                    height={cert.imageHeight}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
+                  <picture>
+                    <source srcSet={cert.image.replace(/\.jpg$/i, ".webp")} type="image/webp" />
+                    <img
+                      src={cert.image}
+                      alt={cert.imageAlt}
+                      width={cert.imageWidth}
+                      height={cert.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </picture>
                 </div>
                 <span
                   aria-hidden="true"
@@ -169,13 +172,16 @@ export function CertificationsSection() {
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-[rgba(253,226,232,0.18)] bg-white p-2 sm:p-3">
-              <img
-                src={selectedCert.image}
-                alt={selectedCert.imageAlt}
-                width={selectedCert.imageWidth}
-                height={selectedCert.imageHeight}
-                className="mx-auto max-h-[54vh] w-full object-contain"
-              />
+              <picture>
+                <source srcSet={selectedCert.image.replace(/\.jpg$/i, ".webp")} type="image/webp" />
+                <img
+                  src={selectedCert.image}
+                  alt={selectedCert.imageAlt}
+                  width={selectedCert.imageWidth}
+                  height={selectedCert.imageHeight}
+                  className="mx-auto max-h-[54vh] w-full object-contain"
+                />
+              </picture>
             </div>
 
             <p className="text-sm leading-relaxed text-[#EFE6E4]/90">

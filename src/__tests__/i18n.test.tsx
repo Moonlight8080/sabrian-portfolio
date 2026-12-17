@@ -24,7 +24,7 @@ describe("Bilingual i18n (EN & ID)", () => {
     expect(dictionaries.id.awards.items).toHaveLength(2);
   });
 
-  it("switches between English and Bahasa Indonesia and persists to localStorage", () => {
+  it("switches between English and Bahasa Indonesia and persists to localStorage", async () => {
     render(<App />);
     expect(document.documentElement.lang).toBe("en");
     expect(screen.getByTestId("hero-line-1")).toHaveTextContent("HR ADMIN &");
@@ -32,7 +32,9 @@ describe("Bilingual i18n (EN & ID)", () => {
     expect(screen.getByTestId("manifesto-text")).toHaveTextContent(
       "Connecting people, processes, data, and technology to make daily operations more organized, reliable, and measurable."
     );
-    expect(screen.getByRole("heading", { name: "Work Experience" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Work Experience" }, { timeout: 5000 })
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("lang-btn-id"));
     expect(document.documentElement.lang).toBe("id");
@@ -40,11 +42,13 @@ describe("Bilingual i18n (EN & ID)", () => {
     expect(screen.getByTestId("manifesto-text")).toHaveTextContent(
       "Menghubungkan manusia, proses, data, dan teknologi agar operasional harian bekerja lebih rapi, andal, dan terukur."
     );
-    expect(screen.getByRole("heading", { name: "Pengalaman Kerja" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Pengalaman Kerja" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("lang-btn-en"));
     expect(document.documentElement.lang).toBe("en");
     expect(window.localStorage.getItem("sabrian-lang")).toBe("en");
-    expect(screen.getByRole("heading", { name: "Work Experience" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Work Experience" }, { timeout: 5000 })
+    ).toBeInTheDocument();
   });
 });
